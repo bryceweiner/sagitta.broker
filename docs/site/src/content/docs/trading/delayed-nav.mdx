@@ -1,0 +1,90 @@
+---
+title: Delayed NAV
+description: Mints and redemptions fill at the first reading after you commit, a price observed after the commit, never one you have already seen.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { P } from "../../../lib/params";
+
+You never trade at the price on your screen. You **commit** to a mint or a redemption, the market keeps it as a
+**ticket**, and the ticket **fills at the [first reading after your commit](/glossary/#first-reading)**: a price
+observed after the commit, whoever pokes the market and whenever they do.
+
+## Mints
+
+1. `commitMint(side, recipient, referrer, refundTo)`: you send at least {P.minMint} and choose a side. The HYPE waits
+   in the market's escrow, outside both pots, so no reading before your fill can touch it.
+2. The first reading after your commit arrives. Its move is paid between the pots as usual.
+3. Your ticket fills: the {P.fee} fee comes off, and the rest buys side tokens at the side's NAV after that move. The
+   tokens go to `recipient`.
+
+## Redemptions
+
+1. `commitRedeem(side, shares, recipient, refundTo)`: you hand your side tokens to the market. They still count as
+   shares of the side's pot, so they take part in every move until the fill. Their value at the current NAV must be at
+   least {P.minRedeem}, unless the market is frozen.
+2. The first reading after your commit arrives and its move is paid.
+3. Your ticket fills: the tokens are paid out at the side's NAV after that move, less the {P.fee} fee, in HYPE to
+   `recipient`.
+
+`refundTo` receives the whole amount back if the ticket is refunded; pass the zero address to use your own. A commit
+returns the ticket's id, which the `Committed` event also carries. `ticket(id)` and `matured(id)` show where a ticket
+stands, and `previewMint` and `previewRedeem` show what it would fill at on the market's current state.
+
+## What counts as the first reading
+
+The [glossary](/glossary/#first-reading) has the exact rule. A relayed market's ticket fills at the first round
+observed more than {P.feedLag} after its commit, or {P.poolLag} on a memecoin's pool feed, and a Montra coin's ticket
+at its pool's proven price at the end of the second after its commit's second:
+
+| Market | The reading a ticket waits for | How long that usually takes |
+| --- | --- | --- |
+| Stock token | The first reading of Jupiter's price observed more than {P.feedLag} after your commit, signed by Sagitta's price signers (see [Relayed prices](/oracles/relayed-prices/#stock-readings)). A reading the signers mark as the first after a closure pays its move but fills nothing | A minute or two while the token trades. A ticket committed while an Ondo weekday-only token is closed fills at the second reading after it reopens (see [Weekends and market hours](/markets/weekends/)) |
+| Chainlink | The first copied round that Chainlink observed more than {P.feedLag} after your commit (see [Chainlink rounds](/oracles/chainlink-rounds/)) | Minutes on most feeds: a new round on a price move, or at the feed's heartbeat |
+| Pump.fun or Pons coin | The first pool reading observed more than {P.poolLag} after your commit: {P.poolMarks} marks of the pool's final history, {P.poolGrid} apart (see [Pool readings](/oracles/pool-readings/)) | {P.pumpFill} on a Pump.fun coin, {P.ponsFill} on a Pons coin |
+| Montra coin | The pool's proven price at the end of the second after your commit's second (see [Price proofs](/oracles/price-proofs/)) | {P.montraFill} |
+
+Relayed readings are signed by Sagitta's price signers, and each one is listed with its signers and the transaction
+that posted it by [`GET /api/readings`](/api/#readings). Rounds are posted when tickets wait for them, so a ticket's
+reading comes without anyone asking for it.
+
+## How long a ticket can wait
+
+If the oldest waiting ticket still has no reading **{P.maxWait}** after its commit, the market freezes at its current
+price (see [Refunds](/trading/refunds/#when-a-market-freezes)). Every closure of a weekday-only stock token is far
+shorter.
+
+## Why fills wait
+
+If a ticket filled at the price you could already see, anyone could watch a stock or a feed, wait for a move to show,
+and buy the winning side at the NAV from before the move. That is a free option on every move, paid for by everyone
+else in the pot.
+
+Waiting for the first reading after the commit removes it: whatever you saw before committing is already in the NAV
+you fill at. The same rule covers redemptions, so nobody can leave just before a move they can already see.
+
+- **Markets go by when a price was observed, not when its round landed.** A round can still be on its way when you
+  commit, carrying a price from before your commit. It can't fill your ticket.
+- **Markets wait a minute.** A round observed within {P.feedLag} of your commit can't fill it either, so a move seen on
+  a faster venue can't be bought at the price from before it. A memecoin's pool feed waits {P.poolLag}, enough that
+  every mark of the reading a ticket rides comes after its commit.
+- **A closure fills nothing.** The first reading after a stock token's closure carries the whole gap since its last
+  price, and it fills no ticket that waited through the closure: they fill at the reading after it, inside the reopened
+  session.
+
+<Aside type="note" title="No cancel">
+  Once committed, a ticket can't be cancelled or changed, by you or by any admin. It fills at its reading, or it is
+  refunded in the few cases on [Refunds](/trading/refunds/). A pause or a sunset after your commit doesn't touch it: a
+  mint committed before either still fills.
+</Aside>
+
+## Who fills a ticket
+
+Nobody needs to come back for it. A **poke** or an **execute** call applies the readings that are ready and fills the
+tickets they matured, oldest first. Anyone can make either call; keepers make them for a bounty of up to
+{P.bountyCap} per ticket, paid from that ticket's own share of the fee (see [Keepers](/keepers/)). A commit never fills
+a ticket. Because the data fixes each ticket's reading, who makes the call, and when, doesn't change the price a ticket
+fills at.
+
+The payout, or the refund, is sent to its address with a fixed gas allowance. If that send fails, for example to a
+contract that rejects HYPE, the amount is kept for that address, which collects it with `claim(to)`.

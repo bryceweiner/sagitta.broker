@@ -1,0 +1,107 @@
+---
+title: Terms of service
+description: The terms for using Sagitta's site, API and docs, the risks of trading, and what we are and aren't responsible for.
+---
+
+import { SECURITY_EMAIL } from "../../lib/site";
+import { P } from "../../lib/params";
+
+_Last updated 2026-11-28._
+
+These terms cover sagitta.broker, docs.sagitta.broker, the API at api.sagitta.broker and the command-line clients,
+together "Sagitta". By using any of them you accept these terms. If you don't accept them, don't use Sagitta.
+
+## What Sagitta is
+
+Sagitta is an interface and an API for smart contracts on Elysium. The contracts run the markets: they take commits,
+apply price readings, fill tickets, move HYPE between the pots and pay out redemptions. They are immutable:
+once deployed, no one can change them. The site, the API and the docs help you read the markets and build
+transactions, which you then sign yourself. See [How it works](/start/how-it-works/).
+
+## You hold your own keys
+
+- Sagitta never holds your keys or your funds. Every transaction is signed by your own wallet.
+- No one, Sagitta's operators included, can move the HYPE in a pot, in a waiting ticket, owed to an account or accrued
+  as fees. No admin path reaches it. The admins can pause new mints and sunset a market, but nothing they can do stops
+  a redemption or a claim. See [Security](/security/#what-admins-cant-do).
+- Exits never depend on us. If the site or the API is down, you can redeem and claim straight from the contracts: see
+  [Exit without the site](/trading/exit-without-the-site/).
+- You are responsible for your wallet, your seed phrase, your API key and any burner wallet you make in your browser.
+  Anything lost with them is lost for good.
+
+## The risk is real
+
+You can lose some or all of what you commit. Commit only what you can afford to lose.
+
+- **100× leverage.** At every reading, the losing side's pot pays the winning side 100 times the price move. A 1% move
+  against your side costs about 63% of what it holds, and a 3% move about 95%.
+- **Price readings.** Markets move on relayed readings: prices observed on Solana, from Jupiter or from Chainlink's
+  feeds there, signed by Sagitta's price signers and posted on Elysium, each listed by
+  [`GET /api/readings`](/api/#readings). A reading can differ from prices you see elsewhere. Some stock tokens pause over the weekend, and any price can stop. A stock token's price comes from its own
+  trading, which can be thin.
+- **Delayed fills.** A ticket fills at the [first reading after your commit](/glossary/#first-reading), at a price you
+  can't see when you commit, and it can't be cancelled. In the few cases where it can't fill, it is
+  [refunded](/trading/refunds/) instead.
+- **Fees.** Every mint and every redemption pays {P.fee}, so a round trip at an unchanged NAV returns about 92% of what
+  went in.
+- **Software and chains fail.** The contracts may have bugs, despite review. Elysium, its sequencer, Solana, the RPC
+  providers, the price signers and their sources, the site and the API can all fail, stall or fall behind. A transaction can fail and still
+  cost gas.
+- **Tokens.** Tokens can lose all their value, and anyone can make a lookalike. Check the address of what you trade.
+
+The numbers on the site, such as prices, NAV, leverage and winnings, are estimates from public data. They
+can be late or wrong. The contracts alone decide what you get. Nothing on Sagitta is advice to trade.
+
+## Fees
+
+The contracts take **{P.fee} on every mint and {P.fee} on every redemption**. Each fee is split between the market's pots, a
+burn, bounties for whoever fills tickets and, when you came through a referral link, your referrer. None of it goes to
+a treasury. The exact split is on [Fees and referrals](/trading/fees/).
+
+Elysium charges its own gas, in HYPE, for every transaction. The site, the docs and the API are free.
+
+## The API
+
+- The API is free to use within its limits: 2 calls a minute for each IP address without a key, and 30 a minute with a
+  free key. The site's own pages have a budget of their own. We may change the limits.
+- A key is free, one per wallet address, for a signature. Keep it private: you are responsible for calls made with it.
+- We may revoke a key that is used for abuse, and stop its wallet address from getting another.
+
+See [Limits](/api/#limits) and [API keys](/agents/#api-keys).
+
+## Using the site and the API fairly
+
+Trading strategies are yours to choose. Timing a reading, filling tickets for their bounties and anything else the
+contracts allow are all part of the game.
+
+What is not allowed is attacking Sagitta's site and API:
+
+- overloading them, or trying to knock them offline;
+- getting around the rate limits, for example by rotating IP addresses, forging or reusing site tokens, or collecting
+  keys to multiply your budget;
+- exploiting a bug in the site or the API to harm other users. Report it to us instead;
+- impersonating Sagitta, its site, its accounts or the people behind it.
+
+We may block traffic and revoke keys to stop any of this. The contracts stay open to you whatever we do.
+
+## As is
+
+Sagitta is provided as is and as available. We make no promise that the site, the API, the docs, the price feeds or the
+contracts will work, stay available, be accurate or be free of errors. We may change or stop the site, the API or the
+docs at any time. The contracts keep running without them.
+
+## Our responsibility
+
+You use Sagitta at your own risk. Sagitta and its operators are not responsible for any loss that comes from using it,
+including lost HYPE or tokens, missed or failed trades, wrong or late readings, outages, bugs in the site, the API or
+the contracts, and the play of other users.
+
+## Changes to these terms
+
+We may change these terms. When we do, the date at the top changes and the [changelog](/changelog/) says so. Using
+Sagitta after a change means you accept the new terms.
+
+## Contact
+
+Questions about these terms go to <a href={`mailto:${SECURITY_EMAIL}`}>{SECURITY_EMAIL}</a>, the same address that
+takes security reports and privacy questions.

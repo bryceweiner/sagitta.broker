@@ -1,0 +1,9 @@
+---
+// Replaces Starlight's ThemeProvider. The brand is dark only, so there is no light theme to restore
+// from localStorage or prefers-color-scheme. The stub keeps the global that Starlight scripts expect.
+---
+
+<script is:inline>
+  document.documentElement.dataset.theme = "dark";
+  window.StarlightThemeProvider = { updatePickers() {} };
+</script>

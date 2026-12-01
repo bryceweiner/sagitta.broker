@@ -1,0 +1,78 @@
+---
+title: Pool readings
+description: How a Pump.fun or Pons coin's market gets its price, from three marks of its pool's final history five seconds apart, signed by the price signers and checked by the watchdog.
+---
+
+import { P } from "../../../lib/params";
+
+A Pump.fun coin trades on Solana and a Pons coin on Robinhood Chain, so their markets on Elysium read a **pool
+reading**: a round of the coin's relayed feed, made from the pool's own history on its origin chain, signed by
+Sagitta's price signers and posted on Elysium. Each relayed reading is listed with the keys that signed it, its
+reference and the transaction that posted it by [`GET /api/readings`](/api/#readings). The feed itself takes rounds
+under the same rules as every relayed feed (see [Relayed prices](/oracles/relayed-prices/)).
+
+## The reading
+
+A round's time *T* is a multiple of {P.poolGrid}. Its price comes from {P.poolMarks} **marks**, *T* − 10, *T* − 5
+and *T* seconds:
+
+1. **Each mark** is the pool's price after the last final transaction at or before it, never the pool's live state.
+2. **The answer** is the marks' geometric mean: the mean of their three prices in ticks (1.0001<sup>tick</sup>),
+   rounded toward zero, as a price with 18 decimals.
+3. **The round** is observed at *T*. Its reference is the origin's slot or block of the last mark, and it carries no
+   flags, so every move pays in full.
+
+The answer is the coin's price in its quote, in each token's smallest units; the site shows it per whole coin.
+
+| | Pump.fun (Solana) | Pons (Robinhood Chain) |
+| --- | --- | --- |
+| The pool | The coin's canonical PumpSwap pool against wrapped SOL | The coin's Pons V2 pool against native ETH |
+| A mark's price | (quote vault + virtual quote reserve) ÷ coin vault, after the last finalized transaction stamped at or before the mark | The pool's price in the last block stamped at or before the mark, proven from that block and its child; the coin's price in ETH is 1.0001<sup>−tick</sup> |
+| Final | Solana's finalized blocks | Blocks at least {P.rhDepth} below Robinhood Chain's head, each round checked again once the chain marks them finalized |
+| Reference | The newest Solana slot among the vaults' transactions at or before the last mark | The last mark's block |
+
+## When a ticket fills
+
+A ticket committed at second *c* rides the round at the first multiple of {P.poolGrid} at or after *c* +
+{P.poolTargetPad}: the first round observed more than {P.poolLag} after its commit, the
+[first reading after its commit](/glossary/#first-reading) on a memecoin feed. Its first mark lies at least
+{P.poolFirstMark} after the commit, beyond the {P.clockGate} by which the price signer's clocks may differ, so nobody
+who commits knows a mark the ticket rides.
+
+Memecoin feeds wait {P.poolLag} where stock tokens and the Chainlink feeds wait {P.feedLag}, so a ticket fills in
+{P.pumpFill} on a Pump.fun coin and {P.ponsFill} on a Pons coin: the wait for its round, the origin chain making the
+last mark final, the signature, the post and the execute.
+
+## Listing rounds
+
+A feed prices markets only from its first round on, and the price signers sign that round only when:
+
+- the feed is the signer set's own for that pool, with 18 decimals and the coin's description, such as "BONK / SOL";
+- the pool is the coin's canonical pool, and the coin passes its origin's rules (see
+  [Memecoin markets](/markets/memecoins/#which-coins-list));
+- the description's stem is exactly the coin's symbol's ASCII letters and digits, cut to {P.stemMax}, and not a
+  reserved stem;
+- the pool was at least {P.poolMinAge} old at the round's time.
+
+## Checks
+
+- **The watchdog.** Sagitta's watchdog takes up pool rounds on a {P.poolWatchdogAdj} cycle. For each it checks the poster,
+  the flags, the time on the grid and that the round is the earliest one the waiting tickets could ride, then works out
+  the three marks again from the origin chain's own history and compares the answer and the reference. For a feed's
+  first round it checks the listing rules too. A Pons round is checked once more when Robinhood Chain marks its
+  blocks finalized.
+- **The brake.** On a mismatch the sentinel removes the keys that signed the round and pauses new mints, as for any
+  relayed round (see [Relayed prices](/oracles/relayed-prices/#checks)). Redemptions, executions and claims keep
+  working.
+- **The clocks.** The price signer refuses to sign a Pump.fun round while Solana's newest block, Elysium's newest block
+  and its own clock disagree by more than {P.clockGate}, and a Pons round while Robinhood Chain's newest block,
+  Elysium's and its own clock do.
+
+## What a push can move
+
+One mark is a third of a reading. A push undone before a mark never reaches it, a push held across one mark moves a
+third of the reading, and only a push held for {P.poolHold}, across all three marks, moves the whole reading. See
+[Why held pushes count](/oracles/held-pushes/) and [Manipulation cost](/markets/manipulation-cost/).
+
+If no round comes, tickets wait, and a market whose oldest waiting ticket has no reading {P.maxWait} after its commit
+freezes, as every market does (see [Refunds](/trading/refunds/#when-a-market-freezes)).

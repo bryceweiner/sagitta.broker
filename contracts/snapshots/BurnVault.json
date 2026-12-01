@@ -1,0 +1,18 @@
+{
+  "bootstrap": "118368",
+  "buyAndBurn_first": "225452",
+  "buyAndBurn_grid1": "141247",
+  "buyAndBurn_grid4": "220123",
+  "buyAndBurn_later": "117252",
+  "claim": "36104",
+  "deploy_create": "1667210",
+  "deposit_again": "16565",
+  "deposit_first": "33665",
+  "expire": "29588",
+  "previewSpend": "7626",
+  "receive_collectFees": "16362",
+  "setBurner": "34864",
+  "setMaxSpend": "26758",
+  "setPriceSource": "36938",
+  "setToken": "32861"
+}

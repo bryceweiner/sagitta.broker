@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Build config, the Playwright suite, the CLIs (cli/, bundled for Node), the Pages Function (functions/ and edge/,
+    // which run on Cloudflare's runtime: Request, Response, HTMLRewriter and fetch, which Bun has too) and the bun unit tests.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["bun", "vite/client"],
+    // vite.config.ts imports scripts/build-mode.ts with its extension, as Vite's native config loader wants
+    "allowImportingTsExtensions": true
+  },
+  "include": ["vite.config.ts", "playwright.config.ts", "playwright.local.config.ts", "playwright.site.config.ts", "e2e", "scripts", "cli", "functions", "edge", "src/env.d.ts", "src/**/*.test.ts", "src/**/*.test.tsx"]
+}

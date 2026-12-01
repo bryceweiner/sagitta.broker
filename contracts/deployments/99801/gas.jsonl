@@ -1,0 +1,6 @@
+{"step":"Proposer schedule Registry call 0x3ab8d942","gasUsed":57034,"tx":"0xfa9bafaa0fe641f4a1704d45b6b9cd7c0724f136c4aef422bcdd314663bedced"}
+{"step":"Execute execute Registry call 0x3ab8d942","gasUsed":47418,"tx":"0xdaab5811362c678fc4192fa0e2d31e0ca6271b3e6d5d96b2e79026baf466372a"}
+{"step":"SPCX / USD: commitMint UP","gasUsed":123852,"tx":"0x1d9a82ff85ef31ac6138d219cd9b4b6b30a9da50c4a457f8c809c76b9b7416d8"}
+{"step":"SPCX / USD: commitRedeem UP","gasUsed":156442,"tx":"0x6a12f7ecf4811c7066c95db526db6876ac5e2a7c7bd8a8e54e48ede0d00b9d54"}
+{"step":"USDAI / USD: commitMint UP","gasUsed":158052,"tx":"0x8adc2e9da391e0c0794c6368bceea0d38311c08abcdf7f3e04b7398fcd3ab7df"}
+{"step":"USDAI / USD: commitRedeem UP","gasUsed":156418,"tx":"0x27285929b21f45bce982e2113cf1edc6a5f5f568738a0fd85cace0d1c1a1cb6d"}

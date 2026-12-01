@@ -1,0 +1,58 @@
+---
+title: Why held pushes count
+description: A push that stands in the pool is a real price, and the market follows it. A push that doesn't stand never reaches a reading.
+---
+
+import { P } from "../../../lib/params";
+
+On a memecoin market, **pushing the coin's own pool is part of the game.** Sagitta keeps out the pushes that never
+really stand in the pool and lets the rest count.
+
+## Two kinds of push
+
+| | A push that never stands | A held push |
+| --- | --- | --- |
+| What it is | Move the pool and move it back before the moment a reading is taken | Move the pool and hold it through that moment |
+| Who can trade against it | Nobody at the reading: by then it is gone | Anyone, for as long as it stands |
+| What it costs | The pool's fee on the way in and out | The pool's fee on the way in and out, plus whatever others do to the price while it stands |
+| Effect on a reading | None | It is read like any other price |
+
+What "stands" means depends on the coin:
+
+- **Pump.fun and Pons coins.** A [pool reading](/oracles/pool-readings/) takes the pool's price at {P.poolMarks}
+  marks {P.poolGrid} apart, each the price after the last final transaction at or before its mark. A push counts at
+  a mark only if it is still in place at that mark, and it moves the whole reading only if it stands across all three,
+  for {P.poolHold}. Sagitta's price signers sign each reading, and every posted round is listed by
+  [`GET /api/readings`](/api/#readings).
+- **Montra coins.** A [price proof](/oracles/price-proofs/) is the pool's state at the end of a second, so a push
+  counts only if it stands across the end of that second.
+
+## Why held pushes count
+
+- **A held push is a real price.** While it stands, anyone can buy from or sell to the pool at that price, and the
+  pusher carries the risk of being traded against. A market that ignored it would be ignoring the coin's actual price.
+- **It can't be told apart from conviction.** A large buy that is then held looks the same on chain whether the buyer
+  meant to move a Sagitta market or simply wanted the coin. Any rule that tried to tell them apart would also discard
+  real moves.
+- **The reading has one job:** to keep out pushes that are gone by the moment it is taken. A held push is still there,
+  so it counts.
+
+## What stays blocked
+
+- **Pushes that never stand.** A push undone before the moment a reading is taken leaves no trace in that reading.
+- **Free options.** A mint committed while a push stands in the pool fills at the [first reading after its
+  commit](/glossary/#first-reading), which already includes the push (see [Delayed NAV](/trading/delayed-nav/)), so
+  nobody can buy into a push they can already see at the price from before it. To gain from a push, a position has to
+  be filled before the push lands, and carry the risk of that.
+- **Pushes that pay through a second price.** Stock tokens and Chainlink feeds are never priced from a memecoin's pool,
+  and neither they nor Sagitta's side tokens list as coins, so a push on a memecoin's pool moves only the markets on
+  that coin, each paying from its own pots.
+
+## What it means for you
+
+On a memecoin market the price is whatever the pool says, and someone with size can move it in either direction. When
+a coin has several markets, one push moves all of them at once, each paying from its own pots. Treat any held push as
+a full move.
+
+Before you size a position, check the pool's [manipulation cost](/markets/manipulation-cost/). Stock and Chainlink
+markets can't be pushed through a memecoin's pool at all.

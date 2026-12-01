@@ -1,0 +1,14 @@
+{
+  "name": "@sagitta/tokens",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./css/tokens.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.tools.json",
+    "test": "bun test",
+    "build": "bun scripts/build-css.ts"
+  }
+}

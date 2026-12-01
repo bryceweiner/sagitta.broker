@@ -1,0 +1,85 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["dependencies"]
+# Re-pin to the newest release with ≥ 2 months in the wild at the audit freeze (P1.5).
+solc_version = "0.8.37"
+# Elysium and Robinhood Chain (both ArbOS 61) run Cancun opcodes except BLOBBASEFEE/blobhash; never use those.
+evm_version = "cancun"
+optimizer = true
+# 200: the setting the Market's facets were measured at (docs/elysium-feasibility.md); a higher count grows them.
+optimizer_runs = 200
+# Elysium holds deployed code to the standard 24,576 B runtime and 49,152 B initcode, and .github/scripts/sizes.sh
+# and script/DeployCore.sol enforce that on src/. This higher limit is for test harnesses and mocks only.
+code_size_limit = 98_304
+# Every artifact carries its storage layout, which .github/scripts/layouts.sh reads through `forge inspect` (a cached
+# artifact without it fails the inspect). solc's metadata leaves the output selection out, so no bytecode changes.
+extra_output = ["storageLayout"]
+fs_permissions = [
+  { access = "read", path = "./test/fixtures" },
+  { access = "read", path = "./test/vectors" },
+  # script/DeployCore.sol reads creation code with vm.getCode; Deploy.s.sol writes its outputs under deployments/
+  { access = "read", path = "./out" },
+  { access = "read-write", path = "./deployments" },
+  # Deploy.s.sol recordBootstrap() reads forge's own record of run()'s broadcast (the bootstrap's receipt)
+  { access = "read", path = "./broadcast" },
+]
+
+[profile.default.fuzz]
+runs = 1_000
+
+[profile.default.invariant]
+runs = 256
+depth = 64
+
+# CI (FOUNDRY_PROFILE=ci) inherits everything above and runs ~1,000 cases per fuzz test. Deep fuzzing stays on the Mac.
+# It also hides solc warnings from dependencies/ (solady's deprecated memory-safe-assembly comments), so CI's
+# `forge lint -D warnings` fails only on warnings in our own code.
+[profile.ci]
+ignored_warnings_from = ["dependencies"]
+# solc reports at most 256 warnings and then adds warning 4591 ("more than 256 warnings"), which has no source file,
+# so ignored_warnings_from cannot drop it and `forge lint -D warnings` failed on it. solady 0.1.26's deprecated
+# memory-safe-assembly comments alone pass 256 under solc 0.8.37. The defaults stay, plus 4591 (too-many-warnings).
+# Past the cap solc reports nothing, so these builds cannot see a solc warning in our own code: CI's
+# .github/scripts/warnings.sh builds a copy without solady's comment and fails on any warning (fix round 2); that copy
+# drops "too-many-warnings" from this list, so 4591 itself fails it (fix round 3).
+ignored_error_codes = ["license", "code-size", "init-code-size", "transient-storage", "too-many-warnings"]
+
+[profile.ci.fuzz]
+runs = 1_000
+
+# CI runs `forge fmt --check`. These files predate that check and are not formatted yet: run `forge fmt` on
+# them (the default profile still formats them) and delete this list.
+[profile.ci.fmt]
+ignore = [
+  "src/core/lib/KeepMath.sol",
+  "src/core/lib/TwapMath.sol",
+  "test/fork/Fixtures.t.sol",
+  "test/unit/KeepMath.t.sol",
+  "test/unit/NavMath.t.sol",
+  "test/unit/RLPListReader.t.sol",
+  "test/unit/TwapMath.t.sol",
+]
+
+# Elysium first (mainnet 99901 and testnet 99801, where script/staging/StagingDeploy.s.sol deploys staging;
+# packages/config/src/elysium.ts and elysium-testnet.ts have the public endpoints), then Robinhood Chain's, which only
+# its fork suites use.
+[rpc_endpoints]
+elysium = "${ELYSIUM_RPC_URL}"
+elysium_testnet = "${ELYSIUM_TESTNET_RPC_URL}"
+rh = "${RH_RPC_URL}"
+rh_testnet = "${RH_TESTNET_RPC_URL}"
+
+[soldeer]
+remappings_generate = true
+remappings_regenerate = false
+remappings_version = false
+remappings_location = "txt"
+recursive_deps = false
+
+[dependencies]
+forge-std = "1.17.0"
+solady = "0.1.26"
+"@openzeppelin-contracts" = "5.7.0"

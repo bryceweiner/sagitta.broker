@@ -1,0 +1,89 @@
+---
+title: Stock tokens
+description: Tokenized stocks and ETFs from xStocks, Ondo Global Markets and Backpack, each priced from its own market and relayed onto Elysium by Sagitta's price signers, at 100×.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { P } from "../../../lib/params";
+
+Stocks lead Sagitta. A stock market follows one **tokenized stock or ETF** on Solana: a token an issuer mints against
+the share it holds. Three issuers mint them, and each token that lists has a market of its own on Elysium, at the same
+fixed 100× as every market. The token stays on Solana; its market reads its price, relayed onto Elysium (below).
+
+## The issuers
+
+| Issuer | Symbols | Decimals |
+| --- | --- | --- |
+| xStocks | The ticker plus `x` (TSLAx) | 8 |
+| Ondo Global Markets | The ticker plus `on` (TSLAon) | 9 |
+| Backpack | The plain ticker (TSLA) | 6 |
+
+A token gets a stock market only once the Registry holds its relayed feed on its feed list (below), never by its symbol
+or name, which anyone can copy. Its authorities prove nothing either: whoever creates a token sets them, and can hand
+them to any address.
+
+## Which tokens list
+
+**Only fresh, liquid tokens list.** A token qualifies while Jupiter's price for it is fresh, reported for a slot at most
+{P.listingFloorSlots} ({P.listingFloorTime}) behind Solana's newest, and backed by at least {P.listingFloorUsd} of
+liquidity, at each check during the token's trading hours.
+
+- **The feed list.** A stock token lists only once the Registry holds its relayed feed, set through the 72-hour
+  timelock: the feed the signer set deploys for that token's mint, and no other.
+- **New tokens.** Sagitta's keeper checks every known stock token against Jupiter daily and proposes the ones that
+  qualify for the feed list. Once a listing executes, the keeper lists the token's first market, and anyone may list
+  another (a [sibling](/markets/#several-markets-on-one-feed)).
+- **The quick stop.** A listed token whose price stops being fresh or liquid is caught within the hour: its price is
+  sampled every {P.stockWatch} during its trading hours, and {P.stockStrikes} failed samples in a row pause new mints
+  on every market of that token at once. A delisting is then scheduled through the timelock; if the token recovers in
+  the meantime, the delisting is cancelled and the timelock lifts the pause. Redemptions, waiting tickets and payouts
+  are never affected, and waiting tickets still fill at their own readings. Once a delisting executes, anyone can
+  retire the token's markets, which freeze at a reading taken after the retirement.
+
+If a token's price stops entirely, each of its markets freezes once its oldest waiting ticket has had no reading for
+{P.maxWait}, whatever the checks say.
+
+## Siblings by ticker
+
+One company can have a token from each issuer: TSLAx, TSLAon and Backpack's TSLA are three tokens, and each one that
+qualifies gets a market of its own, priced from its own token's trading. The board groups them under the ticker ("same
+ticker"), and the markets on one token are labelled "same token". Each token's lead market takes the token's symbol as
+its short link: `/m/tslax`, `/m/tslaon`, `/m/tsla`.
+
+| Token | Issuer | Name on chain |
+| --- | --- | --- |
+| TSLAx | xStocks | Tesla xStock |
+| TSLAon | Ondo Global Markets | Tesla (Ondo Tokenized) |
+| TSLA | Backpack | Tesla - Backpack Securities |
+| NVDAx | xStocks | NVIDIA xStock |
+| NVDAon | Ondo Global Markets | NVIDIA (Ondo Tokenized) |
+| NVDA | Backpack | Nvidia - Backpack Securities |
+
+## The price
+
+A stock market's reading is a **relayed price**: Jupiter's price for the token at a stated slot, which Sagitta's price
+signers read, sign and post on Elysium as a round of the token's relayed feed (see
+[Relayed prices](/oracles/relayed-prices/)). Every posted round is listed with its signers, its slot and the
+transaction that posted it by [`GET /api/readings`](/api/#readings).
+
+- **Per base unit.** The price is the token's market price per raw base unit (Jupiter's `usdPricePrescaled`), not per
+  displayed token. xStocks and Ondo pass dividends and splits on by changing a multiplier between base units and
+  displayed tokens, and a price per base unit carries straight through those changes. A split of {P.splitMin} or more
+  applied by adjusting balances, as Backpack does, is marked as a step, and a smaller one pays like any move. See
+  [Splits and dividends](/oracles/splits-and-dividends/).
+- **When a ticket fills.** At the first reading observed more than {P.feedLag} after the commit: a price Jupiter
+  reported for a Solana slot more than a minute after the commit (see
+  [first reading after a commit](/glossary/#first-reading)). A round lands within {P.postWindow} of its
+  observation, so every stored price was at most about a minute old when it landed.
+- **On demand.** Readings are posted for the tickets that wait on them, not on a schedule. After a quiet stretch, the
+  first reading carries the whole move since the last one, in one step.
+- **Its own market.** Each token is priced from its own trading, wherever it trades, not from the share on its home
+  exchange. A token that trades around the clock moves around the clock; one that pauses holds still (see
+  [Weekends and market hours](/markets/weekends/)).
+
+UP wins when the token's price rises. Pots, fees and payouts are always in HYPE.
+
+<Aside type="caution" title="Every update can be a big reading">
+  At 100×, a 1% move in a stock token pays about 63% of the losing pot. A token's price after a weekend or a quiet
+  stretch lands in one reading.
+</Aside>

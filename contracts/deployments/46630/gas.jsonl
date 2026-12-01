@@ -1,0 +1,164 @@
+{"step":"Safe schedule 5 operations","gasUsed":315776,"tx":"0x58a24be47f13358dc0b29520989ca26144d2d21ed77e45f589220c3cb9fc4885"}
+{"step":"Safe execute setup batch","gasUsed":284859,"tx":"0xd2f98ed3078c6800c164820e2364a8dd9ae0dfcf16cd51f253159e5e5d08c375"}
+{"step":"Safe execute setFeed ETH","gasUsed":176354,"tx":"0x4cd57b7dbccdf203f85198a109fcb81653978dfee63b61b503003ca663cb7475"}
+{"step":"Safe execute setFeed BTC","gasUsed":176354,"tx":"0x7b09367e0982bcc20c902846fcacaa95a24733eb2d60e4be968ea74ec1b6e2b7"}
+{"step":"Safe execute setFeed NVDA","gasUsed":176624,"tx":"0x05b4d35cbd0a9ff84d3516082c78e221b3f4f7fb0c800056a4f901ca370fbde4"}
+{"step":"Safe execute setFeed WSTETHXR","gasUsed":177632,"tx":"0x804f6ad9cb6ce8956964e178c32540a8b6b7fccdf8aaec99637fe692bd331d48"}
+{"step":"swap ETH→TSTA","gasUsed":142440,"tx":"0xed8acaa4d65688bed57a8e010d898537576914d13447548744e85d70881f5314"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x901851bb10d5a31f2e2a36642d33b45851ac8a173fd0675a20d440f2f81a4129"}
+{"step":"swap TSTA→WETH","gasUsed":148012,"tx":"0x7360f4d2d91fda1c664f210d1aad5e0b61a24b53bf4bedc963e4401bee94f2e8"}
+{"step":"swap ETH→TSTB","gasUsed":143503,"tx":"0x41dac2875687c3d7ed91c431ab2b46df2befc39ae933e1045c2e3a12ee0397e3"}
+{"step":"approve TSTB","gasUsed":46082,"tx":"0xb98b8b19aeafc5b86c619778a44379cfee50539b7e4783315d16b6c3d0b84f86"}
+{"step":"swap TSTB→WETH","gasUsed":131011,"tx":"0x015583de1b9ff271cadd6196248bb557de7793994a6678eda46578667e74204d"}
+{"step":"swap ETH→TSTC","gasUsed":143386,"tx":"0x4b656f7f5b2dbc16dc5c602bf0b1869d455b55f5cd5a6d7cb6e37cca2a102bc8"}
+{"step":"approve TSTC","gasUsed":46082,"tx":"0x7fb9fde40fdf40aaca7781e717145fb64c008e1d58a0facdfc666f213b3c4bdb"}
+{"step":"swap TSTC→WETH","gasUsed":130868,"tx":"0x91f851f8085d496e5e79bd2d11c3a119faca6bacfed051d440fa1b05291a2fa1"}
+{"step":"swap ETH→TSTA","gasUsed":126266,"tx":"0xb759ce801bcf1c1006041f01ae138f1bb7ab0fd92ff08b7fc875065e40146e60"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x3016d27607ec2c2d6ee423e3cab833a71ebd0d7453848cca9dddf39049cd7c0d"}
+{"step":"swap TSTA→WETH","gasUsed":113764,"tx":"0x98640b5ab6fa91df16fc55b59ca316e0a1c0e4e3ac5d121a708aea5b443d323a"}
+{"step":"list TSTA pool market","gasUsed":788447,"tx":"0xb4584c92d4e039768fcaccd0cb13d3f82aeaab967a55fa6b3a9ce241a57a3f13"}
+{"step":"list ETH feed market","gasUsed":742031,"tx":"0x7de75e88211e6e968a283964407616dd3086f10a2d4d676ba085d5a0c9f69f76"}
+{"step":"mint UP (pool)","gasUsed":167701,"tx":"0xc5a10997ba304571036b79479329f1c6b7f5f2dd26efa841ab9a57c7929415c0"}
+{"step":"mint DOWN (pool)","gasUsed":134297,"tx":"0x516f74099d1111d893112ccb63800f6525c84e7721107c5845c31ca95ff43724"}
+{"step":"mint UP (feed)","gasUsed":149418,"tx":"0xd1b5da0fbca04ab02e3ecb8f4218d6bcb05c0a02eaabb3cbb1fe23c057710588"}
+{"step":"mint DOWN (feed)","gasUsed":115230,"tx":"0x0e286bbc29e817b48199399a26b9f48446730d01d67db1b4857ae4c2c6c06ee0"}
+{"step":"swap ETH→TSTA","gasUsed":126270,"tx":"0x65e98604e4ba50b5d0a9523674407583bcf8e77e85e0c3262c7ea9da00cd78ab"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x5c3a2ed09c113d9ac8439287bf344e9744917401331dab3c1159641dd68f7ae4"}
+{"step":"swap TSTA→WETH","gasUsed":113794,"tx":"0x021f09b7e87faf6b2992262765346e49c162d594a6fe4a1315a5b10cdd745fd8"}
+{"step":"execute (pool: 2 mints)","gasUsed":292112,"tx":"0x8276332be6af27127173300e7085cd0ffccd66cee6c0c4d272b2714aea7c1285"}
+{"step":"round ETH 224443283762","gasUsed":55415,"tx":"0xf4b245e92307123fc9761a10cd689e3a70ac794e78305fbce6cab043d3f3716b"}
+{"step":"execute (feed: 2 mints)","gasUsed":297559,"tx":"0x2f2e08940a1b376546cd07992fddb2d0be10f03b9e52156f26132bddf7dd377c"}
+{"step":"swap ETH→TSTA","gasUsed":125340,"tx":"0x2cd089ff72684940a6be6c88d400331ddfef4b35812f575840d0003c64167a72"}
+{"step":"swap ETH→TSTA","gasUsed":125340,"tx":"0xf21213464d25014084da0829e7f01cfd1ed5ff95c673b3a04410792e098b145c"}
+{"step":"poke (pool)","gasUsed":75028,"tx":"0x65ce88cb36e73924caf2ee96d9c397e97446d7dd5fef591ec9361bc40bb2580e"}
+{"step":"round ETH 225565500180","gasUsed":55415,"tx":"0x3eb0989b217c4ef451584ef93d76e5469c14fa00ee0bfc8454c06f6658b483b6"}
+{"step":"poke (feed)","gasUsed":92752,"tx":"0x5548dbdb50a121a9bee99e65ff41eaf4ab95ca01ef363e2e94f96718f7cf4eee"}
+{"step":"redeem commit (pool)","gasUsed":168890,"tx":"0x3d3a0855e167a6663d13b2b4a95362a5f93c60274deba7b0a5b2f68a5d34bfe7"}
+{"step":"redeem commit (feed)","gasUsed":152897,"tx":"0xdd626381ba31f284e2cbab7a8bbd5be606c6210bbd9bb1e158ae961f2ccec432"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x789594f86e56a95be7216a7fa0c3eb73d7e1541a604a23dbde8039d2722d6e64"}
+{"step":"swap TSTA→WETH","gasUsed":112824,"tx":"0x088fbf4380d2321842f05bf1f8f71f6c11d16502eb1f8ce081d9c152ea61a424"}
+{"step":"swap ETH→TSTA","gasUsed":125340,"tx":"0xd5e786eb002aa5c90241b0b9ce18a90d01a2b0ada56e9fda29d63fa854952806"}
+{"step":"execute (pool: redeem)","gasUsed":161093,"tx":"0x2769906de4994f9e94fd12c4e0ea49d2bfb56d79454f4c5e9b7f61bae124f382"}
+{"step":"round ETH 225114369179","gasUsed":55415,"tx":"0x59a163ec341f45236be46c38d7f863d9b74ff99c712d94376cef03a5bc3ef7a1"}
+{"step":"execute (feed: redeem)","gasUsed":166680,"tx":"0x67c8fd380788bfcd0619d4332010479a16f85695d2a4ffb431e231f59733c364"}
+{"step":"claim 9472604480798 wei (pool)","gasUsed":38820,"tx":"0xac790f0e38a6936d029a324ce19ecc29b678d2c309e74d69f38f60edc03d2974"}
+{"step":"collectFees (pool)","gasUsed":63893,"tx":"0x94432c3701047076a17c3d11b037bd4c30583dd1c9576f9a7aff014f4b3c9248"}
+{"step":"claim 10243576309873 wei (feed)","gasUsed":38820,"tx":"0x5678017092a20279b47c79150d3ad10bd828c5424c6b970656b8b4dc75a70cb1"}
+{"step":"collectFees (feed)","gasUsed":46793,"tx":"0x2a99f14f26fe28e47a3950bea08bbafa1dbac0bec28c5c3bf968fcedcbee4c35"}
+{"step":"Safe schedule Registry call 0x3ab8d942","gasUsed":98897,"tx":"0x0b35d502777a0e33a0a5d1cba13baefb18124203af70fd880f93d932ec04a3d8"}
+{"step":"Safe execute Registry call 0x3ab8d942","gasUsed":90266,"tx":"0x5dcee1a8034b00965dff71d42a687aaef3bd6917e852674344723c4b4ab934c1"}
+{"step":"Safe schedule 5 operations","gasUsed":323459,"tx":"0x8f4c1e0a6fb7dbf3ad8cc9a663f745e5d3289d98bd85e92ece8d264e4e45af5d"}
+{"step":"Execute execute setup batch","gasUsed":385975,"tx":"0x638cc43c5231ff57745b3406f0040a15b943a922d66d0901ad939f2f86d03a54"}
+{"step":"Execute execute setFeed ETH","gasUsed":131957,"tx":"0x5df87caef92a44fb2c5952f2e2fb3b143af6177cf9e0b213427512fa45d706d9"}
+{"step":"Execute execute setFeed BTC","gasUsed":131957,"tx":"0x708d1caed326c6ab2763d530e09459bb40dd9909454757426f47fcaeabfc50bc"}
+{"step":"Execute execute setFeed NVDA","gasUsed":132227,"tx":"0x696833d31123d563993b4a1f499ef24cabc645c39278f82b783fe3a70b82d1bc"}
+{"step":"Execute execute setFeed WSTETHXR","gasUsed":133247,"tx":"0x3cb0f28f9da0180b958ae1193b54fce44780fef161210d59b730d3610b49c31c"}
+{"step":"buy TSTV","gasUsed":104899,"tx":"0x70a5f6cdfa927ba50016fd61c0c3e4b4750dab3b8fce418f6f4637606abe173c"}
+{"step":"list TSTV v4 market","gasUsed":1218242,"tx":"0x195a8994d4827155f7027e7adbf16e0acd7a580d3da576325fc9c61578df75a2"}
+{"step":"mint UP (v4)","gasUsed":176249,"tx":"0x7df15b9613121bc3dab79b480d7f900449f8f93e5ae0f03b49340a0cbb255c4f"}
+{"step":"mint DOWN (v4)","gasUsed":128300,"tx":"0xd8e57d26103467194a0cd45bd53cd7589a2356de3a666f202ca92195c8a1ec77"}
+{"step":"buy TSTV","gasUsed":88648,"tx":"0xfd16f7ca8dcefbebc7c0eb6b17db9ce90469a3ae31b97533b0bfcf94d438af1b"}
+{"step":"Safe schedule 5 operations","gasUsed":323459,"tx":"0x1d791e72518519fba3cbad2d567eda95448de637eb2bad6794a0008186c15c33"}
+{"step":"Execute execute setup batch","gasUsed":385975,"tx":"0x946e8d3a288f3a35f37594b0a8a3dd40e3d25999d90019b7dbd64cc6f79cb755"}
+{"step":"Execute execute setFeed ETH","gasUsed":131957,"tx":"0xfdf8439b92f822275bda88fe78b3b6ee8de59672398699902fbb6cdeca8553a6"}
+{"step":"Execute execute setFeed BTC","gasUsed":131957,"tx":"0x7606e953b4fd2e1b1eb68223e97655ed3ab8e6eadd02ee98b7354b5291295606"}
+{"step":"Execute execute setFeed NVDA","gasUsed":132227,"tx":"0x27b8d6600c2c444f2664ee1cfe27477d5eb2623cfeddc7675be6c8d7fabb1b69"}
+{"step":"Execute execute setFeed WSTETHXR","gasUsed":133247,"tx":"0x28caa486063ba5e88635e670b2710e238ed317bd63a69641b779ee143d1ea38c"}
+{"step":"swap ETH→TSTA","gasUsed":126324,"tx":"0x547d78eb64247b1297621d699718e468dfff336dc40a08f970b8d066f7d8cd7c"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0xdba2ac8032a0577a0a417b2802b9ba82f8a8b462f7651c010d216b5c740fcd4c"}
+{"step":"swap TSTA→WETH","gasUsed":113794,"tx":"0xec5a30fd4e3e98e0b5f3e8d7a474c27aa8a902b7b78ed7ee9d2ff0247acbbf49"}
+{"step":"swap ETH→TSTB","gasUsed":127421,"tx":"0x38c42b5d93fc7088dd52135023388f07bd95df6dc1b034a537b86bbf18b01e70"}
+{"step":"approve TSTB","gasUsed":46082,"tx":"0x670d64c90f43feb5423d984b869df1700f25b797755e556ee9de7883d4a477c2"}
+{"step":"swap TSTB→WETH","gasUsed":113843,"tx":"0x19bf531605cd3131f8fb41a20fbeea7944c0fc5c75079ae27f591e15dfa07206"}
+{"step":"swap ETH→TSTC","gasUsed":125346,"tx":"0x2eee3509bccc22779ad649ff493db0daac84e5e2260641cb2e87b08780fb61e6"}
+{"step":"approve TSTC","gasUsed":46082,"tx":"0x63c842a47c9a77507529acef4fddae29b176caee75b015cae74baa1dbe0df059"}
+{"step":"swap TSTC→WETH","gasUsed":113720,"tx":"0x0652d23368c6881e4e6e2dc0090033b1fd917847739d216a78094b4418fb8d06"}
+{"step":"buy TSTV","gasUsed":88684,"tx":"0x15d25edf0419ea295d74a46a78210273c5c966244db350409b3183fb270cd2b9"}
+{"step":"list TSTV v4 market","gasUsed":1201154,"tx":"0xffabcaa6f94f568aa8f2cb0ee749206ee4bab1b00dc1cae7bc4774abe2f5a8e6"}
+{"step":"mint UP (v4)","gasUsed":176249,"tx":"0xe5a0850f9cba7b4da351f5f059fdbfb208501b8f2491a60ca0a93755920cbf9a"}
+{"step":"mint DOWN (v4)","gasUsed":128300,"tx":"0x5319b73dc7740335829f9078273faa918c998235c24c3f6c621bfab81f2a946e"}
+{"step":"buy TSTV","gasUsed":88744,"tx":"0x3ee5dce4ec77b5bc01eb5148d3ec8f237f1a3dad02d6af85dd4cfd78742937c8"}
+{"step":"swap ETH→TSTA","gasUsed":126342,"tx":"0x0c2bdc88a8c9691eea281b076e515eafbc1108b4c45ae743ecddd495332c20fb"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x0b747a2a0408f0f620185a28b16feb382eaba8809d872a2fea7705713f91eb3f"}
+{"step":"swap TSTA→WETH","gasUsed":112824,"tx":"0xc05a2b6ed8c365964b6797035d8b08c67d7482c065994e4aa1b70bab82a4ed69"}
+{"step":"list TSTA pool market","gasUsed":831402,"tx":"0xe5fd3dfe820bdb204ce216fdf38d35d92cc8991a4b2ae141a0863e97f012f2b7"}
+{"step":"list ETH feed market","gasUsed":752306,"tx":"0x1460f84f526e7bd40f89c319d4508ba5a931a763bdbb38d75a68678cc6b95ed0"}
+{"step":"mint UP (pool)","gasUsed":175771,"tx":"0x2ed2ba6da0d191925fcdd65a47955e3587eac2e0f8ca81f7c9c9bd94c6abaf6f"}
+{"step":"mint DOWN (pool)","gasUsed":142366,"tx":"0x5697ead09d4f2627b6eea87a6a6ed7a98a6a6acda7dd344616179d4951a41a49"}
+{"step":"mint UP (feed)","gasUsed":152728,"tx":"0x81ada248c03e9d7ffb3fcecb702884926af76d5ca20c629e83037ac24b2018dc"}
+{"step":"mint DOWN (feed)","gasUsed":118540,"tx":"0x8097f6cc75047ab5b7bfe76b64c3a85dcd37c4c951116beb6348c7a7177dad2b"}
+{"step":"swap ETH→TSTA","gasUsed":126286,"tx":"0x8d06d0f004b46fb2ce8e3ac033fe8500cfd92986b09719d8e178da0b435c950a"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0xd8ee294a23651a6947daf9200f899245b96351c4dfb57d7ff5801a0ff7012bca"}
+{"step":"swap TSTA→WETH","gasUsed":112824,"tx":"0x8a76f17414a6f4b2a975ee73fa64655348ce79d04851ba286f4312f55429a843"}
+{"step":"execute (pool: 2 mints)","gasUsed":294517,"tx":"0x8fc8b35301491e832f7b22af3d4590076b63e47b2170da9b3d11786c746d4a7b"}
+{"step":"round ETH 212619874488","gasUsed":55415,"tx":"0x14cf741a242bdca984632ff534fe77a4b965bfc88783cdb4f494e1184d8335e8"}
+{"step":"execute (feed: 2 mints)","gasUsed":299870,"tx":"0x5e41c5d12dcbd7667a6e26ee1f6907205820c47e21327b4ba74790c22c361a29"}
+{"step":"swap ETH→TSTA","gasUsed":126270,"tx":"0x01949fbafd57ccf0638443c7e93167dae9f894eb28621b0d6c49dd4f739e1599"}
+{"step":"swap ETH→TSTA","gasUsed":125340,"tx":"0x415d8d385e7dd133ce3a47032b8bbf46dbcea863c3a5db95e4e7a3491ac4c33e"}
+{"step":"poke (pool)","gasUsed":75290,"tx":"0x06a27409ae41c778b2fd3b4df6a44076e20356bca8dc70b556b0565cc69ce67b"}
+{"step":"round ETH 213682973860","gasUsed":55415,"tx":"0x2b91a57068637e42d84857c3c8cadba049e53d1a7434ecc5671ccef1692d6bec"}
+{"step":"poke (feed)","gasUsed":93121,"tx":"0xc1077e04dd2c61119b378579c51531b7833e7cfe9c2ebfbd1002b51d9172eaf2"}
+{"step":"redeem commit (pool)","gasUsed":172107,"tx":"0x3ada3a54fa9f44dbc056f5d0635322655fe2d78eb2352970c95b77205c9dca77"}
+{"step":"redeem commit (feed)","gasUsed":156062,"tx":"0x9d0252e6120bfb0f1208777cca60480c6316dc69e41915def8b0cccc166a2557"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0xff3b3ab14f5305bd6e2e6d86471a6aa18acb17e49656ddbdf2feb0ab7ca3becd"}
+{"step":"swap TSTA→WETH","gasUsed":113820,"tx":"0xcd140bffb074b3b4771c677952464f608b707176fbef62b8ee179ee3cece1169"}
+{"step":"swap ETH→TSTA","gasUsed":126285,"tx":"0x0c0d256ae9052dd21971308c356ab0c5a32b104fc238a77a3438ecdba5740a53"}
+{"step":"execute (pool: redeem)","gasUsed":162412,"tx":"0xcacfb18d9bb88a22c0763565dbb4c178accc38c9020b5d005e997a5614544042"}
+{"step":"round ETH 213255607912","gasUsed":55415,"tx":"0xc6db25a0d6a121a3b11b0d36b9026185caa9e622eccca756af056ee6fd29234d"}
+{"step":"execute (feed: redeem)","gasUsed":167906,"tx":"0x78cc58a4d581b96edfc362cd69f26ff157e8284f3363f64bbc05f96b02e4a30d"}
+{"step":"claim 8884315827277 wei (pool)","gasUsed":38868,"tx":"0x18f2419567bb4ba34ac0d21f9f3c397cd571ffcc1901c27f37aba013299f0c1b"}
+{"step":"collectFees (pool)","gasUsed":64671,"tx":"0xb672dac3d0df7efb4d810b63eb66a3065e3db98526eefd9d66b0c3b2fd5aa64c"}
+{"step":"claim 10243576310366 wei (feed)","gasUsed":38868,"tx":"0x833e3924069b3c569fa226644b6816336ca7fe02e011134f92dd4c6613d79622"}
+{"step":"collectFees (feed)","gasUsed":47571,"tx":"0xe65b970c3ff651e81857d2c359843a8b1e74d4212268bfda4c824120a5ee30b6"}
+{"step":"Safe schedule 5 operations","gasUsed":323437,"tx":"0x5e4f294d4312a2c2a3846d3c3ba0566e1f64b50b3af0bad9bed37e817f4a2230"}
+{"step":"Execute execute setup batch","gasUsed":374930,"tx":"0x4f6e6f9373a4210a376e36f2582b5d49cc406574e4d48a7d03008c3bf631de9e"}
+{"step":"Execute execute setFeed ETH","gasUsed":133193,"tx":"0x8585b27f21b4ade72c459ca1ac9b1af21efc503c7fdb9dbf1793c1c7978e8175"}
+{"step":"Execute execute setFeed BTC","gasUsed":133193,"tx":"0xf899a225c58f505881509b09fb0b901112b280fcc530aa07b8c6bda55313d6be"}
+{"step":"Execute execute setFeed NVDA","gasUsed":133463,"tx":"0x028fd8cbbbe80fb54d246a92ea7bc9b0a8089e0ad3d6ae556a072071bb784f88"}
+{"step":"Execute execute setFeed WSTETHXR","gasUsed":134483,"tx":"0x930eeb588bb2152dbdee9afc8f87583b7948e9009cc0b612f9fd20a1d0be9aeb"}
+{"step":"swap ETH→TSTA","gasUsed":126256,"tx":"0xc44e221a1366bf09dd41ed747f048069af5d33e506367f3bd6f0ffa11f272c98"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x4d252cc7b3087e11b951d79473c9d4d563b3c4039c0c730050c5662c9b9ba299"}
+{"step":"swap TSTA→WETH","gasUsed":113778,"tx":"0xdc8b00b2ec3e8c4250cdfac22f2a5db46a922ef89b8ca6c4a337df7e5540d608"}
+{"step":"swap ETH→TSTB","gasUsed":127445,"tx":"0xf988398a8f6a83adb063dea27f8d815d6df47c3f856a22e40816474aa2f0e880"}
+{"step":"approve TSTB","gasUsed":46082,"tx":"0x006808f7024ba476792cccf00945da39af81ea4fda95198fcca24bca22df9687"}
+{"step":"swap TSTB→WETH","gasUsed":113873,"tx":"0x2bf61760311470786d7f122229a16e64c666c26254aac19742e5350c7c5c338e"}
+{"step":"swap ETH→TSTC","gasUsed":126316,"tx":"0xf54a0aab374bd3eed6753548f1f47f1ca0fc1a98e1d26afe4dfc4e321fc7ac66"}
+{"step":"approve TSTC","gasUsed":46082,"tx":"0xec1eef82b9ec938d4a2ce6a54217a3e7d36536822eee169385ca4a99b3401442"}
+{"step":"swap TSTC→WETH","gasUsed":113750,"tx":"0x3cdf0d67c502f8c79c5f5cc735029a1f2ae5444af84ef33edc0170a389a711e7"}
+{"step":"buy TSTV","gasUsed":88652,"tx":"0xf3142a16e0b49330b3857b43e8f773a5954a3e3780bf9b2a0622b0d4ea626ee2"}
+{"step":"list TSTV v4 market","gasUsed":1203045,"tx":"0x6870f42f0472e7ff938f3cfe81d154540006acd068ea1f3fba109fc3a92eaecc"}
+{"step":"mint UP (v4)","gasUsed":176294,"tx":"0xf34971e249e79bec1ba88e89a9b8851b00ac1674640b1e7db0df925d84b7f268"}
+{"step":"mint DOWN (v4)","gasUsed":128345,"tx":"0x24513cdd4d1ea780dc755796029103dfe2c4dedeab764f6fd2d3171581bb6fc2"}
+{"step":"buy TSTV","gasUsed":88712,"tx":"0x37fdd241c92de60a46132944195c440d5e01440820805bdbf9653dd02b04f440"}
+{"step":"swap ETH→TSTA","gasUsed":126256,"tx":"0xc05046a38a3f217c9616499e806824e8a9a92d2e9070cfcb155b69981199f8f5"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x1c100ec88e50bfb7617e6fb5ebd924f673284c969b466f5f204dc7f2468bd121"}
+{"step":"swap TSTA→WETH","gasUsed":113796,"tx":"0x466ebfafa3b678f3c4d4a8ccbba633c89ddcfbcb9fb149fa4daa76e7cc8808aa"}
+{"step":"list TSTA pool market","gasUsed":833602,"tx":"0x41ee4be4a37f179906078f311d332b4de3eabecc382330778d1f6adb22db1451"}
+{"step":"list ETH feed market","gasUsed":754461,"tx":"0xdf342f5b034d938fbb48afbad489fa83534b6d78ccd6ab737983315e46d85cf0"}
+{"step":"mint UP (pool)","gasUsed":175816,"tx":"0x92dfc76bb3889f263c5cea7e42ed2cb4c8f70f0d910d40caf4c500193f20165a"}
+{"step":"mint DOWN (pool)","gasUsed":142411,"tx":"0x248408d7d1f91d9dfacc298242b253e46a124033a01ad608339edfbd10e020b6"}
+{"step":"mint UP (feed)","gasUsed":152773,"tx":"0x39e85716f4ae32ce02f58379287546d9083ad1930c33c0c8e9b3afbdd83c485f"}
+{"step":"mint DOWN (feed)","gasUsed":118585,"tx":"0x5154598906d319f99cc005c24a76f89cbec30718eeb2339e15720f56a9f834df"}
+{"step":"swap ETH→TSTA","gasUsed":126308,"tx":"0x34a82853ed59a8d8e69c17d4dffb707850372b9ff77f98d96e31ee379540994b"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0x18a79203487d3ac03291a5e4da2b9efe57672d68d44761a90b3604aa4362f7ee"}
+{"step":"swap TSTA→WETH","gasUsed":113784,"tx":"0xbe90bc8760f3a38f19271270d0a982fda01a7793dcdb88387be0bddcf701364c"}
+{"step":"execute (pool: 2 mints)","gasUsed":294517,"tx":"0x24a6bc0757a4de727eec9b8a81f920fb6407d117a946b7cf9dfc8c674a956c5a"}
+{"step":"round ETH 201725624450","gasUsed":55415,"tx":"0x709a1f23e8c64cc1d2f24d8d0f894ce58e26d3012f8a797edc3bc828e42a2769"}
+{"step":"execute (feed: 2 mints)","gasUsed":299870,"tx":"0xe8ed7adf3c3a32ba327d55ed4650e564147adbc90a3d7f3cf87491b3c914859f"}
+{"step":"swap ETH→TSTA","gasUsed":126294,"tx":"0x20431eb1726b5e5052bc74bad29b0db73b7fc6a8bbbbd9adaf939fdb49fe89d8"}
+{"step":"swap ETH→TSTA","gasUsed":126258,"tx":"0x7fa3c6458aa01710ae0a71cdb07ac2072f28ac1e2ff5f582b2a5a9355342094a"}
+{"step":"poke (pool)","gasUsed":75290,"tx":"0x45362a6a1e87870159aac26a36fb4d15e586299f070598f3522bb1566df89053"}
+{"step":"round ETH 202734252572","gasUsed":55415,"tx":"0xd124a1b8b638ab79f59c7a5d5d4b15f90d234332c671e00435f52cbe91a9ae7c"}
+{"step":"poke (feed)","gasUsed":93121,"tx":"0x2ccbb6ba8278cb79d55907b8022a9ca481c1ce539a7a32fcf92f4549eeef24b8"}
+{"step":"redeem commit (pool)","gasUsed":172107,"tx":"0x681435c949de4630a7c61cb3ee8ab2fb934abf69e593f94e7824e2b9f30e6597"}
+{"step":"redeem commit (feed)","gasUsed":156062,"tx":"0x5e91c796aeac1bf4518429ae933f9826cb0fba0e15a53a0443351bb60feeae79"}
+{"step":"approve TSTA","gasUsed":46082,"tx":"0xb87bbf1c6169ebc1a799252d459b691a1e9b63793f779e05c95dd4cdab7bb218"}
+{"step":"swap TSTA→WETH","gasUsed":113796,"tx":"0xb92818f4c14d0954c38043bd32c47d10f3b65fde5fac0cf5ff5f87f32d5bc3fe"}
+{"step":"swap ETH→TSTA","gasUsed":126272,"tx":"0xa29acb0e8cea6f498c1769251b310d02d28e9e48a6fd44b53aafbda7fc50591f"}
+{"step":"execute (pool: redeem)","gasUsed":162412,"tx":"0x587a106429bdbb1c7e0066b320c68faa769dc250a3051f325b954f2f6e9ede0f"}
+{"step":"round ETH 202328784066","gasUsed":55415,"tx":"0x0c59fb94a552565310258a0d8ab2940bcccc8ebb843fd6792c7a8255177e8a26"}
+{"step":"execute (feed: redeem)","gasUsed":167906,"tx":"0x2f33e1e214a04559a5a59d0b051922f79828289c6979c5905e0aab56d3109595"}
+{"step":"claim 8586889122931 wei (pool)","gasUsed":38868,"tx":"0x10095b744dba74382dc129f510acf0c6434df20e2967e8260b7ee3b0ec924ec8"}
+{"step":"collectFees (pool)","gasUsed":64671,"tx":"0x2e1dbee9a723385bad6b1ce460f8b9082bf7a0208fba3d7a80961558a8f6bf57"}
+{"step":"claim 10243576309793 wei (feed)","gasUsed":38868,"tx":"0xa0c80eb0180d100bfc5cfa483661aefe49276c675d19f2035eb88c52c349a398"}
+{"step":"collectFees (feed)","gasUsed":47571,"tx":"0x63f05c5f269cd22ff88c4c0bbc02de3f757a82dbc19a9045d4d88e7a2b75d826"}

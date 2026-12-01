@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Sagitta</title>
+  <!-- glyph.svg on the base indigo, square corners -->
+  <defs>
+    <linearGradient id="copper" gradientUnits="userSpaceOnUse" x1="30" y1="2" x2="2" y2="30">
+      <stop offset="0" stop-color="#ffc8a2"/>
+      <stop offset="0.4" stop-color="#f0915a"/>
+      <stop offset="1" stop-color="#c8643a"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" fill="#0b0a1f"/>
+  <path d="M13.4 7L3.01 25L23.79 25" fill="none" stroke="url(#copper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.4 7A13.65 13.65 0 0 1 23.79 25A135.2 135.2 0 0 0 13.4 7Z" fill="url(#copper)"/>
+  <path d="M3.88 24.5L24.49 12.6" fill="none" stroke="url(#copper)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M28.99 10L25.23 17.48L24.49 12.6L20.63 9.52Z" fill="url(#copper)"/>
+</svg>

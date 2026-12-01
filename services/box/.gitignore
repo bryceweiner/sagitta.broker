@@ -1,0 +1,2 @@
+# local runs keep their database here (BOX_DATA_DIR defaults to ./data outside systemd)
+data/

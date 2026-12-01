@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Platform-free: ES2022 only. No DOM lib and no @types (bun, node), so src cannot reach window, document, process,
+    // fetch or node:* without failing this check. The future Expo app reuses this package.
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

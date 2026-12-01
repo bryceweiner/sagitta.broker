@@ -1,0 +1,25 @@
+{
+  "name": "@sagitta/sdk",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "@sagitta/config": "workspace:*",
+    "viem": "2.57.7"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.dev.json",
+    "test": "bun test",
+    "vectors": "bun scripts/gen-vectors.ts",
+    "listing-vectors": "bun scripts/gen-listing-vectors.ts",
+    "abis": "bun scripts/gen-abis.ts",
+    "abis:check": "bun scripts/gen-abis.ts --check",
+    "relayed-vectors": "bun scripts/gen-relayed-vectors.ts"
+  },
+  "devDependencies": {
+    "@sagitta/config": "workspace:*"
+  }
+}

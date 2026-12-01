@@ -1,0 +1,36 @@
+{
+  "name": "@sagitta/config",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./testnet": "./src/testnet.ts",
+    "./elysium": "./src/elysium.ts",
+    "./elysium-testnet": "./src/elysium-testnet.ts",
+    "./solana": "./src/solana.ts",
+    "./sagitta": "./src/sagitta.ts",
+    "./feed-identity": "./src/feed-identity.ts",
+    "./origins": "./src/origins.ts",
+    "./deployments": "./src/deployments/index.ts",
+    "./deployments/46630": "./src/deployments/46630.ts",
+    "./deployments/4663": "./src/deployments/4663.ts",
+    "./deployments/99901": "./src/deployments/99901.ts",
+    "./deployments/99801": "./src/deployments/99801.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.dev.json",
+    "test": "bun test",
+    "snapshot": "bun scripts/snapshot.ts",
+    "snapshot:write": "bun scripts/snapshot.ts --write",
+    "mainnet-record": "bun scripts/mainnet-record.ts",
+    "elysium-record": "bun scripts/elysium-record.ts",
+    "sol-snapshot": "bun scripts/sol-snapshot.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0"
+  },
+  "devDependencies": {
+    "viem": "2.57.7"
+  }
+}

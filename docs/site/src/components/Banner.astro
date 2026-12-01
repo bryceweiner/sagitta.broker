@@ -1,0 +1,43 @@
+---
+// Replaces Starlight's Banner.
+// - The staging build (src/lib/build-mode.ts) opens every page with a notice that it is not the published site.
+// - Starlight's own `banner` frontmatter still renders after it.
+import { buildMode } from "../lib/build-mode";
+
+const { banner } = Astro.locals.starlightRoute.entry.data;
+const staging = buildMode(import.meta.env.MODE) === "staging";
+---
+
+{
+  staging && (
+    <div class="mode-panel" data-pagefind-ignore>
+      <p class="mode-note">
+        Staging build: these pages also describe the Elysium testnet. The published site is built without it.
+      </p>
+    </div>
+  )
+}
+{banner && <div class="sl-banner" data-pagefind-ignore set:html={banner.content} />}
+
+<style>
+  /* The build-mode note. Its class names say nothing about the mode, since production ships this CSS. */
+  .mode-note {
+    margin: 0;
+    padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
+    background: var(--color-warn);
+    color: var(--color-base);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .sl-banner {
+    padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
+    background: rgba(27, 25, 69, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-text-primary);
+    text-align: center;
+  }
+</style>

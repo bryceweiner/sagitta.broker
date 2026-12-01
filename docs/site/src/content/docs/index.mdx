@@ -1,0 +1,41 @@
+---
+title: Sagitta
+description: ±100× UP and DOWN pots on Elysium, settled in native HYPE.
+template: splash
+hero:
+  title: Sagitta
+  tagline: ±100× UP and DOWN pots on Elysium, settled in native HYPE. Every price reading moves money from the losing pot to the winning one. Nothing liquidates.
+  image:
+    file: ../../../../brand/mark.svg
+    alt: The Sagitta mark, a drawn bow with an arrow nocked, inside a ring of rays.
+  actions:
+    - text: How it works
+      link: /start/how-it-works/
+      icon: right-arrow
+      variant: primary
+    - text: Markets
+      link: /markets/
+      variant: secondary
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="Trading" icon="random">
+    Mint [UP or DOWN](/trading/up-and-down/) with HYPE, hold while each reading pays the winning pot ([the keep
+    factor](/trading/pots/)), redeem at NAV. Both fill at the [first reading after your
+    commit](/glossary/#first-reading) ([delayed NAV](/trading/delayed-nav/)), 4% each way.
+  </Card>
+  <Card title="Markets" icon="list-format">
+    [Stock tokens](/markets/stock-tokens/) from xStocks, Ondo and Backpack first, then SOL, BTC and [every other crypto
+    asset with a Chainlink feed on Solana](/markets/chainlink/). Fixed 100×, no caps.
+  </Card>
+  <Card title="Oracles" icon="magnifier">
+    [Relayed prices](/oracles/relayed-prices/): each round signed by Sagitta's price signers and held to fixed rules
+    on chain, never a live price. Every round is public: [`GET /api/readings`](/api/#readings).
+  </Card>
+  <Card title="Build" icon="setting">
+    [Parameters](/parameters/), [contracts](/contracts/), the [API](/api/), the [SDK](/sdk/), the
+    [agent CLIs](/agents/) and [keeper work](/keepers/) that anyone can run.
+  </Card>
+</CardGrid>

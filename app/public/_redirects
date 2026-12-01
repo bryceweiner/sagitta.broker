@@ -1,0 +1,7 @@
+# Cloudflare Pages. The API lives at api.sagitta.broker; the apex keeps the old /api paths as a GET-only legacy
+# redirect (owner checklist, "API and web"). Every other path falls through to the SPA (no 404.html, so Pages serves
+# index.html).
+/api https://api.sagitta.broker/api 308
+/api/* https://api.sagitta.broker/api/:splat 308
+# security.txt is the docs site's (RFC 9116, regenerated with each docs build).
+/.well-known/security.txt https://docs.sagitta.broker/.well-known/security.txt 301

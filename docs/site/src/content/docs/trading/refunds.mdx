@@ -1,0 +1,114 @@
+---
+title: Refunds
+description: When a ticket is refunded instead of filled, what a lost Montra ticket gives up, the make-whole policy, what a freeze does to the tickets still waiting, and how a refund is paid.
+---
+
+import { P } from "../../../lib/params";
+
+A ticket only ever fills at one reading: the [first reading after its commit](/glossary/#first-reading) (see
+[Delayed NAV](/trading/delayed-nav/)). It never fills at some other price. In the few cases where it can't fill, the
+market refunds it, whole and with no fee, except on a [Montra coin's market](/markets/montra/), where a ticket whose
+own price went unproven gives up a [forfeit](#the-forfeit):
+
+| Ticket | Refund |
+| --- | --- |
+| Mint | Your HYPE back |
+| Redemption | Your side tokens back |
+
+A refunded ticket never fills at any NAV. Refunds go to the ticket's `refundTo`, the committer unless the commit named
+another address.
+
+A relayed market never loses a ticket's reading: every relayed round stays in its feed for good, readable by its id, so
+a keeper that comes late still finds the reading each ticket fills at. That holds for stock, Chainlink, Pump.fun and
+Pons markets alike. A ticket is refunded only in the cases below.
+
+## Lost tickets on Montra markets
+
+A Montra coin's prices arrive as [price proofs](/oracles/price-proofs/), and each must be proven within
+{P.proofWindow} of its second.
+
+- **Lost.** If a ticket's price isn't proven within {P.proofWindow} and a later price of the pool has been proven, the
+  ticket is refunded minus the forfeit. If it has already waited {P.maxWait} when a call reaches it, the market
+  freezes for silence instead (below), and no forfeit applies.
+- **Pending.** If nothing later has been proven either, the ticket waits, and no forfeit applies. If it still has no
+  price {P.maxWait} after its commit, the market freezes (below).
+
+### The forfeit
+
+A ticket settled because its own price went unproven gives up **its proof fee and {P.forfeit} of its principal**,
+rounded up to the next wei or share. Both go to the burn, and no account receives either.
+
+| Ticket | Gives up | Gets back |
+| --- | --- | --- |
+| Mint | Its proof fee and {P.forfeit} of its gross, from the HYPE it committed | The rest of its HYPE |
+| Redemption | Its proof fee and {P.forfeit} of its shares (at least one share), which are sold at the current NAV into the burn | The rest of its shares |
+
+The shares a redemption gets back are still a share of their pot: they gain or lose on every later price, and if the
+side drops below {P.minLive} it [plays at reduced size](/markets/montra/#small-sides-play-at-reduced-size).
+
+**Why it exists.** So that every ticket settles on its own price, win or lose.
+
+**At a loss-run freeze.** The forfeit also applies when a [loss run](/oracles/price-proofs/#loss-runs) freezes the
+market: every ticket whose own price was lost pays it, not only the first, and the tickets behind a lost one are never
+refunded in full because of it.
+
+**Nothing else forfeits:** not tickets that fill at their own price, not tickets that wait {P.maxWait} without their
+price applying, whether or not a later price was proven, not tickets placed after the freeze was due, not redemptions
+waiting on a retiring market's final price, not commits into a frozen market, and not a ticket set aside by a
+settlement bug. Where the ticket doesn't fill, its proof fee comes back; a filled ticket pays it to the poster; a frozen
+market charges none. Pump.fun and Pons markets never forfeit: a missed round only makes their tickets wait.
+
+## Make-whole
+
+Sagitta refunds a forfeit when all three of these hold:
+
+- Sagitta's own prover had the price due and didn't post it within the proof window;
+- every later price that applied before the ticket settled was sent by Sagitta's own provers, judged by who sent each
+  transaction, not by the beneficiary it names;
+- the chain was producing blocks throughout.
+
+If anyone else sent one of those later prices, the ticket's own wallet included, Sagitta reviews the forfeit by hand
+instead of refunding it automatically. Refunds go out weekly, each to the ticket's refund address, for the whole
+forfeit. Losses during a chain halt are decided case by case.
+
+## When a market freezes
+
+A market freezes for good in three cases:
+
+| Case | It freezes at | Mints still waiting | Redemptions still waiting |
+| --- | --- | --- | --- |
+| **Silence.** The oldest waiting ticket still has no reading {P.maxWait} after its commit: a token whose price stopped, a feed whose rounds stopped being posted, a signer set left without enough signers, or a Montra price nobody proved, lost or not | Its current price | Refunded (reason `Unmatured`) | Filled at the frozen price, less the {P.fee} fee |
+| **Loss run** (Montra markets). A lost price is settled {P.maxWait} or more after its [loss run](/oracles/price-proofs/#loss-runs) began | The last price applied of the tickets placed up to that moment, once each has settled on its own price | Placed before the moment: filled at its own price, or refunded less the forfeit if that price was lost. Placed after it: refunded with its proof fee | Placed before the moment: filled at its own price, or settled less the forfeit if lost. Placed after it: filled at the frozen price, proof fee returned |
+| **Retirement.** The market was retired, after a sunset, a blocked coin or a switched-off feed | The first reading that would fill a ticket committed at the retirement: on a relayed market, a round observed more than its lag ({P.feedLag}, or {P.poolLag} on a memecoin's pool feed) after it | Each fills at its own first reading, at the latest the freeze reading. If the market freezes for silence first, the mints not yet filled are refunded | Each one committed before the retirement fills at its own first reading, at the latest the freeze reading; those committed after it fill at the frozen price |
+
+A frozen market reads no price again, takes no mints, and takes redemptions of any size, each at the frozen price less
+the fee, with no proof fee on a Montra market. A stock token's weekend or holiday closure never freezes a market.
+
+## Mints too small to fill
+
+A mint is also refunded, whole, if its net amount would buy no tokens at all. On stock, Chainlink, Pump.fun and Pons
+markets it is refunded too if it goes into an empty side and would leave that side with less than {P.minLive}; on a
+Montra market it fills whatever its size, and the side
+[plays at reduced size](/markets/montra/#small-sides-play-at-reduced-size) until it reaches that. A mint of at least
+the {P.minMint} minimum always revives an empty side, and `previewMint` flags these cases before you commit.
+
+## What a refund is not
+
+- **Not a cancel.** You can't ask for a refund. Tickets have no cancel; a refund happens only in the cases above. A
+  pause, a sunset or a retirement never refunds a ticket that already matured.
+- **Not a loss of your position.** A refunded redemption gives your side tokens back, still a share of their pot, and
+  you can commit again. If its side rolled to a new [epoch](/trading/epochs/) meanwhile, you get the same old-epoch
+  tokens back, still worth what they were.
+- **Not a size limit.** A mint is never refunded for making its side's token count too large: the side rolls to a new
+  [epoch](/trading/epochs/) instead. Only a side that had already rolled about four billion times would refund such a
+  mint in full, and no market will get there.
+
+## How a refund is paid
+
+A refunded mint's HYPE is sent to `refundTo` with a fixed gas allowance. If the send fails, for example to a contract
+that rejects HYPE, the market keeps it for that address, which collects it with `claim(to)`. A refunded redemption's
+tokens are transferred back at once.
+
+If a ticket's settlement ever reverts, which only a bug could cause, the market sets that ticket aside instead of
+blocking the queue: a mint's HYPE is kept for `refundTo` to claim, and a redemption's tokens stay in the market until
+anyone calls `reclaim(id)`, which returns them to `refundTo`. Neither pays a fee.

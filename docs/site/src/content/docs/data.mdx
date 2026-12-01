@@ -1,0 +1,54 @@
+---
+title: Data
+description: Where every number on Sagitta comes from, and how to get it yourself.
+---
+
+import { bareUrl, ELYSIUM } from "../../lib/chain";
+
+Every number on sagitta.broker comes from Elysium but one: a stock token's multiplier, which the site reads from the
+token's mint on Solana to show its price per token. Nothing on the site is simulated.
+
+## Sources
+
+| Data | Source |
+| --- | --- |
+| Pots, NAV, supplies, tickets, fees owed | Read from the market contracts |
+| History: trades, fills, refunds, readings, payouts | The contracts' events, collected by Sagitta's indexer |
+| Prices | The rounds of each market's relayed feed, as the market reads them, each listed with the price signers' keys that signed it by [`GET /api/readings`](/api/#readings) (see [Relayed prices](/oracles/relayed-prices/)) |
+| A stock's price per token | Each signed price per base unit divided by the token's multiplier in force now, which Sagitta reads from the token's mint on Solana: the price a wallet shows for one token. The market itself reads only the signed rounds (see [Splits and dividends](/oracles/splits-and-dividends/)) |
+| Dollar values | HYPE's price in US dollars, from the HYPE / USD relayed feed, which posts Hyperliquid's mid price and which no market reads; served by `GET /api/price` (see [HYPE in US dollars](/oracles/relayed-prices/#hype-in-us-dollars)) |
+
+## What the indexer keeps
+
+The indexer reads every event of the Registry, each factory version, every market, every side token of every epoch
+and every relayed feed, from the block the Registry was deployed in. It keeps:
+
+| Table | What |
+| --- | --- |
+| Markets and their state | Each listing, and its pots, supplies, NAV, queue and status, replayed from the events and checked against the contract |
+| Tickets | Every commit, and how it ended: filled, refunded, or held after a failed settlement |
+| Positions | What each wallet holds per market, side and epoch, at average cost; a conversion to a new epoch carries the cost along |
+| Wins and losses | Every exit that paid more or less than it cost (a conversion that yields nothing is a loss of its cost) |
+| Referrals, fees and burns | Who referred whom, every fee split, and every HYPE that went to the burn |
+| Readings | Every round each relayed feed took, with its answer, observation time, reference, flags, poster and signers, and every reading a market applied or skipped |
+
+A chain reorganization below what was read rolls every table back and replays it, so history never keeps a block the
+chain dropped.
+
+The indexer's store is tied to the chain and the deployment it was read from: its Registry, burn vault and first block.
+A store from any other deployment is never reused: it is wiped and read again from the new deployment's first block,
+so a board never shows another deployment's markets.
+
+## Open JSON for every market
+
+The board, the feed and every leaderboard the site shows, the [API](/api/) returns as JSON. Sagitta's indexer polls
+the chain and keeps the history in SQLite, and the API serves the boards from it. Every board, race and referral total
+counts every result in its window, however many there are. A wallet's holdings and tickets are read from the market
+contracts, on the site and with the [SDK](/sdk/).
+
+## Check it yourself
+
+Everything can be checked without Sagitta's servers: read the contracts and their events on the explorer at
+<a href={ELYSIUM.explorer}>{bareUrl(ELYSIUM.explorer)}</a> or through any Elysium RPC endpoint. A stock reading can be
+checked against Jupiter's price for its Solana slot, a copied Chainlink round against the round it names on Solana, and
+a stock token's multiplier against its mint on Solana.

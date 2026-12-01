@@ -1,0 +1,66 @@
+---
+title: Epochs
+description: When a side's share count gets very large, the market starts a new epoch with a fresh side token. Old tokens keep their value and convert or redeem at any time.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { P } from "../../../lib/params";
+
+At 100×, every reading shrinks the losing side's [NAV](/trading/pots/#nav) sharply. When players keep refilling the
+beaten side, its token count keeps growing, because each refill buys at a crushed price. Over days to weeks the count can get
+astronomically large. Instead of capping it, a side **rolls to a new epoch**.
+
+## What a roll does
+
+Just before a mint would take a side past 2<sup>127</sup> base units (about 1.7 × 10<sup>20</sup> tokens), that
+mint's own execution starts a new **epoch** for the side:
+
+- A **fresh side token** takes over the side's mints. It is a Sagitta side token like the first, named after it with
+  the epoch number: `Sagitta TSLA UP #1`, `TSLAUP1` (and `TSLADN1` for DOWN). The market deploys it itself, at an
+  address fixed by the market, the side and the epoch number; nobody else can deploy there.
+- Every old token is now worth a fixed number of new tokens, set at the roll: the old NAV divided by the starting NAV.
+  The market records that ratio on chain (the `EpochRolled` event).
+- Nothing else changes. No HYPE moves, the pots stay where they are, and the mint that triggered the roll fills at the
+  same price it would have. The roll counts the triggering mint's fee share for its own pot as the holders', as any
+  mint does. It rounds down, toward the pots: the whole side gives up at most about a billionth of a HYPE, which
+  stays in its pot.
+
+A side can roll about four billion times, so no market will run out. Each epoch has room for a lot of play: about
+12 to 20 days at 3% daily volatility when both pots are kept funded, 1 to 5 days at 10%, and under a day at 20%. The mint that rolls a side costs its executor {P.epochRollGas} more, once per
+roll. A side's next token can't receive payouts or refunds even before it exists, so nothing can be sent to it by
+mistake.
+
+## Your old tokens
+
+Old-epoch tokens stay ordinary ERC-20 tokens in your wallet, and they keep their full value.
+
+| You want to | You do |
+| --- | --- |
+| Hold | Nothing. Your position and its P&L carry through every roll. |
+| Move to the current epoch | Call `convert(side, epochId, amount)` on the market: it burns your old tokens and gives you the new ones they are worth. Anyone can convert their own tokens, any time, in any market status. |
+| Exit | Redeem them directly with `commitRedeemEpoch(side, epochId, amount, …)`. The market converts them inside your redemption, so you get exactly what convert-then-redeem would pay. |
+
+A conversion rounds down. The tiny remainder stays with the other holders of the same old epoch, so the last
+converter collects it and the epoch's tokens convert to exactly what the roll set aside. Tokens several epochs old
+convert hop by hop, one epoch at a time. A redemption that was waiting when its side rolled still fills at its own
+reading, with its tokens converted.
+
+| Call | Returns |
+| --- | --- |
+| `epoch(side)` | The side's current epoch and its token |
+| `epochInfo(side, epochId)` | An epoch's token, and for a closed epoch its conversion pool: the old units still outstanding and the new units set aside for them |
+| `previewConvert(side, epochId, amount)` | What `convert` would give you now |
+
+<Aside type="note" title="Prices at 36 decimals">
+After many crushing readings a side's NAV per token can be far below one wei. The market reports NAV with 36 decimals
+(`navE36`), so a pot with HYPE in it never shows a NAV of zero.
+</Aside>
+
+## What stays the same
+
+- Fills are still [delayed NAV](/trading/delayed-nav/) fills at the
+  [first reading after your commit](/glossary/#first-reading).
+- Fees, refunds and the [exit without the site](/trading/exit-without-the-site/) work exactly as before.
+- No admin can roll, convert or touch your tokens. Rolls happen only inside a mint's execution, by the market's own
+  rule.
+- Only a Sagitta market can set up its own next token. Nobody else can make a working copy of a side token.

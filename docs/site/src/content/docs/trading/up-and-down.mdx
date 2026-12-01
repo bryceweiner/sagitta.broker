@@ -1,0 +1,71 @@
+---
+title: UP and DOWN
+description: The two side tokens of every market, each a plain ERC-20 share of its side's pot of native HYPE.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { P } from "../../../lib/params";
+
+Every market has two sides. <span class="side-up">▲ UP</span> wins a reading when the price is higher than at the
+previous reading; <span class="side-down">▼ DOWN</span> wins when it is lower. For a stock market the price is the
+token's price in US dollars, so UP wins when the token gains. For a Chainlink market it is the feed's answer, such as
+SOL in US dollars.
+
+## Side tokens
+
+Each side is a **plain ERC-20 token** with 18 decimals, and each token is a share of its side's pot.
+
+- It sits in your own wallet. You can hold it or transfer it to any address, like any other token. It supports
+  EIP-2612 `permit`, and has no transfer hooks or fees.
+- Only its market can create or destroy it: minting turns HYPE into side tokens and redeeming turns them back.
+- Its value is the side's **NAV**, what one token of the side's pot is worth (see
+  [Pots and the keep factor](/trading/pots/#nav)). When a reading moves HYPE into the pot, every token of that side is
+  worth more; when the pot pays out, every token is worth less.
+
+There are no bonding curves and no settle step. The only prices are NAV in and NAV out, each with its
+[{P.fee} fee](/trading/fees/), and both fill at the [first reading after your commit](/glossary/#first-reading) (see
+[Delayed NAV](/trading/delayed-nav/)).
+
+## Names
+
+A market's tokens are named after its stock or feed:
+
+| | Name | Symbol |
+| --- | --- | --- |
+| UP | `Sagitta <SYM> UP` | `<SYM>UP` |
+| DOWN | `Sagitta <SYM> DOWN` | `<SYM>DN` |
+
+For a stock market, `<SYM>` is the underlying's ticker, such as `TSLA`, whichever issuer's token the market follows, so
+every market on that ticker shares the symbols. For a Chainlink market it is the feed's asset, such as `SOL` or `BTC`;
+an exchange-rate feed adds `XR` to its first asset, so LBTC/BTC's tokens are `LBTCXRUP` and `LBTCXRDN`. A symbol is not
+proof of anything: anyone can deploy a token under any name.
+
+## Minting and redeeming
+
+| | You send | You get, at the first reading after your commit |
+| --- | --- | --- |
+| Mint | HYPE, at least {P.minMint} | side tokens worth 96% of it at the side's NAV |
+| Redeem | side tokens worth at least {P.minRedeem} | 96% of their NAV value, in HYPE |
+
+The minimums are timelock settings (see [Parameters](/parameters/)). A frozen market takes redemptions of any size.
+
+Sagitta runs no DEX pools for side tokens. Since they are ordinary ERC-20s, anything that handles tokens can handle
+them.
+
+## Epochs
+
+After a lot of play a side's token count can grow very large. Before it passes 2<sup>127</sup> base units (about
+1.7 × 10<sup>20</sup> tokens), the side rolls to a new [epoch](/trading/epochs/) with a fresh token. Your old tokens
+keep their value: you convert them, or redeem them directly, whenever you like.
+
+## Side token addresses
+
+A market's first side tokens deploy at CREATE2 addresses fixed by two salts the listing names, each bound to the
+lister's own address, so nobody can take them: the lister's address followed by a number of the lister's choosing.
+A later epoch's tokens are deployed by the market itself, at addresses fixed by the market, the side and the epoch.
+
+<Aside type="caution" title="An address proves nothing">
+  The contracts don't enforce any prefix, and anyone can search for an address with any prefix they like. Before
+  you trust a token, check that it is the side token of the market you meant, on that market's page, on the explorer,
+  or with the market's `config()` and `epoch(side)` calls.
+</Aside>

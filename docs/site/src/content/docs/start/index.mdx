@@ -1,0 +1,57 @@
+---
+title: What is Sagitta
+description: ±100× UP and DOWN pots on Elysium, settled in native HYPE.
+sidebar:
+  label: Introduction
+---
+
+import { CHAINLINK_FEEDS } from "../../../lib/feeds";
+import { P } from "../../../lib/params";
+
+Sagitta is a ±100× UP/DOWN pot game on Elysium. Each market follows one price, such as a tokenized stock or a crypto
+asset, and holds two pots of native HYPE, one for UP and one for DOWN. Each new price reading moves part of the losing
+pot into the winning pot, scaled to 100× the move. Nothing is ever liquidated.
+
+## The short version
+
+- **Two sides.** [UP and DOWN](/trading/up-and-down/) are plain ERC-20 tokens, each a share of its side's pot. UP
+  wins when the price rises from one reading to the next; DOWN wins when it falls.
+- **100×, every market, no caps.** A reading that moves the price by Δ ticks (a tick is a 0.01% step) moves
+  1 − 1.0001<sup>−100·|Δ|</sup> of the losing pot to the winner. A 1% move moves about 63% of it. See
+  [Pots and the keep factor](/trading/pots/).
+- **Fills at NAV, at a price set after you commit.** You commit a mint or a redemption; it fills at the side's NAV at
+  the [first reading after your commit](/glossary/#first-reading). Nobody fills at a price they have already seen.
+  See [Delayed NAV](/trading/delayed-nav/).
+- **{P.fee} in, {P.fee} out.** {P.potsShare} of each fee goes back into the pots, {P.burnShare} to the burn and
+  {P.bountyShare} to the bounties that pay for keeper work. A mint with a referrer moves {P.referrerShare} of its fee
+  from the burn to the referrer. See [Fees and referrals](/trading/fees/).
+- **Stocks first.** Tokenized stocks and ETFs from xStocks, Ondo Global Markets and Backpack lead the board, each
+  priced from its own token's trading and shown by its ticker and company name. Some trade around the clock; Ondo's
+  follow the US trading week, and each stock shows where its session stands. See [Stock tokens](/markets/stock-tokens/)
+  and [Weekends and market hours](/markets/weekends/).
+- **Then crypto.** SOL, BTC and every other crypto asset with a Chainlink feed on Solana, {CHAINLINK_FEEDS.length} in all,
+  stablecoins and exchange rates among them, every day of the week. See [Chainlink markets](/markets/chainlink/).
+- **Relayed prices.** Elysium has no price oracle of its own. Sagitta's price signers read each price on Solana, sign
+  it and post it on Elysium, where a contract holds every round to fixed rules and every round is public. See
+  [Relayed prices](/oracles/relayed-prices/), and [`GET /api/readings`](/api/#readings) for the record.
+- **An immutable core.** Deployed market and token code never changes. A fix ships as a new version; once the old
+  version is sunset, a separate timelock operation, it stops taking mints, and its pots stay redeemable forever. No
+  admin path can touch the HYPE in pots or tickets. See [Contracts](/contracts/) and [Security](/security/).
+
+## Where things live
+
+| Host | What |
+| --- | --- |
+| [sagitta.broker](https://sagitta.broker) | The trading terminal |
+| [docs.sagitta.broker](/) | This site |
+| api.sagitta.broker | The public API (see [API](/api/)) |
+| [t.me/sagittabroker](https://t.me/sagittabroker) | The Telegram channel |
+
+## Where to start
+
+- New to the game: read [How it works](/start/how-it-works/), then [Pots and the keep factor](/trading/pots/).
+- Choosing a market: [Markets](/markets/) walks through stocks, crypto and memecoins in that order;
+  [Weekends and market hours](/markets/weekends/) covers when stock tokens pause.
+- New to the chain: [Elysium](/start/elysium/) has the network's values and what is different about it.
+- Building on Sagitta: [API](/api/), [Agents](/agents/), [SDK](/sdk/) and [Keepers](/keepers/).
+- What changed lately: [Changelog](/changelog/).

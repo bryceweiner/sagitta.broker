@@ -1,0 +1,27 @@
+{
+  "name": "@sagitta/docs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro dev",
+    "dev:staging": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro dev --mode staging",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro build && bun scripts/doc-cards.ts dist && bun scripts/check-links.ts dist && bun scripts/check-cards.ts dist && bun scripts/check-shipping.ts dist && bun ../../packages/config/scripts/no-testnet.ts dist",
+    "build:staging": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro build --mode staging --outDir dist-staging && bun scripts/doc-cards.ts dist-staging && bun scripts/check-links.ts dist-staging && bun scripts/check-cards.ts dist-staging",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro preview",
+    "check:links": "bun scripts/check-links.ts dist",
+    "check:cards": "bun scripts/check-cards.ts dist",
+    "check:shipping": "bun scripts/check-shipping.ts dist",
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro sync && tsc -p tsconfig.json",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.42.6",
+    "@fontsource/space-grotesk": "5.3.0",
+    "@fontsource/space-mono": "5.3.0",
+    "@sagitta/config": "workspace:*",
+    "@sagitta/og": "workspace:*",
+    "@sagitta/sdk": "workspace:*",
+    "@sagitta/tokens": "workspace:*",
+    "astro": "7.4.1"
+  }
+}

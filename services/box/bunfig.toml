@@ -1,0 +1,5 @@
+# Bun settings for the box's tests.
+
+[test]
+# An unhandled timeout names the code that made it (test/timeout-origins.ts).
+preload = ["./test/timeout-origins.ts"]

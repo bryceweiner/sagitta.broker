@@ -1,0 +1,58 @@
+#!/bin/sh
+# Sagitta pre-push hook: the fast checks, in a few seconds. CI runs the full set.
+#   bun install --frozen-lockfile   a package.json change without its bun.lock
+#   bun run check:workspaces        every workspace typechecked and tested, every dependency pinned
+#   bun run typecheck
+#   bun run test                    every workspace's unit tests
+#   forge test                      fuzz and invariant runs set to 0 (CI runs 1,000 fuzz runs)
+# Install with `bun run hooks:install`. Skip once with `git push --no-verify`.
+# Set FOUNDRY_FUZZ_RUNS or FOUNDRY_INVARIANT_RUNS to fuzz here as well.
+set -eu
+
+# The checks test the working tree, so they only mean something for the commit checked out here.
+# git writes "<local ref> <local sha> <remote ref> <remote sha>" on stdin for each ref it pushes.
+head=$(git rev-parse HEAD)
+run=no
+if [ -t 0 ]; then
+  run=yes # started by hand
+else
+  while read -r _ sha _ _; do
+    if [ "$sha" = "$head" ]; then run=yes; fi
+  done
+fi
+if [ "$run" = no ]; then
+  echo "pre-push: the commits being pushed are not checked out here, so the checks are skipped. CI still runs them."
+  exit 0
+fi
+
+# GUI git clients often start hooks with a short PATH.
+PATH="$PATH:$HOME/.bun/bin:$HOME/.foundry/bin:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+for tool in bun forge; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "pre-push: $tool is not installed (CI uses Bun 1.4.4 and Foundry 1.5.1). Push with --no-verify to skip the checks." >&2
+    exit 1
+  fi
+done
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if [ -n "$(git status --porcelain)" ]; then
+  echo "pre-push: note: uncommitted changes are part of what gets checked."
+fi
+
+echo "pre-push: bun install --frozen-lockfile"
+bun install --frozen-lockfile
+echo "pre-push: bun run check:workspaces"
+bun run check:workspaces
+echo "pre-push: bun run typecheck"
+bun run typecheck
+echo "pre-push: bun run test"
+bun run test
+
+echo "pre-push: forge test, without fuzzing"
+cd contracts || exit 1
+if [ ! -d dependencies ]; then forge soldeer install; fi
+unset FORK # the live fork suite stays opt-in
+FOUNDRY_FUZZ_RUNS=${FOUNDRY_FUZZ_RUNS:-0} FOUNDRY_INVARIANT_RUNS=${FOUNDRY_INVARIANT_RUNS:-0} forge test
+
+echo "pre-push: all checks passed."

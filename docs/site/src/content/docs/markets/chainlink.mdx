@@ -1,0 +1,98 @@
+---
+title: Chainlink markets
+description: SOL, BTC, JUP and every other crypto asset with a Chainlink feed on Solana, priced from copies of its feed's rounds relayed onto Elysium, at 100×.
+---
+
+import { CHAINLINK_FEEDS, CHAINLINK_SNAPSHOT, FEEDS_IN_ORDER, FEED_KIND, heartbeatText } from "../../../lib/feeds";
+import { P } from "../../../lib/params";
+
+Every crypto asset with a Chainlink push feed on Solana gets markets priced from that feed, at the same fixed 100× and
+with no caps. Chainlink publishes **{CHAINLINK_FEEDS.length} crypto feeds** on Solana, and **every one lists**: crypto
+assets such as SOL, BTC and JUP, stablecoins such as EURC, and exchange rates such as LBTC in BTC. Elysium has no
+Chainlink feeds of its own, so Sagitta's price signers copy each feed's rounds onto it (see
+[Chainlink rounds](/oracles/chainlink-rounds/)). Chainlink's feeds for stocks on Solana, which follow an exchange's
+trading hours, are not listed: stocks are priced from their own tokens instead (see [Stock tokens](/markets/stock-tokens/)).
+
+A feed can carry **several markets**, each its own contract with its own pots, and one round pays in each of them from
+its own pots. `/m/sol-usd` opens a feed's lead market and every other market on it has a tagged link (see
+[Market links](/markets/#market-links)).
+
+## Listing
+
+Any wallet can open a market on a feed the timelock has added, with `createFeedMarket(feedId, upSalt, downSalt)` on the
+current version's factory and exactly **{P.seedWei}** attached, which seeds the two pots. A feed's id is the tag
+`SAGITTA.FEED` followed by the address of its relayed feed. The listing takes the feed's latest round as the market's
+first reading, and needs one less than {P.maxWait} old. It costs {P.listingGas}.
+
+The timelock adds a feed with `setFeed`, a 72-hour operation. It checks that:
+
+- **Nobody can call for a round.** The feed's requester access controller is unset, so no one can make a round land at
+  a moment of their choosing: a relayed feed takes rounds only from signed posts.
+- **Its owner is the expected one.** The feed has code, and its `owner()` is the feed owner the Registry expects: the
+  signer set, which deploys and owns every relayed feed, a setting the timelock can change with `setFeedOwner`.
+- **The feed is a plain feed.** It has an aggregator, no proposed aggregator and no access controller, and its phase is
+  at least 1 and below 2<sup>16</sup>.
+- **The answer is usable.** The feed has at most 18 decimals, and its latest answer is positive.
+- **The symbol is clean.** The side tokens' stem is 1 to 12 ASCII letters and digits.
+
+A relayed feed answers each of these the way a Chainlink feed does, and each new feed also waits out the timelock's 72
+hours in public. Every feed below was added at the deployment, in the launch setup, once its relayed feed had been
+deployed and given a first round.
+
+Switching a feed off (`setFeed` with listable false) stops new mints on every market on it, and anyone can then retire
+each one. Tickets committed before the retirement still fill, each at its own first round; the market freezes at the
+first round observed more than {P.feedLag} after the retirement, and its holders redeem at that price.
+
+## How the price moves
+
+Each market follows its feed's answer in the feed's own units: US dollars for SOL/USD, and the quote asset for an
+exchange rate. A reading is a copied Chainlink round: when the feed publishes a new answer and the signers copy it, the
+move from the previous copied answer is paid between the pots. UP wins when the answer rises. Pots are always in HYPE.
+
+Chainlink's oracle network prices each feed from its own sources, so trading on Sagitta never moves a Chainlink market.
+
+The five exchange-rate feeds report one token's value in another, such as LBTC in BTC. They mostly move slowly, and some
+publish a round after a move as small as 0.01%. At 100× a move of 0.05% still pays about 5% of the losing pot.
+
+### Steps
+
+The price signers flag a copied round as a step when its move is its own: they saw every Chainlink round since the last
+copy, and none they left out moved the price. On a flagged round a move of {P.stepTicks} ticks or more (a factor of
+{P.stepFactor}, +{P.stepUp} or −{P.stepDown}) counts as a reading and fills tickets, but pays nothing between the pots;
+a smaller move pays in full. A copy that carries the moves of rounds left out, or follows a round the signers missed,
+is not flagged and pays its whole move, however large. A round that only repeats the last copy's answer is never
+copied (see [Chainlink rounds](/oracles/chainlink-rounds/#rounds-as-readings)).
+
+### When a feed goes quiet
+
+A feed that stops for good, or one whose rounds stop being copied, leaves its tickets waiting. Once its oldest waiting
+ticket has had no reading for {P.maxWait}, the market freezes at its last price: waiting mints are refunded and holders
+redeem at the frozen price (see [Refunds](/trading/refunds/#when-a-market-freezes)).
+
+## All feeds
+
+Every market reads its feed's relayed copy on Elysium. Heartbeat and deviation are Chainlink's published settings for
+the feed on Solana; the decimals were read on Solana on {CHAINLINK_SNAPSHOT.at.slice(0, 10)}.
+
+<table>
+  <thead>
+    <tr>
+      <th>Feed</th>
+      <th>Kind</th>
+      <th>Decimals</th>
+      <th>Heartbeat</th>
+      <th>Deviation</th>
+    </tr>
+  </thead>
+  <tbody>
+    {FEEDS_IN_ORDER.map((f) => (
+      <tr>
+        <td>{f.name}</td>
+        <td>{FEED_KIND[f.class]}</td>
+        <td>{f.decimals}</td>
+        <td>{heartbeatText(f.heartbeat)}</td>
+        <td>{f.deviationPct.toLocaleString("en-US", { maximumFractionDigits: 10 })}%</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

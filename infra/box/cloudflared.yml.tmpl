@@ -1,0 +1,45 @@
+# cloudflared configuration for the Sagitta box: a Cloudflare Tunnel ("available on all plans") from
+# sagitta.broker, www.sagitta.broker, api.sagitta.broker and api-staging.sagitta.broker to the box processes on
+# loopback. The tunnel dials out, so the box opens no web port (ufw allows only 22) and the box trusts CF-Connecting-IP
+# for the caller's address. The site's two names and the API reach the same production process, which tells them
+# apart by Host (services/box/src/site/front.ts). Each name needs a proxied CNAME to <TUNNEL_ID>.cfargotunnel.com:
+# `bun infra/box/dns.ts` shows them, and writes them with --apply.
+#
+# Render to /etc/cloudflared/config.yml, replacing ${TUNNEL_ID} with the UUID `cloudflared tunnel create
+# sagitta-box` prints (its credentials file is written next to it). See infra/box/README.md, "Tunnel".
+
+tunnel: ${TUNNEL_ID}
+credentials-file: /etc/cloudflared/${TUNNEL_ID}.json
+# updates come from Cloudflare's apt repository with the rest of the system
+no-autoupdate: true
+metrics: 127.0.0.1:20241
+
+ingress:
+  # the site (owner, 2026-11-09: on the box, not Pages): sagitta-box.service serves the landing page while COMING_SOON
+  # is on, else the app build; every path passes, since the app's routes are the site's
+  - hostname: sagitta.broker
+    service: http://127.0.0.1:8787
+    originRequest:
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: www.sagitta.broker
+    service: http://127.0.0.1:8787
+    originRequest:
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  # mainnet: sagitta-box.service, on every path: while COMING_SOON is on the box answers every request 401
+  # Unauthorized, and in the live box its router answers 404 for any path it does not serve, so a filter here would add
+  # nothing.
+  - hostname: api.sagitta.broker
+    service: http://127.0.0.1:8787
+    originRequest:
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  # testnet staging: sagitta-box-staging.service, which runs only during P2.7 (502 otherwise)
+  - hostname: api-staging.sagitta.broker
+    path: ^/(api(/.*)?|health)$
+    service: http://127.0.0.1:8788
+    originRequest:
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - service: http_status:404

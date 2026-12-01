@@ -1,0 +1,41 @@
+# gitleaks' configuration for the public snapshot's scan (docs/runbooks/elysium.md, launch-day step 11: `gitleaks dir`
+# over the launch tag's `git archive` tree, which carries this file): gitleaks' own rules, and an allowlist of the public
+# test material the tree carries, each kind by its shape or its exact value, so the scan stops on a secret and on
+# nothing else. A new hit is a secret to take out, or published test material to allowlist here by its exact value (or
+# its recorded data file), never by a rule or a whole directory.
+title = "Sagitta"
+
+[extend]
+useDefault = true
+
+# An EVM address is public (a private key is 32 bytes): the test vectors', the chain configs' and the fixtures'.
+[[allowlists]]
+description = "EVM addresses"
+regexTarget = "secret"
+regexes = ['''^0x[0-9a-fA-F]{40}$''']
+
+# 32-byte words in recorded public chain data: the proofs of public state and the listing-salt vectors.
+[[allowlists]]
+description = "32-byte words in the recorded proofs and the listing vectors"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^0x[0-9a-fA-F]{64}$''']
+paths = ['''(^|/)contracts/test/fixtures/proofs/[^/]+(/[^/]+)?\.json$''', '''(^|/)contracts/test/vectors/listing\.json$''']
+
+# Values published as test values: anvil's development keys (accounts 0 to 2 of its public test mnemonic, which the
+# local-node tests sign with), the API document's example key and the tests' copies of it, two placeholder keys, a test's
+# Solana account (a public key), a SQL column name, and the share cards' example market keys.
+[[allowlists]]
+description = "published test values"
+regexTarget = "secret"
+regexes = [
+  '''^0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80$''',
+  '''^0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d$''',
+  '''^0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a$''',
+  '''^sk_sag_Qm9fWx3a5tTq0yNn2JcRk8b1Lh4vDe7Ui6oPzAsXgYw$''',
+  '''^test-orbitflare-key-0123456789$''',
+  '''^pinax-key-placeholder-0000$''',
+  '''^2cvL5ctqB4sgDwHW3zYR1wbULu7KeV7UJ9xHcHrTyDyx$''',
+  '''^sqrt_price_x96$''',
+  '''^(koi|pons)-[0-9a-f]{12}$''',
+]

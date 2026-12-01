@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // The renderer runs under Bun on the box: it reads its fonts and assets from disk and runs in a Bun Worker.
+    "types": ["bun"]
+  },
+  "include": ["src", "scripts", "test"]
+}

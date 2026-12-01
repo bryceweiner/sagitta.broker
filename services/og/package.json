@@ -1,0 +1,33 @@
+{
+  "name": "@sagitta/og",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./meta": "./src/meta.ts",
+    "./query": "./src/query.ts",
+    "./resolve": "./src/resolve.ts",
+    "./renderer": "./src/renderer.ts",
+    "./types": "./src/types.ts",
+    "./worker": "./src/worker.ts",
+    "./cache": "./src/cache.ts",
+    "./format": "./src/format.ts",
+    "./text": "./src/text.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.platform-free.json",
+    "test": "bun test",
+    "dev": "bun scripts/dev.ts",
+    "preview": "bun scripts/preview.ts",
+    "fallback": "bun scripts/fallback.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@sagitta/sdk": "workspace:*",
+    "@sagitta/tokens": "workspace:*",
+    "satori": "0.33.5"
+  },
+  "devDependencies": {
+    "@sagitta/copy": "workspace:*"
+  }
+}

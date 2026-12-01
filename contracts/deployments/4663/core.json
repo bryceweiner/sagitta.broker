@@ -1,0 +1,68 @@
+{
+  "chainId": "4663",
+  "launchTime": 1794324013,
+  "deployer": "0x942A26603141A89b833A79006107B4D6D547cC62",
+  "safe": "0xf33e9217dFc7ccE14a644F4434c402C115db284C",
+  "guardian": "0xCfa93467c9B69052C49eBaEf1B23bc0CE026f5C5",
+  "bootstrapTx": "0xc7bfca6aae817d6879108ae1e4a32c76eec10ace82c627fffc39b6ff99040733",
+  "bootstrapBlock": 111561170,
+  "timelock": "0x97104d035B22201D4bA7a12e00f8F747A46968A1",
+  "burnVault": "0x33c961B7318ec693Db87f00b32F7C853895E2852",
+  "registry": "0x6C901Bf0bC2eb373b2afca393aA6ad6ab7164AEF",
+  "marketImpl": "0xBB1Ff76EC51673A915aaAF5Ee2ca9d0d6db97122",
+  "factory": "0x1CAA1f0eC160BAC57f4E56cb216eDD504723850B",
+  "sideImpl": "0x02B5f475980E75e9BF6ADFFf85Cb2dF30E49e668",
+  "stateRoots": "0xCBa76510Ea90F2d9545668Bcc771253d5237E499",
+  "oracleImpl": "0x4DAaa0C496859f0C85Ac6c78674DF42796E95Fe2",
+  "v4Factory": "0xA5F43939626Fa3Aaf59dDeaB31e28C4F8a1f3Cc2",
+  "v4SideImpl": "0xA18C9AE6E794C4859310701c774d12659804AeE1",
+  "poolManager": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+  "proofFee": 160000000000000,
+  "switchOnSources": {
+    "V4BurnPrice": {
+      "dependencies/solady-0.1.26/src/utils/FixedPointMathLib.sol": "0x797c2905d6677fd5a8b046c5b051fd26779c945500eeaa436437c3865e7b654e",
+      "src/interfaces/IBurnVault.sol": "0x9eb90ee8c5e54c4f435c8579d17aa7e613d5c44c67d61ed33ef2a357a3a81876",
+      "src/interfaces/IV4.sol": "0xcd71d8761e481b8dfe20fcfb229027418c79b72c7c878c15628ef98fb00a838b",
+      "src/v4/V4BurnPrice.sol": "0xb27c63d3b9b1bfd3b58c8ec8e8186161aada912d7fcbb747e0aead10d8e097fa"
+    },
+    "V4Burner": {
+      "dependencies/solady-0.1.26/src/utils/LibCall.sol": "0xeb849d110c794bd3a02c0e454b73bdfc799afb59bf3aac379bf03fc043baedce",
+      "src/core/lib/PonsV2.sol": "0x68041ecbcf97d140079d7bc4681847135650a044f2c8c156ff7ec4f949243526",
+      "src/interfaces/IBurnVault.sol": "0x9eb90ee8c5e54c4f435c8579d17aa7e613d5c44c67d61ed33ef2a357a3a81876",
+      "src/interfaces/IMarket.sol": "0xf8f456c8c70c045afe68a04848322aa0324d76d63bac74bdd5b4667cc740bc0a",
+      "src/interfaces/IMarketFactory.sol": "0x30cf0f34dcc82044a8856f90076a8e548a3b74f364c93c61ad0baba6b26d1a65",
+      "src/interfaces/IV4.sol": "0xcd71d8761e481b8dfe20fcfb229027418c79b72c7c878c15628ef98fb00a838b",
+      "src/v4/V4Burner.sol": "0x0d5d85f106a0f08d1ddcf1cf4dcf1e08f9fbe9b74f4d3e6032b914cb1b2d87e1"
+    }
+  },
+  "sizes": {
+    "SagittaTimelock": {
+      "runtime": 8612,
+      "initcode": 9832
+    },
+    "BurnVault": {
+      "runtime": 8820,
+      "initcode": 9429
+    },
+    "Registry": {
+      "runtime": 24013,
+      "initcode": 25225
+    },
+    "Market": {
+      "runtime": 57581,
+      "initcode": 59347
+    },
+    "MarketFactory": {
+      "runtime": 16186,
+      "initcode": 21361
+    },
+    "V4StateRoots": {
+      "runtime": 9075,
+      "initcode": 16973
+    },
+    "V4MarketFactory": {
+      "runtime": 17407,
+      "initcode": 22553
+    }
+  }
+}

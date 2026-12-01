@@ -1,0 +1,234 @@
+---
+title: Glossary
+description: The terms these docs use, in one place.
+---
+
+import { P } from "../../lib/params";
+
+**100×.** The leverage of every Sagitta market, fixed: a reading that moves the price by Δ ticks moves
+1 − 1.0001<sup>−100·|Δ|</sup> of the losing pot to the winning one. See [Pots and the keep factor](/trading/pots/).
+
+**Badge.** What every market shows about where its price comes from. On Elysium every market carries **Relayed
+price**. See [Oracles](/oracles/).
+
+**Bounties.** The {P.bountyShare} of every fee that pays for keeper work, the price rounds included. Executing a ticket
+pays up to {P.bountyCap} from that ticket's own share; the rest of the share goes to the burn. See [Keepers](/keepers/).
+
+**Burn.** The {P.burnShare} of each fee ({P.burnShareReferred} on a mint with a referrer) that accrues as HYPE for the
+burn vault, which buys $SAGITTA with it and burns it. See [Fees and referrals](/trading/fees/#the-burn).
+
+**Burn window.** The first {P.burnOpen} of each {P.burnPeriod}, the only time the burn vault can buy and burn
+$SAGITTA, at most once per window. See [The burn](/markets/sagitta/#when-burns-run).
+
+**Buy.** The ticket's tab that commits a mint (`commitMint`): you choose a side and put in HYPE, and you get side tokens
+at the side's NAV at the [first reading after the commit](#first-reading). The other tab, **Cash out**, commits a
+redemption. See [Trading on the site](/trading/on-the-site/#committing).
+
+**Category.** How the site groups markets, always in this order: Stocks, Crypto, Stablecoins and Other. A market's
+category follows from its price source. See [Markets](/markets/).
+
+**Chainlink market.** A market priced from one of Chainlink's push feeds on Solana, such as SOL/USD, through a relayed
+copy of the feed on Elysium. Crypto, stablecoin and other markets are all Chainlink markets. See
+[Chainlink markets](/markets/chainlink/).
+
+**Closure.** A stretch, such as a weekend, when an Ondo token's issuer has it closed. The price signers mark the first
+reading after a closure of a day or more, and such a reading pays its move but fills no waiting ticket. See
+[Weekends and market hours](/markets/weekends/).
+
+**Commit.** The first step of every mint or redemption: you send HYPE or side tokens, and the market keeps a ticket
+until the [first reading after the commit](#first-reading). See [Delayed NAV](/trading/delayed-nav/).
+
+**Copied round.** A Chainlink round from Solana as the price signers post it on Elysium: Chainlink's answer, decimals
+and observation time, with Chainlink's round id as its reference. See [Chainlink rounds](/oracles/chainlink-rounds/).
+
+**Corporate action.** A dividend, split or similar event on a stock. Stock tokens pass them on through a multiplier or
+by adjusting holders' balances. See [Splits and dividends](/oracles/splits-and-dividends/).
+
+**Crypto market.** A Chainlink market on a crypto feed, such as SOL, BTC or JUP. Its feed publishes every day around
+the clock, so it has no session. See [Markets](/markets/#crypto).
+
+**Delayed NAV.** The rule that a ticket fills at the side's NAV at the [first reading after its
+commit](#first-reading), never at a price already seen. See [Delayed NAV](/trading/delayed-nav/).
+
+**Deviation threshold.** How far a Chainlink feed's price must move before it publishes a new round: 0.5% for SOL/USD
+and BTC/USD.
+
+**DOWN.** The side that wins when the price falls between two readings.
+
+**Dust.** {P.dust}, the least HYPE a pot ever holds. A reading never takes a pot below it, and an empty side's pot holds
+exactly that.
+
+**Epoch.** A side token's generation. Before a mint would take a side past 2<sup>127</sup> base units of its token
+(about 1.7 × 10<sup>20</sup> tokens), the side rolls to a new epoch with a fresh token; old tokens keep their value and
+convert or redeem at any time. See [Epochs](/trading/epochs/).
+
+<span id="first-reading"></span>**First reading after a commit.** The reading a ticket fills at: the first round of the
+market's relayed feed observed more than {P.feedLag} after the commit, or more than {P.poolLag} after it on a
+memecoin's pool feed. On a Montra coin's market it is the pool's proven price at the end of the second after the
+commit's second. A price observed after the commit sets it, so nobody can pick it by choosing who pokes the market or
+when. A stock reading the price signers mark as the first after
+a closure pays its move but fills no waiting ticket; those tickets fill at the reading after it.
+
+The ticket fills at the side's NAV right after that reading's move, before any later reading applies. See
+[Delayed NAV](/trading/delayed-nav/).
+
+**Freeze.** A market's final state. A retired market freezes at the first reading that would fill a ticket committed
+at its retirement; every ticket committed before the retirement fills at its own first reading, at the latest that
+one. Any market also freezes when a waiting ticket has had no reading for {P.maxWait}, and then the mints still waiting
+are refunded. A frozen market reads no price again, and its holders redeem at the frozen price. See
+[Refunds](/trading/refunds/#when-a-market-freezes).
+
+**Funding rule.** Of the pots' {P.potsShare} of each fee, {P.fundingShare} goes to the other pot when that pot is the
+smaller one. See [Fees](/trading/fees/#the-pots-the-funding-rule).
+
+<span id="grid-reading"></span>**Grid reading.** A proven price of $SAGITTA's pool at a grid second, the last second
+before a burn window opens. A burn's floor needs four, and whoever posts one that a burn uses earns the grid fee. See
+[The burn](/markets/sagitta/#the-price-floor).
+
+**Guardian.** A hardware key that can pause new mints and tips and remove a price signer, at once, through the signer
+set. It can't touch funds, stop redemptions or add a signer back.
+
+**Heartbeat.** The longest a Chainlink feed goes without a new round: 3 minutes for SOL/USD and BTC/USD.
+
+**HYPE / USD.** The relayed feed of HYPE's price in US dollars, posted from Hyperliquid's mid price for the site's
+dollar figures. No market reads it. See [HYPE in US dollars](/oracles/relayed-prices/#hype-in-us-dollars).
+
+**Issuer.** A company that mints stock tokens: xStocks, Ondo Global Markets or Backpack. A token's symbol shows its
+issuer: TSLAx, TSLAon, and Backpack's plain TSLA. See [Stock tokens](/markets/stock-tokens/).
+
+**Keep factor.** The share of its HYPE a losing pot keeps after a reading: 1.0001<sup>−100·|Δ|</sup>.
+
+**Keeper.** Anyone who executes tickets and applies readings for the bounty. See [Keepers](/keepers/).
+
+**Lead market.** The market that a stock token's or a feed's short link, such as `/m/tslax` or `/m/sol-usd`, or a
+relayed feed's own address opens: the first-listed market on it that still takes mints, or the first listed if none
+does. See [Market links](/markets/#market-links).
+
+**Listing floor.** What a stock token needs to list and stay listed: a fresh Jupiter price backed by at least
+{P.listingFloorUsd} of liquidity. See [Stock tokens](/markets/stock-tokens/#which-tokens-list).
+
+**Montra.** The launchpad on Elysium where $SAGITTA trades: one Uniswap v4 pool per coin against native HYPE, run
+through Montra's hook. See [The burn](/markets/sagitta/).
+
+**Multiplier.** The scaled UI amount a stock token's mint applies between raw base units and displayed tokens, which
+its issuer changes for dividends and splits. See [Splits and dividends](/oracles/splits-and-dividends/).
+
+**NAV.** A side's pot divided by its token supply: what one side token is worth.
+
+**Other market.** A Chainlink market on an exchange-rate feed, such as LBTC in BTC.
+
+**Owed.** HYPE a market holds for an account until it claims it: executor bounties, referral fees, and payouts or
+refunds the market could not send. `claim(to)` pays it out. See [Fees and referrals](/trading/fees/).
+
+**Payout leverage.** How much a side gains on a winning reading relative to the move, about 100 × (losing pot ÷
+winning pot) for small moves.
+
+**Poke.** A call that brings a market up to date: it applies the readings that are ready, pays each move and fills
+the tickets they matured. It can't change which reading a waiting ticket fills at.
+
+**Portfolio.** The site's page for a wallet, at `/me` for yours and `/p/<address>` for anyone's: positions in every
+market and epoch, tickets, refunds, and what each market owes the wallet, with **Collect**. See
+[Trading on the site](/trading/on-the-site/).
+
+**Post window.** The {P.postWindow} after a price's observation in which its round can land in a relayed feed. See
+[Relayed prices](/oracles/relayed-prices/#the-rules-each-feed-enforces).
+
+**Poster.** The account a signed round names as the one to post it. A relayed feed takes the round from that account
+only.
+
+**Pot.** The HYPE held for one side of a market.
+
+**Price signer.** A key on the signer set's list. A relayed round counts only with the signatures of enough of them,
+now {P.threshold}. See [Relayed prices](/oracles/relayed-prices/#who-signs).
+
+**Reading.** One price a market applies: one round of its relayed feed. Each reading pays its move from the losing pot
+to the winning one.
+
+**Redeem.** Turning side tokens back into HYPE at NAV, less {P.fee}: a cash-out.
+
+**Referrer.** An address bound to a recipient by the recipient's own first mint that names it. It earns
+{P.referrerShare} of the fee on the mint that binds it and on every later mint for that recipient.
+
+**Refund.** What happens to a ticket that can't fill: a mint gets its HYPE back, a redemption its side tokens. See
+[Refunds](/trading/refunds/).
+
+**Relayed feed.** The contract on Elysium that holds one source's rounds: a stock token's Jupiter price, or a copy of
+one Chainlink feed on Solana. It takes a round only with enough price signers' signatures, observed after its newest
+round and landing within {P.postWindow} of its observation, and keeps every round for good. See
+[Relayed prices](/oracles/relayed-prices/).
+
+**Relayed price.** The badge of every market on Elysium: its readings are prices observed on Solana, signed by
+Sagitta's price signers and posted on chain as rounds of a relayed feed. Every one is listed with its signers by
+[`GET /api/readings`](/api/#readings). See [Relayed prices](/oracles/relayed-prices/).
+
+**Retire.** The call that ends a market whose version or listing was sunset, or whose feed was switched off. Anyone
+can make it. Tickets committed before it still fill at their own first readings, and the market freezes at the first
+round observed more than {P.feedLag} after the retirement.
+
+**Round.** One price a relayed feed holds, or one published answer of a Chainlink feed. See
+[Chainlink rounds](/oracles/chainlink-rounds/).
+
+**Router and facets.** How the Market's code fits Elysium's code-size limit: a fixed router, which every market is a
+clone of, sends each call to one of four fixed facets that run on the market's own storage. See
+[Elysium](/start/elysium/#the-markets-code).
+
+**Rule zero.** No market price ever comes from a live read: a pool's current price, its reserves or balances, or an
+oracle's answer at the moment of a trade. See [Oracles](/oracles/).
+
+**$SAGITTA.** The house token, on Montra against native HYPE. The burn vault buys it in its Montra pool and burns it.
+
+**Sagittarii.** Rome's archers, and Sagitta's traders.
+
+**Sentinel.** A key set at deployment and replaced only through the timelock, with exactly two powers, pausing new
+mints and removing a price signer, which the watchdog fires on a round it finds wrong.
+
+<span id="session"></span>**Session.** Where a stock token's trading stands, shown on every stock. Ondo's weekday
+tokens trade from Sunday 8:05 PM to Friday 7:59 PM US Eastern and close over weekends and US market holidays; xStocks
+and Backpack's tokens trade around the clock. See [Weekends and market hours](/markets/weekends/).
+
+**Sibling.** Another market on the same stock token or feed, or on a stock token of the same ticker. It reads its own
+token's price but holds its own pots, so a position in one is separate from a position in the other. See
+[Several markets on one feed](/markets/#several-markets-on-one-feed).
+
+**Side token.** The ERC-20 share of one side's pot: a market's UP token or DOWN token. See
+[UP and DOWN](/trading/up-and-down/).
+
+**Signer set.** The contract that holds the price signers and their threshold, checks each round's signatures, deploys
+and owns each relayed feed, and lets the guardian and the sentinel remove a signer or pause new mints. Only the
+timelock adds a signer or changes the threshold.
+
+**Stablecoin market.** A Chainlink market on a stablecoin feed, such as EURC.
+
+**Step.** A reading whose move applies without paying: a round the price signers flag as a step, when its move is
+{P.stepTicks} ticks (a factor of {P.stepFactor}) or more. The signers flag a stock reading across a corporate action
+that its price per base unit didn't absorb, and a copied Chainlink round whose move is its own (no round they left out
+since the last copy moved the price). It counts as a reading
+and fills tickets, but pays nothing between the pots; an unflagged round always pays its whole move. See
+[Splits and dividends](/oracles/splits-and-dividends/#steps).
+
+**Stock market.** A market on a stock token, priced from the token's own trading, as Jupiter reports it per base unit,
+and relayed onto Elysium. Stocks lead the board, and each shows its plain ticker (TSLA), its company name, a **Stock**
+badge and its [session](#session). See [Stock tokens](/markets/stock-tokens/).
+
+**Stock token.** A tokenized stock or ETF on Solana, minted by xStocks, Ondo Global Markets or Backpack against the
+share it holds. See [Stock tokens](/markets/stock-tokens/).
+
+**Tick.** The unit of price moves: one tick is a factor of 1.0001, about 0.01%.
+
+**Ticket.** A committed mint or redemption waiting for the [first reading after its commit](#first-reading).
+
+**Timelock.** The {P.minDelayAdj} OpenZeppelin TimelockController every tunable setting sits behind, owned by a 1-of-1
+Safe.
+
+**UP.** The side that wins when the price rises between two readings.
+
+**Version.** One generation of Sagitta's factory and contracts. A new version leaves the old one taking mints until
+the old one is sunset, a separate timelock operation; then its mints stop, and its pots stay redeemable forever.
+
+**Watchdog.** Sagitta's check of posted rounds: a stock reading against the record of Jupiter's answer kept when it
+was signed, or its own sample of Jupiter, a copied round against Chainlink's round on Solana, and a HYPE / USD round
+against Hyperliquid's one-minute high and low. It fires the sentinel
+on a mismatch, and a round it can't check goes to Sagitta's operators. See
+[Relayed prices](/oracles/relayed-prices/#checks).
+
+**WHYPE.** Wrapped HYPE, an ERC-20 token for HYPE. No market ever pays it.

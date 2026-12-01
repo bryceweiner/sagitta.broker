@@ -1,0 +1,125 @@
+---
+title: Markets
+description: Stocks first, then crypto and memecoins, every market at a fixed 100× with no caps.
+sidebar:
+  label: Overview
+---
+
+import { CHAINLINK_FEEDS, feedsOf } from "../../../lib/feeds";
+import { P } from "../../../lib/params";
+
+export const count = (c) => feedsOf(c).length;
+export const names = (c) => {
+  const keys = feedsOf(c).map((f) => f.key);
+  return keys.length < 2 ? keys.join("") : `${keys.slice(0, -1).join(", ")} and ${keys[keys.length - 1]}`;
+};
+
+Every Sagitta market runs the same game, with the same [pots](/trading/pots/), [delayed NAV](/trading/delayed-nav/)
+and [fees](/trading/fees/), at a **fixed 100×** and with **no cap** on how much either pot can hold. What sets one
+market apart from another is the price it follows. The site sorts markets into five categories and always shows them
+in this order:
+
+| Category | What it follows | Where the price comes from |
+| --- | --- | --- |
+| **Stocks** | Tokenized stocks and ETFs from xStocks, Ondo Global Markets and Backpack, such as TSLAx, NVDAon or Backpack's AAPL | The token's own market price, as Jupiter reports it on Solana |
+| **Crypto** | {names("crypto")} | Their Chainlink feeds on Solana |
+| **Memecoins** | Graduated coins from Pump.fun on Solana, Pons on Robinhood Chain and Montra on Elysium | The coin's own pool, in its own quote |
+| **Stablecoins** | {names("stablecoin")} | Their Chainlink feeds on Solana |
+| **Other** | The {count("exchange-rate")} exchange-rate feeds, such as LBTC in BTC | Their Chainlink feeds on Solana |
+
+A stock or Chainlink price is a **relayed price**: observed on Solana, signed by Sagitta's price signers and posted on
+Elysium as a round of the market's relayed feed (see [Relayed prices](/oracles/relayed-prices/)). Every relayed round
+is listed with the keys that signed it and the transaction that posted it by [`GET /api/readings`](/api/#readings).
+
+## Stocks
+
+A stock market follows one tokenized stock or ETF on Solana. Three issuers mint them: **xStocks**, **Ondo Global
+Markets** and **Backpack**. A token gets a market once the Registry holds its relayed feed, and only tokens whose price
+is fresh and backed by real trading are listed. Each token is priced from its own market, as Jupiter reports it per
+base unit: a split passed on through the issuer's multiplier doesn't move the price, and a large one applied by
+adjusting balances is marked as a [step](/oracles/splits-and-dividends/#steps). See
+[Stock tokens](/markets/stock-tokens/).
+
+On the site a stock looks the way a brokerage app shows it: the plain ticker (TSLA, not $TSLA), the company name and a
+**Stock** badge. Stocks come first everywhere. They open the board, lead its default sort and head the market
+switcher, and [List a market](/trading/on-the-site/#listing) offers the stock tokens before anything else.
+
+**Siblings by ticker.** One company can have a token from each issuer, TSLAx, TSLAon and Backpack's TSLA, and each
+token that qualifies has a market of its own, priced from that token's own trading. The site shows the tokens of one
+ticker together, labelled "same ticker". xStocks and Backpack's tokens trade around the clock; Ondo's tokens mostly
+follow the US trading week, and each stock shows where its session stands (see
+[Weekends and market hours](/markets/weekends/)).
+
+## Crypto
+
+Crypto markets follow Chainlink's crypto feeds on Solana: {names("crypto")}, {count("crypto")} in all. They publish
+every day around the clock, so they have no session and no weekend gap. See [Chainlink markets](/markets/chainlink/).
+
+## Memecoins
+
+Memecoin markets follow graduated coins from three launchpads, each priced from the coin's own pool in its own quote:
+SOL, ETH or HYPE. Pump.fun coins (Solana) and Pons coins (Robinhood Chain) read [pool readings](/oracles/pool-readings/)
+signed by the price signers, and a ticket fills in {P.pumpFill} on a Pump.fun coin and {P.ponsFill} on a Pons coin;
+Montra coins (Elysium) read
+[price proofs](/oracles/price-proofs/) of their own pool, and a ticket fills in {P.montraFill}. Only memecoin markets carry an origin
+badge, and each shows its pool's [manipulation cost](/markets/manipulation-cost/). See
+[Memecoin markets](/markets/memecoins/).
+
+## Stablecoins and other
+
+Stablecoin markets follow the {count("stablecoin")} stablecoin feeds, {names("stablecoin")}. Other holds the
+{count("exchange-rate")} exchange-rate feeds, such as LBTC priced in BTC. Both are Chainlink markets that trade around
+the clock. They seldom move far, but at 100× a small step still shifts a real share of the losing pot.
+
+## Two kinds of source
+
+| | [Stock tokens](/markets/stock-tokens/) | [Chainlink](/markets/chainlink/) |
+| --- | --- | --- |
+| The price | The token's market price in US dollars, per raw base unit | The feed's answer, such as SOL in US dollars |
+| A reading | Jupiter's price at a stated Solana slot, signed by the [price signers](/oracles/relayed-prices/) and posted on Elysium | A copy of a Chainlink round, made when a ticket or a listing needs one, signed and posted the same way |
+| Who lists | Anyone, on a stock token whose relayed feed the timelock has added | Anyone, on a feed the timelock has added: each of the {CHAINLINK_FEEDS.length} feeds has a market |
+| How many | [Several per token](#several-markets-on-one-feed), each with its own pots | Several per feed |
+| Can a trade push the price? | A stock token's price comes from its own trading, so trades in that token move it; only liquid tokens list. Nothing traded on Sagitta moves it | Not through anything traded on Sagitta |
+| What to check | The token's hours ([weekends](/markets/weekends/)) | The feed's settings |
+
+### Why each asset has one price
+
+Every market on a stock token reads that token's one relayed feed, and every market on a Chainlink feed reads that
+feed's one copy. Sagitta's own side tokens never list. So a move reaches markets through one price only: what moves a
+token's price moves every market on it, each paying from its own pots, and nothing else does.
+
+## Several markets on one feed
+
+A stock token or a Chainlink feed can carry more than one market. Each is its own contract with its own UP and DOWN
+pots, funded by whoever trades it. Markets on one feed are **siblings**.
+
+- **They read the same price.** Every market on a feed reads that feed, so a price move reaches all of them. What it
+  pays depends on each market's own pots.
+- **A position is in one market.** UP on one sibling and DOWN on another are two separate positions, each with its own
+  pots, NAV and fees. That is how you hedge across them.
+- **Each market stands alone.** One market's losses, freeze or exits never touch another market's HYPE.
+- **The site shows them together.** On the board and in the all-markets list, a sibling sits under the market it is
+  grouped with and is labelled "same token" or "same feed", with its listing age, its version and the last 12 hex
+  characters of its address. A market page lists its siblings first among the other markets. Markets on tokens of one
+  ticker from different issuers are labelled "same ticker".
+
+### Market links
+
+| Link | Opens |
+| --- | --- |
+| `/m/tslax` | A stock token's lead market, by the token's own symbol (`/m/tslaon`, `/m/tsla` for the other issuers' tokens) |
+| `/m/sol-usd` | A Chainlink feed's lead market |
+| `/m/sol-usd-1a2b3c4d5e6f` | The market on that feed whose address ends in those 12 hex characters |
+| `/m/0x…` | The market at that address. A relayed feed's own address opens the lead of the markets on it |
+
+The **lead market** of a token or a feed is the first-listed market on it that still takes mints, or the first listed
+if none does. Pots, volume and the board's order never change it. A new listing never takes `/m/sol-usd`, and a pause
+doesn't move it. The link moves only when its market stops taking mints for good, sunset or frozen, and then it opens
+the next-listed market that still takes mints. To link one market for good, use its tagged link or its address: every
+market has both, the lead included.
+
+## Which side wins
+
+UP wins when the price is higher than at the previous reading, DOWN when it is lower. A stock market's price is in US
+dollars, so UP wins when the token's price rises. A Chainlink market follows its feed's answer in the feed's own units:
+an exchange-rate market's UP side wins when the first token gains on the second.

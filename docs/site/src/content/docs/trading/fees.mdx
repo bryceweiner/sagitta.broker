@@ -1,0 +1,127 @@
+---
+title: Fees and referrals
+description: 4% in, 4% out, split between the pots, the burn, keeper bounties and referrers.
+---
+
+import { P } from "../../../lib/params";
+
+Every market charges the same: **{P.fee} on a mint**, taken from the HYPE you commit, and **{P.fee} on a redemption**,
+taken from the HYPE it pays out. A round trip at an unchanged NAV therefore returns 0.96 × 0.96 = {P.roundTrip} of what
+went in. Refunds pay no fee, and a trade pays no other fee, except the [proof fee](#the-proof-fee) on a Montra coin's
+market.
+
+## Where a fee goes
+
+| Share of each fee | Without a referrer | Mint with a referrer |
+| --- | ---: | ---: |
+| The market's pots | {P.potsShare} | {P.potsShare} |
+| Burn | {P.burnShare} | {P.burnShareReferred} |
+| Bounties | {P.bountyShare} | {P.bountyShare} |
+| Referrer | | {P.referrerShare} |
+
+No share of the trading fee goes to the treasury.
+
+Every rounding favours the pots: the fee is rounded up to the wei, the burn, bounty and referrer shares are rounded
+down, and the pots' share takes what is left, so the parts always add up to the fee exactly.
+
+### The pots: the funding rule
+
+The pots' {P.potsShare} stays in the market, and part of it can move to the other side's pot. Your side's pot is
+measured after your mint or redemption. If the other side's pot is smaller than your side's, **{P.fundingShare} of
+that share goes to the other pot** and {P.fundingKeep} stays in yours; otherwise all of it stays in yours. So
+{P.fundingOfFee} of every fee paid on the bigger side ends up in the thinner side's pot.
+
+**On Montra coins' markets the split slides.** On a [Montra coin's market](/markets/montra/) the share that crosses
+grows with how much bigger your side's pot is than the other, instead of switching at even. Of the pots'
+{P.potsShare}, the other pot gets {P.fundingShare} × (2 × your pot − the other pot) ÷ (your pot + the other pot), never
+less than 0 and never more than {P.fundingShare}: none while your pot is half the other's or less, half of
+{P.fundingShare} at even pots, and the whole {P.fundingShare} once your pot is twice the other's, where the split is
+the same as on every other market. A side holding fewer than {P.minLive} receives it
+[scaled down](/markets/montra/#small-sides-play-at-reduced-size), as it does every payment on those markets. The split
+slides so that no single trade decides where the pots' share of later trades goes: a trade moves the split of later
+trades only in proportion to its size.
+
+- A mint into a live side is priced after the part of the pots' share that stays in its own pot lands there, so
+  that part goes to the side's existing holders. A mint that revives an empty side is priced before it, so the
+  reviver shares in it.
+- An empty side never receives a funding share.
+- A redemption that leaves its side empty keeps none of the pots' share: no one would own it, so it goes to the burn.
+  So does the whole pots' share of a redemption from a frozen market, where the pots no longer play.
+
+### Bounties
+
+The bounty share pays whoever executes the ticket (see [Keepers](/keepers/)): the executor earns **the ticket's
+bounty share, up to {P.bountyCap}**. The cap is set per market when it is listed, within a timelock bound of
+{P.bountyCapMax}. The rest of the share goes to the burn. There is no bounty pool. The bounties also pay for the price
+rounds the tickets wait on: there is no separate reading fee, and Sagitta's keeper, which posts the rounds, executes
+the tickets they fill.
+
+A call sent from an address a market never pays (Multicall3, WHYPE, or the market's own contracts and tokens; the full
+list is on [Keepers](/keepers/)) forfeits its bounty to the burn, and naming such an address as an execute call's
+beneficiary is refused. Any other contract is credited like any account, even one that can't receive HYPE, and
+collects with `claim(to)`.
+
+### The burn
+
+The burn share accrues as HYPE inside each market. Anyone can move it to the burn vault, an immutable contract, with
+the market's `collectFees()`; it can go nowhere else. The vault spends it with `buyAndBurn()`, which anyone can call in
+the first {P.burnOpen} of every {P.burnPeriod}, once per window at most: it buys $SAGITTA in its Montra pool and sends
+it to the dead address. Each call spends at most {P.burnSpend} of the vault's free balance (what it holds, less the
+grid fees it owes) and at most a timelocked cap of no more than {P.burnCeiling}, and only if it burns at least a floor
+set from the pool's proven prices, less {P.floorDiscount}. A buy that would move the price more than about
+{P.movePct} reverts and burns nothing. See [The burn](/markets/sagitta/).
+
+The floor's proven prices are posted at fixed seconds, one before each window. They fill no tickets, so the vault pays
+for them itself: each burn first sets aside a fixed fee, the grid fee of {P.gridFee}, for whoever posted each price it
+used, once per price, and sizes its spend from what is left. A burn that would spend less than those fees doesn't run.
+The poster collects the fee with the vault's `claim(to)`.
+
+## A worked example
+
+A {P.exMint} mint into UP while the DOWN pot is the smaller one:
+
+| | Without a referrer | With a referrer |
+| --- | ---: | ---: |
+| Fee ({P.fee}) | {P.exFee} | {P.exFee} |
+| Buys UP tokens at NAV | {P.exNet} | {P.exNet} |
+| To the DOWN pot ({P.fundingShare} of the pots' share) | {P.exCross} | {P.exCross} |
+| Stays in the UP pot | {P.exKeep} | {P.exKeep} |
+| Burn share | {P.exBurn} | {P.exBurnReferred} |
+| Bounty share: to the executor (capped) | {P.exExecutor} | {P.exExecutor} |
+| Bounty share: the rest, to the burn | {P.exBountyRest} | {P.exBountyRest} |
+| Referrer | | {P.exReferrer} |
+
+## Referrals
+
+A referrer earns **{P.referrerShare} of the fee on a mint**, paid in HYPE. Referrals apply to mints only; a
+redemption's fee always splits {P.potsShare} / {P.burnShare} / {P.bountyShare}.
+
+- **Binding.** `commitMint` takes a `referrer`. It binds to the recipient the first time the recipient commits a mint
+  for itself naming one, and the binding is for good: it can't be changed, and the recipient can't refer itself.
+- **Paying.** That mint and every later mint for that recipient pay the bound referrer, whoever sends them and
+  whatever referrer they name. A mint for a recipient with no binding pays no referrer.
+- **Collecting.** The referrer's share is kept for it in the market, as are executor bounties. `claim(to)` pays out
+  what an address is owed, and anyone can call `claimFor(account)` to send an account its own balance.
+
+## The proof fee
+
+On a [Montra coin's market](/markets/montra/) every commit also pays a flat **proof fee**, which pays for the
+[price proof](/oracles/price-proofs/) that fills the ticket. Pump.fun and Pons coins' markets charge none: like every
+relayed market, their bounties pay for the rounds tickets wait on.
+
+- **How it is paid.** It is added to a mint: you send the amount you are buying with plus the fee. A redemption's
+  commit sends the fee as its whole value. It isn't charged while a market is frozen.
+- **How much.** The default is **{P.proofFee}** ({P.proofFeeWei}), and the timelock can set it between {P.proofFeeLo}
+  and {P.proofFeeHi}. The default covers the gas of posting one proof by itself at Elysium's {P.minBaseFee} minimum
+  base fee, with a little to spare. On a {P.minMint} mint it is {P.proofFeeOfMinMint} on top.
+- **Who gets it.** Whoever posts the price proof that fills the ticket: one payment per price per market, covering
+  every ticket that price fills there. The final price of a retiring market also pays its poster one proof fee, taken
+  from that market's burn share and capped at what that share holds.
+- **When it comes back.** It is refunded on every path where the ticket doesn't fill, except one: a ticket whose own
+  price went unproven gives it up with the [forfeit](/trading/refunds/#lost-tickets-on-montra-markets).
+- **It isn't a platform fee.** The {P.fee} in and {P.fee} out and their split are unchanged, and the proof fee goes
+  only to whoever posts the price.
+- **Each market keeps its own.** A market keeps the fee set when it was listed. A later change applies to new listings
+  only, and a coin can be listed again at the current fee.
+- **Anyone can earn it.** Sagitta's prover posts every ticket's price, and anyone else may post it first (see
+  [Keepers](/keepers/#price-proofs)).

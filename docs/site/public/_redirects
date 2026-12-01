@@ -1,0 +1,12 @@
+# Removed pages, sent to their nearest live page (permanent).
+/start/status/ /start/ 301
+/start/status /start/ 301
+# Pages with no counterpart on Elysium: their old paths open the page that replaced them, or the nearest one.
+/start/robinhood-chain/ /start/elysium/ 301
+/start/robinhood-chain /start/elysium/ 301
+/oracles/two-observations/ /oracles/pool-readings/ 301
+/oracles/two-observations /oracles/pool-readings/ 301
+/markets/uniswap-v4/ /markets/montra/ 301
+/markets/uniswap-v4 /markets/montra/ 301
+/markets/quote-markets/ /markets/memecoins/ 301
+/markets/quote-markets /markets/memecoins/ 301

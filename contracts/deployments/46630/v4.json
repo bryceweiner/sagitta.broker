@@ -1,0 +1,10 @@
+{
+  "chainId": "46630",
+  "deployer": "0xE713c5109042bAdf0E0d483b91A3563A665cC8D3",
+  "poolManager": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+  "coin": "0x761c495A98b420FfC847e9F20C4968279D898603",
+  "poolTool": "0x63e0f77eF53F6DffD18EcC1ecB410A468B956e24",
+  "fee": 10000,
+  "tickSpacing": 200,
+  "poolId": "0xbbfd3182d02889e907eee0fc7fb41b6574c7a418ef262dc35d4a72d30f2ca2ca"
+}

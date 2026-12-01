@@ -1,0 +1,89 @@
+---
+title: Memecoin markets
+description: Markets on graduated coins from Pump.fun, Pons and Montra, each priced from its own pool in its own quote. Which coins list, how each is priced, and the launch batch.
+---
+
+import { P } from "../../../lib/params";
+
+A memecoin market follows one coin's price, read from the coin's own **canonical pool** and from nothing else. The
+coins come from three launchpads on three chains, and every market lists, trades and settles on Elysium, in HYPE:
+
+| Launchpad | Origin | Which coins list | Quote | How the price reaches Elysium | A ticket fills in |
+| --- | --- | --- | --- | --- | --- |
+| **Pump.fun** | Solana | Graduated coins, on their canonical pool against wrapped SOL | SOL | [Pool readings](/oracles/pool-readings/) signed by the price signers | {P.pumpFill} |
+| **Pons** | Robinhood Chain | Pons V2 coins, on their native-ETH pool | ETH | [Pool readings](/oracles/pool-readings/) signed by the price signers | {P.ponsFill} |
+| **Montra** | Elysium | Graduated coins (stage 2 or above), quoted in native HYPE, once their early-buy window is over | HYPE | [Price proofs](/oracles/price-proofs/) of the pool's own state | {P.montraFill} |
+
+A price is in the coin's own quote: SOL, ETH or HYPE. UP wins when the coin gains on its quote, DOWN when it loses.
+Every market is the same game as any other, with the same [pots](/trading/pots/) and [fees](/trading/fees/), at a
+**fixed 100× with no caps**. There is no liquidity floor: each market shows its pool's
+[manipulation cost](/markets/manipulation-cost/) instead.
+
+Every pool reading is a relayed reading: signed by Sagitta's price signers, posted on Elysium, and listed with the keys
+that signed it and the transaction that posted it by [`GET /api/readings`](/api/#readings).
+
+## The origin badge
+
+A memecoin market carries an **origin badge** beside its name: Solana, Robinhood Chain or Elysium, the chain its coin
+trades on. Only memecoin markets carry one. A coin is known by its symbol and its origin together, so two coins with
+the same symbol on two launchpads never read as one.
+
+## Which coins list
+
+| Launchpad | The canonical pool | Refused |
+| --- | --- | --- |
+| Pump.fun | The PumpSwap pool pump.fun's own graduation created for the coin, against wrapped SOL. A pool in any other quote never lists | A coin whose mint keeps a freeze authority, a permanent delegate, a transfer hook or a pause authority, since each lets its holder move or stop the pool's balances. Wrapped SOL and the tokens the Chainlink feeds price, such as JUP |
+| Pons | The native-ETH pool the coin graduated into, registered for it by Pons's V2 hook. A Pons coin quoted in a token never lists | A stock token on Robinhood Chain or any other token a Chainlink feed prices there, wrapped ETH, and any wrapper of another token |
+| Montra | The coin's own Montra pool: one Uniswap v4 pool against native HYPE, run through Montra's hook. A pool quoted in a token never lists | A coin still before graduation (below stage 2), or inside its early-buy window |
+
+A Pump.fun or Pons pool must be at least {P.poolMinAge} old at its feed's first round, so it has a history to read.
+Sagitta's own side tokens never list. The timelock can block a Montra coin or switch off a relayed coin's feed, and
+the guardian or the sentinel can pause every market on a feed; each stops new mints on the markets it covers, and
+holders keep every exit.
+
+### Names
+
+A Pump.fun or Pons coin lists under its **stem**: its symbol's ASCII letters and digits, cut to {P.stemMax}. Some stems
+are reserved and never list for a relayed coin: every stock ticker's, every Chainlink feed's key, such as BTC or SOL,
+and {P.houseStems}. A Montra coin keeps its own symbol, even one that matches a stock or a feed; its origin badge tells
+it apart.
+
+## Listing
+
+- **Pump.fun and Pons coins list permissionlessly.** Anyone can deploy a coin's relayed feed and list markets on it.
+  A feed prices nothing until the price signers have signed its first round, and they sign it only for the coin's
+  canonical pool, under a stem that names the coin, once the coin passes its origin's rules above. One pool has one
+  feed, ever.
+- **Montra coins list permissionlessly** on Sagitta's version 2 factory, which checks Montra's own records on chain:
+  the pool, its quote, its stage and its early-buy window. See [Montra coins](/markets/montra/).
+- **Several markets per coin.** Listing a coin again creates another market with its own pots and side tokens, on the
+  same feed or pool. One push pays in each of them, each from its own pots, and nothing one market does reaches another.
+
+## The launch batch
+
+Memecoin markets open with fifteen coins: the trending coins of the 24 hours before launch day with the most trading
+volume, **five from each launchpad**. They are taken from GeckoTerminal's trending pools on Solana, Robinhood Chain and
+Elysium, ranked by 24-hour volume, and each passes the listing rules above. A launchpad with fewer than five such coins
+gives its places to the next coins of the other two. **$SAGITTA** has a Montra market of its own from launch day,
+beside the batch (see [The burn](/markets/sagitta/#the-sagitta-market)).
+
+## The price
+
+- **Pump.fun and Pons coins.** Each round is the geometric mean of the pool's price at {P.poolMarks} marks
+  {P.poolGrid} apart, each the price after the last final transaction at or before its mark, signed by the price
+  signers and checked by Sagitta's watchdog. A ticket fills at the round observed more than {P.poolLag} after its
+  commit. See [Pool readings](/oracles/pool-readings/).
+- **Montra coins.** A ticket fills at the pool's proven price at the end of the second after its commit. See
+  [Price proofs](/oracles/price-proofs/).
+
+Either way the price is never read live from the pool, and never from its reserves or balances. Stock tokens and the
+Chainlink feeds keep their lag of {P.feedLag}; only memecoin markets fill faster.
+
+## Pushing is part of the game
+
+The market follows the pool. Someone who buys enough of the coin to lift its price, and holds it there, wins the
+reading for UP; selling and holding does the same for DOWN. A push undone before a mark, or within its second on
+Montra, never reaches a reading, and nobody can buy into a push they can already see: a mint committed while it stands
+fills at the [first reading after its commit](/glossary/#first-reading), which already includes it. See
+[Why held pushes count](/oracles/held-pushes/), and check the pool's [manipulation cost](/markets/manipulation-cost/)
+before you size a position.

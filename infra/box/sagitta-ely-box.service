@@ -1,0 +1,75 @@
+# /etc/systemd/system/sagitta-ely-box.service: Sagitta on Elysium's box process on the API box (`infra/box/deploy.sh
+# ely-production`): the API, the indexer, the keeper's standby beside the keeper box (or the only keeper without one), the
+# listings and the share cards, on Elysium mainnet (chain 99901), port 8793. It runs as the dedicated non-login user
+# `sagitta-ely`, which no other process shares (the Solana and Robinhood Chain lines' units beside it run as their own
+# users): a process can read the environment of any process with its uid, and this one holds the keeper's key.
+
+[Unit]
+Description=Sagitta on Elysium (mainnet): API, indexer, keeper
+Documentation=file:///opt/sagitta-ely/current/services/box/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=sagitta-ely
+Group=sagitta-ely
+# the price signer's socket (/run/sagitta-ely-signer/signer.sock, 0660 in a 0750 directory of this group): the standby
+# signer's on this box, which signs only for this box's keeper
+SupplementaryGroups=sagitta-ely-signer
+# Settings live here: owned by root, mode 0600. systemd reads it before it drops to sagitta-ely, so the service gets the
+# values but the user cannot read the file. Fill it with `infra/box/deploy.sh env ely-production`.
+EnvironmentFile=/etc/sagitta-ely/box.env
+# The keeper's key, made on the box by `infra/box/deploy.sh keys ely-production` (root, 0600; never printed). Optional:
+# until it exists the keeper has no key and sends nothing.
+EnvironmentFile=-/etc/sagitta-ely/keeper.env
+Environment=BOX_PORT=8793
+# Bun's transpiler cache off: it would land in the state directory, which holds only the database
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+WorkingDirectory=/opt/sagitta-ely/current/services/box
+ExecStart=/usr/local/bin/bun --smol src/main.ts
+Restart=always
+RestartSec=5
+# exit 78 (EX_CONFIG) means a bad /etc/sagitta-ely/box.env, or a database this code cannot use (newer than the code
+# after a rollback, or an edited migration): fix that instead of restart-looping
+RestartPreventExitStatus=78
+# main.ts drains requests, stops the keeper and flushes alerts within 25 s
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+# /var/lib/sagitta-ely holds the SQLite databases and the snapshot's temporary files. systemd creates it for the service
+# user and sets STATE_DIRECTORY, which the box uses as its data directory.
+StateDirectory=sagitta-ely
+StateDirectoryMode=0750
+UMask=0077
+
+# shared with the other lines' units, cloudflared and sshd on a small droplet
+MemoryHigh=600M
+MemoryMax=800M
+LimitNOFILE=65536
+
+# Hardening. MemoryDenyWriteExecute stays off: Bun's JIT needs writable, executable memory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,931 @@
+/* The site's look: direction C, "Glass orbit" (owner, 2026-11-07), designed in Framer (project "Rotating Lychee",
+   design page "Look and feel"). It sits on top of styles.css and simple.css and changes how things look, never what
+   they say or do. Same logo (Cinzel and IBM Plex Mono, outlined in the wordmark) and same palette: copper on deep
+   indigo, with green Up and red Down. What changes:
+   - type: Space Grotesk for words and headings, Space Mono for numbers; no uppercase mono labels except micro overlines;
+   - surfaces: frosted cards (a translucent indigo over a blur) with 20px corners and 1px lilac-tinted hairlines, floating
+     over lilac, copper and indigo glows instead of the star field;
+   - controls: 12px corners, pill chips, segmented tabs on a dark track, and the logo's copper gradient on primary
+     buttons; soft shadows instead of the hard copper offsets;
+   - frame: no side rail on wide screens (the masthead carries every section); the phone tab bar stays.
+   The tokens package keeps the brand's base values for the docs and the share cards; this file is the site's layer. */
+
+:root {
+  --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-weight: 700;
+  --font-wordmark: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+  --font-wordmark-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking-display: -0.03em;
+  --leading-display: 1.02;
+  --leading-title: 1.05;
+  --tracking-button: 0;
+  --tracking-micro: 0.06em;
+
+  --rule: 1px;
+  --radius: 12px;
+  --color-rule: rgba(183, 178, 255, 0.12);
+  --color-rule-bright: rgba(183, 178, 255, 0.24);
+  --shadow-hard: 0 20px 50px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-hard-sm: 0 10px 24px rgba(0, 0, 0, 0.3);
+
+  --glass: rgba(27, 25, 69, 0.55);
+  --glass-strong: rgba(24, 22, 62, 0.92);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-line-strong: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  --soft: rgba(255, 255, 255, 0.05);
+  --soft-hover: rgba(255, 255, 255, 0.09);
+  --track: rgba(0, 0, 0, 0.22);
+  --tab-on: rgba(255, 255, 255, 0.1);
+  --nav-on: rgba(183, 178, 255, 0.1);
+  --r-card: 20px;
+  --r-tile: 18px;
+  --r-ctl: 12px;
+  --r-tab: 9px;
+  --r-pill: 999px;
+  --copper-grad: linear-gradient(135deg, var(--color-accent-hi) 0%, var(--color-accent) 42%, var(--color-accent-shade) 100%);
+  --up-soft: color-mix(in srgb, var(--color-up) 13%, transparent);
+  --down-soft: color-mix(in srgb, var(--color-down) 13%, transparent);
+  --copper-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --lilac-soft: color-mix(in srgb, var(--color-accent-2) 12%, transparent);
+}
+
+/* ---------- ground ---------- */
+
+body {
+  font-feature-settings: "ss01" 0;
+}
+body::before {
+  background-image:
+    radial-gradient(820px 820px at -8% -14%, rgba(183, 178, 255, 0.16), transparent 70%),
+    radial-gradient(760px 760px at 96% 14%, rgba(240, 145, 90, 0.12), transparent 70%),
+    radial-gradient(1000px 900px at 30% 112%, rgba(74, 67, 150, 0.38), transparent 70%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: 0 0;
+  opacity: 1;
+}
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* ---------- type ---------- */
+
+.micro {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.card-h,
+.tcard-h {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.display,
+.page-title,
+.section-h,
+.hero-title,
+.empty-title {
+  font-weight: 700;
+}
+.num,
+.mono,
+.addr,
+.est-table td,
+table.data td.num {
+  font-family: var(--font-mono);
+}
+table.data,
+.est-table {
+  font-family: var(--font-body);
+}
+code {
+  border-radius: 6px;
+}
+
+/* the logo keeps its own type */
+.wordmark-text b {
+  font-family: var(--font-wordmark);
+  letter-spacing: 0.09em;
+}
+.wordmark-text i {
+  font-family: var(--font-wordmark-mono);
+}
+
+.more,
+.linkish,
+.runner-act {
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+}
+.math-grid b {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.est-table tfoot td,
+.est-table td.micro {
+  font-family: var(--font-body);
+}
+
+/* ---------- frame ---------- */
+
+.masthead {
+  background: rgba(11, 10, 31, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--glass-line);
+}
+.top-links a {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 7px 12px;
+  border-radius: var(--r-ctl);
+  color: var(--color-text-secondary);
+}
+.top-links a::before,
+.top-links a::after {
+  content: none;
+}
+.top-links a:hover,
+.top-links a.active {
+  color: var(--color-text-primary);
+  background: var(--nav-on);
+  text-decoration: none;
+}
+.top-links a.active {
+  font-weight: 600;
+}
+.pill {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  padding: 6px 12px;
+}
+.pill .num {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+.pill:hover {
+  border-color: var(--glass-line-strong);
+}
+.live-pill .live-race {
+  padding-left: 8px;
+  margin-left: 2px;
+  border-left: 1px solid var(--glass-line-strong);
+}
+.live-pill.hot .live-race {
+  color: var(--color-warn);
+}
+.rail {
+  background: rgba(11, 10, 31, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-top: 1px solid var(--glass-line);
+}
+.rail a {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.rail a.active {
+  box-shadow: none;
+  color: var(--color-accent);
+}
+@media (min-width: 1100px) {
+  .rail {
+    display: none;
+  }
+  .shell {
+    max-width: var(--shell);
+    padding-left: var(--gutter-wide);
+  }
+  .masthead {
+    margin-left: calc(-1 * var(--gutter-wide));
+  }
+}
+.site-foot {
+  border-top: 1px solid var(--glass-line);
+  font-size: 0.8125rem;
+}
+.site-foot a {
+  font-family: var(--font-body);
+}
+.site-foot .micro {
+  font-size: 0.75rem;
+}
+
+/* ---------- controls ---------- */
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid var(--glass-line-strong);
+  border-radius: var(--r-ctl);
+  background: var(--soft);
+  transition:
+    background var(--motion-button),
+    filter var(--motion-button),
+    box-shadow var(--motion-button);
+}
+.btn:hover {
+  background: var(--soft-hover);
+}
+.btn.small {
+  font-size: 0.8125rem;
+  padding: 7px 13px;
+}
+.btn.primary {
+  background: var(--copper-grad);
+  border-color: transparent;
+  color: var(--color-on-accent);
+  box-shadow: 0 6px 20px rgba(240, 145, 90, 0.22);
+}
+.btn.primary:hover {
+  background: var(--copper-grad);
+  border-color: transparent;
+  filter: brightness(1.07);
+}
+.btn.ghost {
+  background: transparent;
+}
+.btn.danger {
+  background: var(--down-soft);
+  border-color: color-mix(in srgb, var(--color-down) 50%, transparent);
+}
+.hard-shadow {
+  box-shadow: var(--glass-shadow);
+}
+/* button rows: separate buttons with a gap, not one shared border */
+.btn-row {
+  border: 0;
+  background: transparent;
+  gap: 8px;
+}
+.btn-row > .btn,
+.btn-row > .pin,
+.btn-row > button {
+  border: 1px solid var(--glass-line-strong);
+}
+.btn-row > .btn.primary {
+  border-color: transparent;
+}
+
+.chip {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  padding: 3px 10px;
+}
+a.chip:hover,
+button.chip:hover:not(:disabled) {
+  border-color: var(--glass-line-strong);
+  background: var(--soft-hover);
+}
+.chip[aria-pressed="true"] {
+  background: var(--tab-on);
+  border-color: var(--glass-line-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.chip.up {
+  background: var(--up-soft);
+  border-color: transparent;
+}
+.chip.down {
+  background: var(--down-soft);
+  border-color: transparent;
+}
+.chip.accent,
+.chip.hot {
+  color: var(--color-accent);
+  background: var(--copper-soft);
+  border-color: transparent;
+}
+.chip.stock {
+  color: var(--stock);
+  background: color-mix(in srgb, var(--stock) 16%, transparent);
+  border-color: transparent;
+  font-weight: 600;
+}
+.chip.feed {
+  background: var(--lilac-soft);
+  border-color: transparent;
+}
+.chip.warn {
+  background: color-mix(in srgb, var(--color-warn) 12%, transparent);
+  border-color: transparent;
+}
+.chip.ok {
+  background: var(--up-soft);
+  border-color: transparent;
+}
+
+.seg {
+  border: 1px solid var(--glass-line);
+  background: var(--track);
+  border-radius: var(--r-ctl);
+  padding: 3px;
+  gap: 2px;
+}
+.seg > button {
+  background: transparent;
+  border-radius: var(--r-tab);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 6px 12px;
+}
+.seg > button[aria-selected="true"],
+.seg > button[aria-pressed="true"],
+.seg > button[aria-checked="true"] {
+  background: var(--tab-on);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.input {
+  border: 1px solid var(--glass-line-strong);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+}
+.input:focus-within {
+  border-color: var(--color-accent);
+}
+.pin {
+  border-radius: var(--r-ctl);
+}
+.x {
+  border-radius: var(--r-tab);
+}
+
+/* ---------- surfaces ---------- */
+
+.panel,
+.tcard,
+.card,
+.mbar,
+.table-wrap,
+.mtable,
+.runner,
+.callout {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  box-shadow: var(--glass-shadow);
+}
+.hood-grid .panel,
+.tcard .panel {
+  box-shadow: none;
+}
+.callout,
+.runner {
+  border-radius: var(--r-tile);
+}
+/* stats, tiles and the numbers: separate glass tiles instead of panels sharing borders */
+.stat-grid,
+.tiles,
+.math-grid {
+  border: 0;
+  background: transparent;
+  gap: 12px;
+}
+.stat,
+.math-grid > * {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-tile);
+  padding: 18px 20px;
+}
+a.stat:hover {
+  background: rgba(35, 32, 88, 0.6);
+}
+.stat .value {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tiles {
+  gap: 8px;
+}
+.tiles > * {
+  background: var(--soft);
+  border-radius: var(--r-ctl);
+}
+table.data th {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+  border-bottom: 1px solid var(--glass-line);
+}
+table.data td {
+  border-bottom: 1px solid var(--glass-line);
+}
+table.data tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+.tokmark {
+  border-radius: 30%;
+}
+.avatar {
+  border-radius: 50%;
+}
+.skeleton {
+  border-radius: var(--r-ctl);
+}
+.empty-title {
+  letter-spacing: -0.03em;
+}
+
+/* ---------- toasts, menus, dialogs ---------- */
+
+.toast,
+.menu,
+.sheet,
+.ob,
+.allm-sheet {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--glass-line-strong);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-hard);
+}
+.toast {
+  border-radius: 16px;
+}
+.menu > a,
+.menu > button {
+  border-radius: var(--r-tab);
+}
+.ob-opt {
+  border-radius: 0;
+}
+.ob-opt b {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ob-opt .sub {
+  font-size: 0.8125rem;
+}
+.ob-n {
+  font-family: var(--font-mono);
+}
+.ob-curl {
+  border-radius: var(--r-ctl);
+}
+.ob-backdrop,
+.sheet-backdrop {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- the terminal ---------- */
+
+.mbar {
+  padding: 16px 20px;
+}
+.lev-pill {
+  border-radius: var(--r-pill);
+}
+.mpill {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  padding: 5px 12px;
+}
+.mpill:hover {
+  border-color: var(--glass-line-strong);
+}
+.mpill.sib {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  background: var(--copper-soft);
+}
+.tchip {
+  border-radius: var(--r-ctl);
+}
+.tlist-foot,
+.btabs-bar {
+  border-color: var(--glass-line);
+}
+.hover-tag {
+  border-radius: 6px;
+}
+/* the watermark behind the chart keeps the wordmark's capitals, barely there */
+.wm {
+  font-family: var(--font-wordmark);
+  opacity: 0.03;
+}
+
+/* the ticket */
+.tk-opt {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--soft);
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-ctl);
+}
+.tk-choice {
+  gap: 10px;
+}
+.tk-opt.u[aria-pressed="true"] {
+  background: var(--up-tint);
+  border: 1.5px solid var(--color-up) !important;
+  box-shadow: 0 0 24px rgba(61, 220, 132, 0.2);
+}
+.tk-opt.d[aria-pressed="true"] {
+  background: var(--down-tint);
+  border: 1.5px solid var(--color-down) !important;
+  box-shadow: 0 0 24px rgba(255, 90, 106, 0.2);
+}
+.tk-tok {
+  border-radius: 7px;
+}
+.est-box {
+  border-radius: 14px;
+}
+.bigside {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: var(--r-ctl);
+}
+.big-sides {
+  gap: 10px;
+  background: transparent;
+  border: 0;
+}
+.bigside.wide.up,
+.bigside.up:not(:disabled) {
+  border: 1.5px solid var(--color-up);
+}
+.bigside.wide.down,
+.bigside.down:not(:disabled) {
+  border: 1.5px solid var(--color-down);
+}
+.pending ol {
+  border-radius: var(--r-ctl);
+}
+
+/* ---------- the board ---------- */
+
+.hero-band {
+  border-bottom: 0;
+}
+.mtable {
+  gap: 0;
+  overflow: hidden;
+}
+.mrow {
+  background: transparent;
+  border-bottom: 1px solid var(--glass-line);
+}
+.mrow:last-child {
+  border-bottom: 0;
+}
+.mrow:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+.mhead {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+}
+.mhead:hover {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+.msection {
+  background: rgba(255, 255, 255, 0.025);
+}
+.msection-h {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pay {
+  border: 0;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+}
+.pay.up {
+  background: var(--up-soft);
+}
+.pay.down {
+  background: var(--down-soft);
+}
+.potbar {
+  border-radius: 3px;
+  overflow: hidden;
+}
+.potbar > * {
+  border-radius: 3px;
+}
+.runner-act {
+  border-radius: var(--r-tab);
+}
+.coin .split {
+  border-radius: var(--r-ctl);
+  overflow: hidden;
+}
+.under-hood {
+  border-top: 1px solid var(--glass-line);
+}
+.page-head {
+  border-bottom: 1px solid var(--glass-line);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--color-surface);
+    --glass-strong: var(--color-elevated);
+  }
+}
+
+/* ---------- the masthead search (components/MarketSearch.tsx) ---------- */
+
+.msearch {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 160px;
+  max-width: 340px;
+}
+.msearch-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--color-text-secondary);
+  background: var(--soft);
+  border: 1px solid var(--glass-line-strong);
+  border-radius: var(--r-ctl);
+  cursor: pointer;
+}
+.msearch-toggle:hover {
+  color: var(--color-text-primary);
+  background: var(--soft-hover);
+}
+.msearch-panel {
+  position: relative;
+}
+.msearch-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px 0 12px;
+  color: var(--color-text-secondary);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--glass-line-strong);
+  border-radius: var(--r-ctl);
+  cursor: text;
+  transition:
+    border-color var(--motion-button),
+    background var(--motion-button);
+}
+.msearch-field:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  background: rgba(0, 0, 0, 0.32);
+}
+.msearch-icon {
+  flex: none;
+}
+.msearch-field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.msearch-field input::placeholder {
+  color: var(--color-text-secondary);
+}
+.msearch-field input::-webkit-search-cancel-button {
+  display: none;
+}
+.msearch-kbd {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 18px;
+  padding: 0 6px;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--glass-line-strong);
+  border-radius: 6px;
+}
+.msearch-field:focus-within .msearch-kbd {
+  display: none;
+}
+.msearch-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: var(--z-popover);
+  width: max(100%, 460px);
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--glass-line-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow-hard);
+}
+.msearch-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.msearch-row[aria-selected="true"] {
+  background: var(--nav-on);
+}
+.msearch-id {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.msearch-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.msearch-top b {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.msearch-quote {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+.msearch-sub {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.msearch-px {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+}
+.msearch-move {
+  font-size: 0.75rem;
+}
+.msearch-note {
+  margin: 0;
+  padding: 12px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.msearch-note a {
+  font-weight: 600;
+}
+
+/* Where the masthead has no room, the search is a button that opens a floating panel (the masthead's backdrop filter
+   makes it the panel's containing block, so the panel is placed against the masthead, which sits at the top). */
+@media (max-width: 1279px) {
+  .msearch {
+    flex: none;
+    min-width: 0;
+    max-width: none;
+    position: static;
+  }
+  .msearch-toggle {
+    display: inline-flex;
+  }
+  .msearch-panel {
+    display: none;
+  }
+  .msearch.expanded .msearch-toggle {
+    color: var(--color-text-primary);
+    background: var(--nav-on);
+  }
+  .msearch.expanded .msearch-panel {
+    display: block;
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-popover);
+    width: min(560px, calc(100% - 24px));
+    padding: 8px;
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid var(--glass-line-strong);
+    border-radius: 18px;
+    box-shadow: var(--shadow-hard);
+  }
+  .msearch.expanded .msearch-pop {
+    position: static;
+    width: auto;
+    margin-top: 6px;
+    padding: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
+  }
+}
+@media (max-width: 559px) {
+  .msearch {
+    order: 1;
+  }
+  .msearch-kbd {
+    display: none;
+  }
+}
+
+/* the masthead's width budget, now that it carries the search */
+@media (max-width: 1599px) {
+  .live-pill .live-race {
+    display: none;
+  }
+}
+@media (max-width: 1439px) {
+  .dateline {
+    display: none;
+  }
+}
+@media (min-width: 1440px) {
+  /* the live chip keeps its width; the search gives way */
+  .dateline {
+    flex: none;
+  }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  /* the phone tab bar carries the sections below 1100 px */
+  .top-links {
+    display: none;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .top-links a {
+    padding: 7px 9px;
+  }
+}

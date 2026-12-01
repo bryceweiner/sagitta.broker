@@ -1,0 +1,34 @@
+{
+  "name": "sagitta",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "scripts",
+    "backtest",
+    "docs/brand/tools",
+    ".github/scripts",
+    "services/og",
+    "services/indexer",
+    "services/box",
+    "docs/site",
+    "app"
+  ],
+  "scripts": {
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun run --filter '*' test --timeout 60000",
+    "check": "bun run check:workspaces && bun run typecheck && bun run test",
+    "check:workspaces": "bun .github/scripts/check-workspaces.ts",
+    "cards:check": "bun scripts/cards/live.ts",
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test",
+    "contracts:slither": "cd contracts && slither . --fail-high --exclude-dependencies --filter-paths dependencies/ --exclude weak-prng",
+    "hooks:install": "sh scripts/hooks/install.sh",
+    "fork": "bun run --cwd scripts fork",
+    "record-proofs": "bun run --cwd scripts record-proofs"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "typescript": "7.0.2"
+  }
+}

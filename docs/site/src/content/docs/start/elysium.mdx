@@ -1,0 +1,85 @@
+---
+title: Elysium
+description: The network Sagitta runs on, its chain ID and endpoints, where its prices come from, Montra, and why the Market's code is split into facets.
+---
+
+import { ELYSIUM_NITRO } from "@sagitta/config/elysium";
+import ChainTable from "../../../components/ChainTable.astro";
+import { ELYSIUM } from "../../../lib/chain";
+import { P } from "../../../lib/params";
+
+Elysium is Kinetiq's Arbitrum Orbit chain for Hyperliquid, built on Nitro, and it settles to {ELYSIUM.parentChain}. Its
+chain ID is {P.chainId} and its native coin is **HYPE**. Sagitta runs on it and settles everything in native HYPE: mints,
+redemptions, pots, fees and bounties.
+
+<ChainTable />
+
+## Connect a wallet
+
+Add the network with the values above, and hold some HYPE on Elysium: it pays for gas and for every trade. Kinetiq's
+[Elysium documentation](https://elysium.kinetiq.xyz/docs) covers the network, and when you move HYPE onto it, send a
+small test amount first.
+
+The public RPC is shared by everyone and isn't meant for heavy traffic. It is fine for a wallet. Sagitta's site reads
+from it straight from your browser, and only for what has to be current: most of what a page shows comes from
+Sagitta's [API](/api/). The [CLIs](/agents/) and programs of your own read from it too, or from any endpoint you name.
+
+## Prices
+
+Elysium has no price oracle of its own, no Chainlink and no other feed. Every Sagitta market reads a **relayed feed**
+instead: a contract on Elysium that takes rounds of a price observed on Solana, signed by Sagitta's price signers.
+
+- **Stock tokens** read Jupiter's price for the token on Solana (see [Stock tokens](/markets/stock-tokens/)).
+- **Chainlink markets** read copies of Chainlink's feeds on Solana (see [Chainlink rounds](/oracles/chainlink-rounds/)).
+
+Each round lands within {P.postWindow} of its observation, and every round is listed with the keys that signed it by
+[`GET /api/readings`](/api/#readings). See [Relayed prices](/oracles/relayed-prices/).
+
+## Montra and the burn
+
+$SAGITTA, the house token, launches on **Montra**, a launchpad on Elysium. A Montra launch is one Uniswap v4 pool
+against native HYPE, run through Montra's hook, holding the coin's whole supply in one locked position. The burn vault
+buys $SAGITTA there with the burn share of every fee, at known times, above a price floor proven from the pool's own
+past prices (see [The burn](/markets/sagitta/)).
+
+## Blocks
+
+- A block comes about every {ELYSIUM.blockTime} s, and transactions are ordered by their priority fee: a higher tip
+  lands first.
+- The base fee never falls below {P.minBaseFee}.
+- Block timestamps have one-second resolution, so many blocks share a timestamp. Every clock in Sagitta's contracts
+  runs on timestamps.
+
+## The Market's code
+
+Elysium allows at most {ELYSIUM.maxRuntimeBytes.toLocaleString("en-US")} bytes of code per contract, the standard
+limit, and Sagitta's Market is larger than that. So its code is split, unchanged, into a fixed router and four fixed
+facets:
+
+| Contract | What it holds |
+| --- | --- |
+| Market | The router: a fixed table that sends each call to the facet that holds it, and nothing else |
+| MarketExec | Execute and poke |
+| MarketCommit | The commits: mints, redemptions and tips, and a new market's seed |
+| MarketSettle | Settlement and the views |
+| MarketMisc | The rest: conversions, reclaims, retirement, claims, fee collection, the settings and the work list |
+
+Every market is a minimal clone of the router, and the router hands each call to its facet with a delegate call, so
+every facet runs on the market's own storage, as one contract would. All five addresses are fixed at deployment and
+known before it: there is no upgrade path and no admin, and nothing can point a market at other code. A market's
+address takes every call the [Contracts](/contracts/) page lists.
+
+## For developers
+
+On this chain, as on any Arbitrum chain, `block.number` and `blockhash()` return values from the parent chain, not from
+Elysium. Sagitta's core contracts never read either: every clock in them is `block.timestamp`. Code that needs
+Elysium's own values reads them here:
+
+- the L2 block number comes from `ArbSys.arbBlockNumber()` on the precompile at <code>{ELYSIUM_NITRO.arbSys}</code>;
+- recent L2 block hashes come from `ArbSys.arbBlockHash()` (the last 256 blocks) or the EIP-2935 history contract at
+  <code>{ELYSIUM_NITRO.blockHashHistory}</code>, which keeps {ELYSIUM_NITRO.blockHashHistoryLength.toLocaleString("en-US")}
+  blocks.
+
+The burn's grid readings take their block hashes from these, never from `blockhash()`. Every chain address Sagitta uses
+lives in one place, `packages/config`, and the tables on these pages are rendered from it. See
+[Contracts](/contracts/).

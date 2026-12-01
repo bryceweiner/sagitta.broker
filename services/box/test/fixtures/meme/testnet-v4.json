@@ -1,0 +1,914 @@
+{
+  "description": "Every emitter of Uniswap v4's Initialize event on Elysium's testnet (99801) from block 0, and which of them run Robinhood Chain's PoolManager build byte for byte (each one's own address masked, as the Elysium probe compares Montra's). Written by scripts/elysium/probe.ts --meme --record.",
+  "recordedAt": "2026-11-30T14:42:55.751Z",
+  "chainId": 99801,
+  "head": 32945773,
+  "referenceBuild": {
+    "chainId": 4663,
+    "poolManager": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+    "maskedCodeHash": "0xa1d857ebc4a1ec6c1d33662732f3a056378b71c5a82a84cb42c692323bbebb48"
+  },
+  "managers": [
+    {
+      "address": "0x889a96eedb1df35a012d7e48baf7f9c780f1243b",
+      "initializations": 176419,
+      "firstBlock": 101177,
+      "lastBlock": 31971653,
+      "owner": "0xf88929028c0d0932c6c6fafe77267f94c97d3e36",
+      "topHooks": [
+        [
+          "0xda605da70bff4b32a9b379c614a6d9e4a09baaec",
+          175845
+        ],
+        [
+          "0x4583fdac5eb845de21e25474190c949eb57eeaec",
+          485
+        ],
+        [
+          "0x92411b285ce30c8504c79b6aece5205b7adeaa44",
+          16
+        ]
+      ]
+    },
+    {
+      "address": "0xffce5ec7281ef884b53aed8f6669040a8679a225",
+      "initializations": 185,
+      "firstBlock": 17974043,
+      "lastBlock": 22414368,
+      "owner": "0xf8f8c2837bb6c8a0cfa71e441a0db00d244e1d24",
+      "topHooks": [
+        [
+          "0x6b054e0ec84de56f19842b5e85c69a56cc30e000",
+          119
+        ],
+        [
+          "0x912d6b4334a461c857250dd78e121eabe13e2000",
+          25
+        ],
+        [
+          "0xf8e756b529f980abf4c3becd7e979e11679aa000",
+          23
+        ]
+      ]
+    },
+    {
+      "address": "0x6ce4435883f9549ec3d80076b6cd9d793cfc93aa",
+      "initializations": 148,
+      "firstBlock": 11211523,
+      "lastBlock": 27590522,
+      "owner": "0x5fa637713b819d6314e139291de2bfa7b7cd70eb",
+      "topHooks": [
+        [
+          "0x060322b989c4ea12729b5574edb4ade3c5d5e8ec",
+          91
+        ],
+        [
+          "0xc3edd1cc4bf4e31a91de009e983191dd13f8a888",
+          21
+        ],
+        [
+          "0xdba31d548d7c27d379b67558b72d282b2eefe888",
+          21
+        ]
+      ]
+    },
+    {
+      "address": "0xaefddd3e8c45c41fbf59a6c37fdbcc96e12e48f4",
+      "initializations": 57,
+      "firstBlock": 18592245,
+      "lastBlock": 27324970,
+      "owner": "0x933e0352819d883064fb87705f1461ca74d1e7c5",
+      "topHooks": [
+        [
+          "0x22e4b6727d93bd98a23fba370a7d9e623af020cc",
+          23
+        ],
+        [
+          "0xf2eded780a4bcc613b8595b52a528c61bdd320cc",
+          2
+        ],
+        [
+          "0xc0f0cec472371e4c11d13af6859dfb4b333b60cc",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0xee1ec2963482379916fc97cca6bf553c982dede9",
+      "initializations": 36,
+      "firstBlock": 20895772,
+      "lastBlock": 32442401,
+      "owner": "0x0133c956d0bc22908548ba0783b81ebe9ee14f51",
+      "topHooks": [
+        [
+          "0x703d1f338586bd0b4d8a4f8db2b4f1ac57c6e044",
+          30
+        ],
+        [
+          "0x73061a16beedc1e28aa2bfb69948c538fbf2e044",
+          2
+        ],
+        [
+          "0xc9c58e7c8ec1dd679a823bb7ae473bf581cee044",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x39225402dbd7113b421fd30b76b0ebf4f0f69d6d",
+      "initializations": 24,
+      "firstBlock": 17898208,
+      "lastBlock": 27256740,
+      "owner": "0x6a065aafa38b1c6a6cd96a633b631a29e9cc150a",
+      "topHooks": [
+        [
+          "0xcb8165d2cee535d9378d279cba9a689a22ea20cc",
+          6
+        ],
+        [
+          "0xdfbf38bd81fa6eaf339acc44c9b80de7093960cc",
+          5
+        ],
+        [
+          "0x09f857a7fbed59d797eb6e5c58d4bfe8b566e0cc",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "initializations": 22,
+      "firstBlock": 27122246,
+      "lastBlock": 32764708,
+      "owner": "0x9701fb0ade1e269c8f64ec0c7b3cfadb31a13a52",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          22
+        ]
+      ]
+    },
+    {
+      "address": "0xeef78c49c02e480dd41bfc298d796dffb30516cd",
+      "initializations": 16,
+      "firstBlock": 26124758,
+      "lastBlock": 26416071,
+      "owner": "0x338dbe80213117ec53867b0522fc48fc1ceb8b3a",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          16
+        ]
+      ]
+    },
+    {
+      "address": "0x51027076df8416e42ea8438b27a0c433d9662e68",
+      "initializations": 10,
+      "firstBlock": 22668895,
+      "lastBlock": 28556538,
+      "owner": "0x6616c2566bad950fcdd420159a51fddffa220e8e",
+      "topHooks": [
+        [
+          "0xcdc11340c5ce0b3dcbd9a5e8f7838e8a8bbaaa80",
+          5
+        ],
+        [
+          "0x04295229378e13f8bdde3014089b2c6625806a80",
+          3
+        ],
+        [
+          "0xc6296320cdfab6074fc650f1d788608b16fa2a80",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0x3b7f3d8d1ce6c26bb8072db0d046d17bffbbff07",
+      "initializations": 8,
+      "firstBlock": 1005037,
+      "lastBlock": 7339737,
+      "owner": "0x5fa637713b819d6314e139291de2bfa7b7cd70eb",
+      "topHooks": [
+        [
+          "0x5490a440dc3b072b0e3417ab67ef2160fecda888",
+          7
+        ],
+        [
+          "0x0000000000000000000000000000000000000000",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0xbd1faa15ea852617735aa57a07b80c07d6c0ebbc",
+      "initializations": 8,
+      "firstBlock": 26516505,
+      "lastBlock": 26517059,
+      "owner": "0xec43e758f55ac67e508d0c584fa6f7ea1f01b882",
+      "topHooks": [
+        [
+          "0xc7a9219687095467706e03c51819a03d7ab59550",
+          8
+        ]
+      ]
+    },
+    {
+      "address": "0xf66e46e826d0361fc415f2fcd6c0c686785357c1",
+      "initializations": 8,
+      "firstBlock": 27089396,
+      "lastBlock": 27315315,
+      "owner": "0x8f3467d4c631fe55b72d95d8eb206c49e7a102f6",
+      "topHooks": [
+        [
+          "0xa5595d27168788a4d3b7fc1321f24cd084c2a8cc",
+          5
+        ],
+        [
+          "0xa35aade45413d367638fce9eb83d2f8fbd16e8cc",
+          2
+        ],
+        [
+          "0xc3292dab6172f18c00f72d11de54778c1532e8cc",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0x7d1cffd0678ea0255df0703c36dbf22b45826003",
+      "initializations": 7,
+      "firstBlock": 21994352,
+      "lastBlock": 22297002,
+      "owner": "0x532771024a3202a6727ae1a5d93f1da794eab5d7",
+      "topHooks": [
+        [
+          "0x8b643316bcd80f5114c6e801a90591f4cfafa0cc",
+          7
+        ]
+      ]
+    },
+    {
+      "address": "0x0493ba0e1c0d23fc2df1fb12dc083663f11e0b7d",
+      "initializations": 7,
+      "firstBlock": 26038763,
+      "lastBlock": 26068747,
+      "owner": "0xeb9e2bffc82e979586fb620978de55814de54ce4",
+      "topHooks": [
+        [
+          "0xca05e8d17d571205a3acc6163b3aa785af172888",
+          3
+        ],
+        [
+          "0x5f7bfa4162610b11d2fae479bc781ab65cc16888",
+          2
+        ],
+        [
+          "0x0a521247fccd42b7c371072823dc9784af31a888",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x0dc588c91519d7e30ab3a5d99bf8afb76e1d956d",
+      "initializations": 6,
+      "firstBlock": 21925210,
+      "lastBlock": 21950819,
+      "owner": "0x532771024a3202a6727ae1a5d93f1da794eab5d7",
+      "topHooks": [
+        [
+          "0x220f0b88c0da351851cca2fb51234b19daed20cc",
+          6
+        ]
+      ]
+    },
+    {
+      "address": "0x5c54a7293d96b11a29a0256ee8dfdbc3059637da",
+      "initializations": 5,
+      "firstBlock": 23592435,
+      "lastBlock": 25609631,
+      "owner": "0x95312d8f1caf3ad4350d89b504cbad680de26330",
+      "topHooks": [
+        [
+          "0xe16296df3748b1460c4c65caa9546f2d69e6eaec",
+          4
+        ],
+        [
+          "0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0xd02875d7ea89e7e1f61512066828196c09fbd58d",
+      "initializations": 5,
+      "firstBlock": 23839415,
+      "lastBlock": 26504327,
+      "owner": "0x47bab40bb879bb6e207ac6460ed5a874ce47db07",
+      "topHooks": [
+        [
+          "0x9bcfa072d4d0cfa213beb83242bca5c1d50328cc",
+          5
+        ]
+      ]
+    },
+    {
+      "address": "0xd6932afd3a9d5f6ccbc5e3b6c2fd51b1992b4b05",
+      "initializations": 5,
+      "firstBlock": 24356256,
+      "lastBlock": 24398310,
+      "owner": "0x9ad7eefc14d0e53f58265f63c8f7939b855e52f4",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          2
+        ],
+        [
+          "0x3919e573d52864d216bb9716ff66bb0dae082acc",
+          2
+        ],
+        [
+          "0x490411574adbb240122e34f986bab9aeb6d9eacc",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0xd61a5e258bec43d85ff52d840ee225b5d7069bb0",
+      "initializations": 5,
+      "firstBlock": 24904450,
+      "lastBlock": 24920824,
+      "owner": "0x9ad7eefc14d0e53f58265f63c8f7939b855e52f4",
+      "topHooks": [
+        [
+          "0x9f1abe445893e92a41fda2700b69213a2746eacc",
+          3
+        ],
+        [
+          "0x0000000000000000000000000000000000000000",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0xdd05e6d33593353ad54b77ff21f03906cd22a89d",
+      "initializations": 3,
+      "firstBlock": 24344519,
+      "lastBlock": 24392168,
+      "owner": "0x0000000000000000000000000000000000000000",
+      "topHooks": [
+        [
+          "0x48930d1cde38252baf842904272b276c83156aec",
+          3
+        ]
+      ]
+    },
+    {
+      "address": "0x9685c1bc2f7215849638dd6140027b8a4e0e9f1e",
+      "initializations": 3,
+      "firstBlock": 26228072,
+      "lastBlock": 26263294,
+      "owner": "0x9ad7eefc14d0e53f58265f63c8f7939b855e52f4",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          2
+        ],
+        [
+          "0xbb34f82e5e43e8230faf133dfd85e1b7b681aacc",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0x41b11a62dc4dd60b6445a69b00acabc7f8dfca4a",
+      "initializations": 2,
+      "firstBlock": 21431622,
+      "lastBlock": 21435709,
+      "owner": "0x532771024a3202a6727ae1a5d93f1da794eab5d7",
+      "topHooks": [
+        [
+          "0x721be34b530e143da929106fdefb129c48a4e0cc",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0xde6d3e1938a0546074c67c04edf8aaf6acb2419f",
+      "initializations": 2,
+      "firstBlock": 23212981,
+      "lastBlock": 23212990,
+      "owner": "0x157f797dd4b1bcb689f98d35d69c54590d13d420",
+      "topHooks": [
+        [
+          "0xdc9de61da0abd148dd36dcc380803b86dbe72aec",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x37752fdfcbe53605fb775e5e3b43fce9060f1e86",
+      "initializations": 2,
+      "firstBlock": 23905946,
+      "lastBlock": 23905952,
+      "owner": "0x157f797dd4b1bcb689f98d35d69c54590d13d420",
+      "topHooks": [
+        [
+          "0xe135287a21207cf0e457a10f686932936d4caaec",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x900ad5e989aaf46c1db3fc69371ebcdf5bea59ea",
+      "initializations": 2,
+      "firstBlock": 25269635,
+      "lastBlock": 26295670,
+      "owner": "0x0000000000000000000000000000000000000000",
+      "topHooks": [
+        [
+          "0x18d0ba7100c046be584d5a4017ce94bbb80da8cc",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0xded32042facbd24fd786e7efd547479d200cd80d",
+      "initializations": 2,
+      "firstBlock": 25872337,
+      "lastBlock": 25874916,
+      "owner": "0x79292c34e8b4d07b40c47e1b520e0a0d47b64bf8",
+      "topHooks": [
+        [
+          "0x18315a73a1361097f3ed020d28a9be41d316aaec",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0xa86d386e930b70a0e64069456d2381326915de7d",
+      "initializations": 2,
+      "firstBlock": 26314234,
+      "lastBlock": 26314292,
+      "owner": "0x9ad7eefc14d0e53f58265f63c8f7939b855e52f4",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x9afe5d8495a51feae423f9873dba698c6d0aaef9",
+      "initializations": 2,
+      "firstBlock": 26326494,
+      "lastBlock": 26326552,
+      "owner": "0x9ad7eefc14d0e53f58265f63c8f7939b855e52f4",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x759416d86dc2e820a34a46cfe3935c251781580a",
+      "initializations": 2,
+      "firstBlock": 26703894,
+      "lastBlock": 26712769,
+      "owner": "0x2e8ca95e429f34e6e876e078dcd8e51eb31645b9",
+      "topHooks": [
+        [
+          "0x5df663a2c49e8c9e868131e12656b5a462cde0cc",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x84be52a4533c245ce4898fb8f2f3fec4522f722b",
+      "initializations": 2,
+      "firstBlock": 29130512,
+      "lastBlock": 29143710,
+      "owner": "0xe2dea1acdf73cad73fbe263da309284e8433ed56",
+      "topHooks": [
+        [
+          "0x7cf07a0ebba1b1aaa15b15e7a0875523d15828ec",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x1de0b21aa192fc315e5c434fd46d06857fec5a2f",
+      "initializations": 2,
+      "firstBlock": 30431258,
+      "lastBlock": 30431273,
+      "owner": "0xb7741f56292948da6cc8a65bfb2ae09adddc4233",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          2
+        ]
+      ]
+    },
+    {
+      "address": "0x3beb4736e49b7464c3c757f425da8abdf2a0f8d9",
+      "initializations": 1,
+      "firstBlock": 19569222,
+      "lastBlock": 19569222,
+      "owner": "0x0133c956d0bc22908548ba0783b81ebe9ee14f51",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0xf8f521ce8d75d7bcbdb43d7650bbc6755b45a4d2",
+      "initializations": 1,
+      "firstBlock": 19957414,
+      "lastBlock": 19957414,
+      "owner": "0x0000000000000000000000000000000000000000",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0x44a2805bf7e4d82f8e07d1fdade82f5462ebcbbd",
+      "initializations": 1,
+      "firstBlock": 21975626,
+      "lastBlock": 21975626,
+      "owner": "0x532771024a3202a6727ae1a5d93f1da794eab5d7",
+      "topHooks": [
+        [
+          "0x4667982433d8e5c9f6b06cbdcc5a1087ff29e0cc",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0x77e21cde18ce059844bd26d39c0beb94022caa99",
+      "initializations": 1,
+      "firstBlock": 22218765,
+      "lastBlock": 22218765,
+      "owner": "0x000000000000000000000000000000000000dead",
+      "topHooks": [
+        [
+          "0xe615a779673dffd9dcd0b3fe51334745fdf7aaec",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0x3e4fe5e758ee1785791f4a3010d874e8bab4e7dd",
+      "initializations": 1,
+      "firstBlock": 25765433,
+      "lastBlock": 25765433,
+      "owner": "0x313736a93ea0d02eaa9690ed0675ed39e23b36b0",
+      "topHooks": [
+        [
+          "0x0000000000000000000000000000000000000000",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0xad991ec53623667f111828b30336350e00da34d2",
+      "initializations": 1,
+      "firstBlock": 26706200,
+      "lastBlock": 26706200,
+      "owner": "0xf6b8e373c850db74e9c1dc0d829536eb1a98b9b3",
+      "topHooks": [
+        [
+          "0x65f6dfe68900b3effc9bd435bb4fa4bdf2332dcd",
+          1
+        ]
+      ]
+    },
+    {
+      "address": "0x7bd7b6f4154358608d1c7c6d203847e710cbd2c1",
+      "initializations": 1,
+      "firstBlock": 31879202,
+      "lastBlock": 31879202,
+      "owner": "0x0263b7d996c01494b1d52c3af3655ae1bc219f05",
+      "topHooks": [
+        [
+          "0xd18a865f96476d46edb01f2c42955055625c2888",
+          1
+        ]
+      ]
+    }
+  ],
+  "others": [
+    {
+      "address": "0x0088bea218c283a939c93d7db8353cd87cdcf647",
+      "initializations": 916,
+      "bytes": 17151,
+      "topHook": {
+        "address": "0xd492b95e2ecf74db6c5493e7c32f6816248484cc",
+        "pools": 911,
+        "bytes": 13723
+      }
+    },
+    {
+      "address": "0x0a47f680e4123a9d77946de9efa710d18d7aa782",
+      "initializations": 837,
+      "bytes": 20670,
+      "topHook": {
+        "address": "0xcbc023ce071c71f5ef4e1f27f980c4bafe2a78ec",
+        "pools": 367,
+        "bytes": 22085
+      }
+    },
+    {
+      "address": "0xa7c9450a0cbb375d6d43d511bef490f05d855470",
+      "initializations": 45,
+      "bytes": 17151
+    },
+    {
+      "address": "0x83e9b995352fef9d32140c8f00c62473f65614a1",
+      "initializations": 31,
+      "bytes": 17025
+    },
+    {
+      "address": "0x90393dfc3e9092cc2d97fddc2303c9d164cfde88",
+      "initializations": 21,
+      "bytes": 17151
+    },
+    {
+      "address": "0x713c59e1ad0545a6e0a1a6a7f65458a0de33ff80",
+      "initializations": 18,
+      "bytes": 17110
+    },
+    {
+      "address": "0xdf96250e38f899f2382807476f086e0c9b34cf0a",
+      "initializations": 16,
+      "bytes": 20655
+    },
+    {
+      "address": "0x162507776e7dbff0cee4e9f6d444eff09cedd98e",
+      "initializations": 15,
+      "bytes": 24050
+    },
+    {
+      "address": "0xfae13bb204b020868868af46e4ae2c290cc5b8d0",
+      "initializations": 15,
+      "bytes": 24050
+    },
+    {
+      "address": "0x9b9dd218effa3ce5692213add76d75e4abc06bd5",
+      "initializations": 15,
+      "bytes": 24050
+    },
+    {
+      "address": "0x9db4a4af077c8728aacd40d8138126d5ce7d6570",
+      "initializations": 14,
+      "bytes": 17110
+    },
+    {
+      "address": "0xb60446dcfd6bc06b673fde41d5c42f7145cab235",
+      "initializations": 12,
+      "bytes": 19766
+    },
+    {
+      "address": "0x82c6e26d3eb5d9955b538dabe3c71b2c3c878c09",
+      "initializations": 11,
+      "bytes": 17110
+    },
+    {
+      "address": "0xd3a127a21e0453a8abe801b523f606f4407ef754",
+      "initializations": 9,
+      "bytes": 19766
+    },
+    {
+      "address": "0x8106ab0167029d2d8fa409ce6552a76d8ce2210f",
+      "initializations": 8,
+      "bytes": 17151
+    },
+    {
+      "address": "0x5002d9d837624a7daa835fd48271a81bef793f8d",
+      "initializations": 8,
+      "bytes": 17110
+    },
+    {
+      "address": "0x91fefa9e9a72017c3021caeecbf88a3faf5f04d3",
+      "initializations": 7,
+      "bytes": 20629
+    },
+    {
+      "address": "0x91122eab005a1ed8d1522d9ffb76c4797e1f49ce",
+      "initializations": 7,
+      "bytes": 17136
+    },
+    {
+      "address": "0x719f1e2c32ef01432667419670ff236bd8cae96f",
+      "initializations": 7,
+      "bytes": 19766
+    },
+    {
+      "address": "0x50473c78d831abd768102e8689df798180b9ca50",
+      "initializations": 6,
+      "bytes": 23996
+    },
+    {
+      "address": "0x06a4a14e2bbed09b3371b4b34ce55484e100aceb",
+      "initializations": 6,
+      "bytes": 17151
+    },
+    {
+      "address": "0x0f22f8eae22acbcb8ab591eeb71f22e35d81b4c3",
+      "initializations": 6,
+      "bytes": 19766
+    },
+    {
+      "address": "0x98ffa5e1f4ab58c1805ec23d0c92598dce4fdf94",
+      "initializations": 5,
+      "bytes": 19766
+    },
+    {
+      "address": "0x3521dafe8100347c784be2bad98360278bd8694e",
+      "initializations": 4,
+      "bytes": 17151
+    },
+    {
+      "address": "0xfc64e9eda88e58d74ab03c3b68846312160b1d16",
+      "initializations": 4,
+      "bytes": 17098
+    },
+    {
+      "address": "0x6cbab0a9c85ad2ca9d451875360065d39d6f4f5e",
+      "initializations": 4,
+      "bytes": 17025
+    },
+    {
+      "address": "0x2fc9c1622ee33fad06e4b6dcd2d756121da7ddd7",
+      "initializations": 4,
+      "bytes": 24050
+    },
+    {
+      "address": "0x0d85bb5c1193d7c41cebc74b5295fcdc90923f79",
+      "initializations": 3,
+      "bytes": 19766
+    },
+    {
+      "address": "0x8911c10a61b0e82d5583d79b7a1bbc73a7f5ee20",
+      "initializations": 3,
+      "bytes": 20617
+    },
+    {
+      "address": "0x683264f7a3ed04d762b5a2fc6db5c8061fb7535d",
+      "initializations": 3,
+      "bytes": 17151
+    },
+    {
+      "address": "0x843b7a48a6cb1138c0569e8c2310c52d96d98ed2",
+      "initializations": 3,
+      "bytes": 19766
+    },
+    {
+      "address": "0xa065bf759d1d3b152cc78d86fc7901f9e48bf8b0",
+      "initializations": 3,
+      "bytes": 17110
+    },
+    {
+      "address": "0x2e47c095400c6d8e46bfc21d00cc0adb69c3bd73",
+      "initializations": 2,
+      "bytes": 20629
+    },
+    {
+      "address": "0x0b0bafe76a0fb6fd570d848b5924692b192c8d4f",
+      "initializations": 2,
+      "bytes": 19766
+    },
+    {
+      "address": "0xfa9c0a6a54545524b47deafb18bb7f921c9d13e0",
+      "initializations": 2,
+      "bytes": 17151
+    },
+    {
+      "address": "0xd613b9f7ead9dec50b257c4070a0c13ccace3b9c",
+      "initializations": 2,
+      "bytes": 17136
+    },
+    {
+      "address": "0x6ae314cd6de24907fc6a200aa6d523d35fd102d3",
+      "initializations": 2,
+      "bytes": 17110
+    },
+    {
+      "address": "0xff9c4531071924f96c4211e791fc9deefa8efa29",
+      "initializations": 2,
+      "bytes": 17151
+    },
+    {
+      "address": "0xafc69bcd48dc05f256db364bf43103fd9de49920",
+      "initializations": 2,
+      "bytes": 17151
+    },
+    {
+      "address": "0x51391bd9a2837274098e4d20eb2892e9f3c507c8",
+      "initializations": 2,
+      "bytes": 17151
+    },
+    {
+      "address": "0xad2325a65e51a20f7b7561fd8c96fabc601b10fe",
+      "initializations": 2,
+      "bytes": 20655
+    },
+    {
+      "address": "0xd0c194c46249cc09f631e79efecf34cd47073f5d",
+      "initializations": 2,
+      "bytes": 20696
+    },
+    {
+      "address": "0xe3dec1b54496917a43c76a9dac497cc57f4d3edc",
+      "initializations": 2,
+      "bytes": 20696
+    },
+    {
+      "address": "0x1bc3e7be22bba71f0cf74683e6f4e0d1dbdefdc7",
+      "initializations": 2,
+      "bytes": 20696
+    },
+    {
+      "address": "0x3ee2c96fdaee34ba9b3b721a24c621edf71b0390",
+      "initializations": 2,
+      "bytes": 17151
+    },
+    {
+      "address": "0x6253031f5f7ac099d58912cfa70bb937ece6dc29",
+      "initializations": 1,
+      "bytes": 20629
+    },
+    {
+      "address": "0xf4bcc9d435a4225fc77f3b50d5b496cff624b7e5",
+      "initializations": 1,
+      "bytes": 19766
+    },
+    {
+      "address": "0x4c9d57f30d7ba6c539bd34149bfc13c0c7977041",
+      "initializations": 1,
+      "bytes": 19766
+    },
+    {
+      "address": "0x614028b7cb18bf6eb237b5a8ea846a249a942201",
+      "initializations": 1,
+      "bytes": 17151
+    },
+    {
+      "address": "0xe53bcb48f9e5c3977a969447a6a1ce0e55351426",
+      "initializations": 1,
+      "bytes": 17110
+    },
+    {
+      "address": "0x909db653a8de851ad139d2b25411b894e4f0fbab",
+      "initializations": 1,
+      "bytes": 17025
+    },
+    {
+      "address": "0x67e44b69d10737df41f5a98078072b817016b871",
+      "initializations": 1,
+      "bytes": 24129
+    },
+    {
+      "address": "0x3cfaefcca527dd319d862ed6b651506e1ccd8660",
+      "initializations": 1,
+      "bytes": 17066
+    },
+    {
+      "address": "0xdf09834c8f7b514a9e7951702c9df8cdb6c09e63",
+      "initializations": 1,
+      "bytes": 17110
+    },
+    {
+      "address": "0x326a33e1575bce4a399b5ec96f99c027502b2add",
+      "initializations": 1,
+      "bytes": 17110
+    },
+    {
+      "address": "0xc58e773d261ee0f1df3feb291a8d9bd6139b412f",
+      "initializations": 1,
+      "bytes": 17110
+    },
+    {
+      "address": "0xd18d971a48d3d7838551690321f70b9809cb7ade",
+      "initializations": 1,
+      "bytes": 17151
+    }
+  ],
+  "montraPoolManagerHasCode": false,
+  "montraHookBytes": 22085,
+  "montraLike": [
+    {
+      "address": "0x0a47f680e4123a9d77946de9efa710d18d7aa782",
+      "initializations": 837,
+      "bytes": 20670,
+      "topHook": {
+        "address": "0xcbc023ce071c71f5ef4e1f27f980c4bafe2a78ec",
+        "pools": 367,
+        "bytes": 22085
+      }
+    }
+  ]
+}

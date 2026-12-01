@@ -1,0 +1,69 @@
+# /etc/systemd/system/sagitta-ely-box-staging.service: Sagitta on Elysium's staging instance on the API box
+# (`infra/box/deploy.sh ely-staging`): the same process as sagitta-ely-box.service on Elysium's testnet (chain 99801),
+# port 8794, with its own environment, code, keys and data:
+# - /etc/sagitta-ely-staging/box.env (`infra/box/deploy.sh env ely-staging`): BOX_NETWORK=testnet, BOX_PORT=8794;
+#   deploy.sh refuses to switch to a release whose check-config does not report chain 99801;
+# - /etc/sagitta-ely-staging/keeper.env (made on the box at the first deploy): the staging keeper's key;
+# - its own price signer, sagitta-ely-signer-staging.service, whose socket's group it joins;
+# - its own system user, sagitta-ely-staging: a process can read the environment of any other process with its uid, so
+#   sharing one would hand the internet-facing staging API mainnet's keys.
+# Stop and disable it when a staging soak ends.
+
+[Unit]
+Description=Sagitta on Elysium (testnet staging): API, indexer, keeper
+Documentation=file:///opt/sagitta-ely-staging/current/services/box/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=sagitta-ely-staging
+Group=sagitta-ely-staging
+# staging's signer's socket (/run/sagitta-ely-signer-staging/signer.sock)
+SupplementaryGroups=sagitta-ely-signer-staging
+EnvironmentFile=/etc/sagitta-ely-staging/box.env
+# KEEPER_PRIVATE_KEY only; root 0600 like the file above, and never on the Mac
+EnvironmentFile=/etc/sagitta-ely-staging/keeper.env
+Environment=BOX_PORT=8794
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+WorkingDirectory=/opt/sagitta-ely-staging/current/services/box
+ExecStart=/usr/local/bin/bun --smol src/main.ts
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+StateDirectory=sagitta-ely-staging
+StateDirectoryMode=0750
+UMask=0077
+
+# smaller than production: both share the API box during a soak
+MemoryHigh=300M
+MemoryMax=400M
+LimitNOFILE=65536
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

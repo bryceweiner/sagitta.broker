@@ -1,0 +1,91 @@
+---
+title: Montra coins
+description: Markets on graduated Montra coins, priced from proofs of their own pool on Elysium. Which coins list, the proof fee, and how a nearly empty side plays.
+---
+
+import { P } from "../../../lib/params";
+
+Montra is a launchpad on Elysium. A Montra coin trades in one Uniswap v4 pool against native HYPE, run through
+Montra's hook, so its market reads the pool on Elysium itself: each price is a **proof of the pool's state at the end
+of a past second**, posted on chain by anyone and checked against Elysium's own block hashes. Everything else is the
+game every market plays: the same [pots](/trading/pots/), the same {P.fee} in and {P.fee} out, a fixed {P.leverage}
+and no caps.
+
+| | Pump.fun and Pons coins | Montra coins |
+| --- | --- | --- |
+| Price source | [Pool readings](/oracles/pool-readings/) of the origin chain's final history, signed by the price signers | Proven readings of the pool's state, one second at a time |
+| A ticket fills at | The [first reading after its commit](/glossary/#first-reading): the first round observed more than {P.poolLag} after it | The pool's price at the end of the second after its commit's second |
+| A ticket fills in | {P.pumpFill} (Pump.fun) or {P.ponsFill} (Pons) | {P.montraFill} |
+| Who supplies the price | The price signers sign it, and it is posted within {P.postWindow} of its time | Anyone who posts its [price proof](/oracles/price-proofs/), within {P.proofWindow} |
+| Extra cost per commit | None | The [proof fee](/trading/fees/#the-proof-fee), {P.proofFee} by default, paid to the price's poster |
+| A price nobody supplies | Tickets wait, and a market silent for {P.maxWait} freezes | Unproven within {P.proofWindow}: refund less the [forfeit](/trading/refunds/#lost-tickets-on-montra-markets) |
+| A nearly empty side | Takes no part until it holds {P.minLive} | [Plays at reduced size](#small-sides-play-at-reduced-size) |
+| The funding rule | The smaller pot's switch | A [sliding split](/trading/fees/#the-pots-the-funding-rule) |
+
+The price itself, its proof window and what happens when a price goes unproven are on
+[Price proofs](/oracles/price-proofs/).
+
+## Which coins list
+
+- **Graduated coins.** A Montra coin lists once its pool has graduated: stage 2 or above in Montra's own record
+  (graduated, and the later liquidity stages). Graduation is never undone. A coin still below it can't list.
+- **After the early-buy window.** A new Montra launch charges buys a higher fee for a window after its launch, at most
+  30 minutes long. A coin lists only once that window is over.
+- **Native HYPE only.** A Montra pool quoted in a token is refused.
+- **Montra's own records.** Sagitta's version 2 factory reads the launch from Montra's hook on chain: the pool's key,
+  its quote, its stage and its window. The factory checks once, when it is deployed, that Montra's registry names the
+  PoolManager its proofs read and lists the hook. The live price is never read.
+- **Several markets per pool.** Listing a coin again creates another market with its own pots and side tokens, on the
+  same pool. One proven price serves every ticket of its second in every market on that pool.
+
+A Montra coin lists under its own symbol, even one that matches a stock or a Chainlink feed. Its origin badge, Elysium,
+marks it as a memecoin.
+
+### The pool a coin lists on
+
+Each coin has one pool, chosen in this order:
+
+1. a pool the timelock has pinned for the coin: a hookless v4 pool against native HYPE, or the coin's own Montra pool;
+2. the pool the coin's earlier markets use: once a coin has a market, every later one reads the same pool;
+3. otherwise the coin's own Montra pool, once it passes the checks above.
+
+**$SAGITTA**, the house token, is pinned to its own Montra pool from the deployment, so its market lists from launch
+day, once its early-buy window is over, before it graduates (see [The burn](/markets/sagitta/#the-sagitta-market)).
+
+### The listing
+
+`createV4Market(coin, upSalt, downSalt, rootProof, slot0Proof)` on the version 2 factory, with exactly {P.seedWei}
+attached: {P.dust} seeds each pot and stays there for good. The call checks the coin, finds its pool, deploys the pool's
+price oracle if this is the pool's first market, posts the proof it was given and deploys the market with its two side
+tokens. The listing's first price may be up to {P.seedAge} old. It pays nobody: both sides are empty until their first
+fills, and every first fill comes after its own price has moved the market. Each market keeps the proof fee the
+Registry set when it was listed.
+
+## Small sides play at reduced size
+
+When the smaller side of a Montra market holds fewer than {P.minLiveUnits} share units ({P.minLive}), every price move
+pays a fraction of its usual amount:
+
+> (units + {P.virtualSharesUnits}) ÷ ({P.minLiveUnits} + {P.virtualSharesUnits})
+
+where *units* are the smaller side's share units. The fee parts that would go into that side's pot are scaled the same
+way, and what the side doesn't keep goes to the burn. A side with no shares takes no part at all. A side at or above
+{P.minLiveUnits} units plays in full.
+
+- **Why.** A nearly empty side would otherwise collect payments that almost no holder owns. Scaling by the side's size
+  means no single trade switches a side on or off: a trade moves what later moves pay only in proportion to its own
+  size.
+- **Buys always fill.** A buy into such a side is never refunded for being too small to reach {P.minLiveUnits} units;
+  it fills and plays at the side's size.
+- **The other markets keep the plain rule.** On stock, Chainlink, Pump.fun and Pons markets a side below {P.minLive}
+  neither pays nor receives a move.
+
+## Pushing is part of the game
+
+As on every memecoin market, the market follows the pool. A push held across the end of a second becomes that second's
+price, and a ticket whose second it is fills at it. A push undone within its transaction or its second never reaches a
+proven price, because only a block's final state can be proven, and only once the block after it exists. See
+[Why held pushes count](/oracles/held-pushes/).
+
+Before you size a position, check the pool's [manipulation cost](/markets/manipulation-cost/), which counts the pool's
+whole buy fee.

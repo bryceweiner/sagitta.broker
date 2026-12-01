@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -128 256 256" width="256" height="256" role="img" aria-label="Sagitta">
+  <title>Sagitta</title>
+  <!--
+    The Sagitta mark. An equilateral triangle inscribed in a circle, read as a drawn bow:
+    the arc over one side is the bow, that side is the chord (the braced string), the
+    other two sides are the string drawn back to the nock, and the altitude through the
+    centre is the arrow: the sagitta of the arc, extended.
+
+    The figure is drawn upright (arrow up, as in mark-up.svg) and turned 60° clockwise,
+    so the triangle stands apex-up and the arrow flies up and to the right.
+    Copper is lit from the top right, toward where the arrow flies.
+  -->
+  <defs>
+    <linearGradient id="copper" gradientUnits="userSpaceOnUse" x1="112" y1="-112" x2="-112" y2="112">
+      <stop offset="0" stop-color="#ffc8a2"/>
+      <stop offset="0.4" stop-color="#f0915a"/>
+      <stop offset="1" stop-color="#c8643a"/>
+    </linearGradient>
+    <!-- the same light, expressed inside the figure's 60° turn -->
+    <linearGradient id="copper-turned" gradientUnits="userSpaceOnUse" x1="112" y1="-112" x2="-112" y2="112" gradientTransform="rotate(-60)">
+      <stop offset="0" stop-color="#ffc8a2"/>
+      <stop offset="0.4" stop-color="#f0915a"/>
+      <stop offset="1" stop-color="#c8643a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rays: 72 ticks every 5°, long every 15°, cleared where the head (-30°) and nock (150°) pass -->
+  <path fill="none" stroke="url(#copper)" stroke-width="1" stroke-linecap="round" d="M96 0L112 0M95.63 8.37L103.6 9.06M94.54 16.67L102.42 18.06M92.73 24.85L108.18 28.99M90.21 32.83L97.73 35.57M87.01 40.57L94.26 43.95M83.14 48L96.99 56M78.64 55.06L85.19 59.65M73.54 61.71L79.67 66.85M67.88 67.88L79.2 79.2M61.71 73.54L66.85 79.67M55.06 78.64L59.65 85.19M48 83.14L56 96.99M40.57 87.01L43.95 94.26M32.83 90.21L35.57 97.73M24.85 92.73L28.99 108.18M16.67 94.54L18.06 102.42M8.37 95.63L9.06 103.6M0 96L0 112M-8.37 95.63L-9.06 103.6M-16.67 94.54L-18.06 102.42M-24.85 92.73L-28.99 108.18M-32.83 90.21L-35.57 97.73M-40.57 87.01L-43.95 94.26M-48 83.14L-56 96.99M-55.06 78.64L-59.65 85.19M-61.71 73.54L-66.85 79.67M-67.88 67.88L-79.2 79.2M-73.54 61.71L-79.67 66.85M-78.64 55.06L-85.19 59.65M-87.01 40.57L-94.26 43.95M-90.21 32.83L-97.73 35.57M-92.73 24.85L-108.18 28.99M-94.54 16.67L-102.42 18.06M-95.63 8.37L-103.6 9.06M-96 0L-112 0M-95.63 -8.37L-103.6 -9.06M-94.54 -16.67L-102.42 -18.06M-92.73 -24.85L-108.18 -28.99M-90.21 -32.83L-97.73 -35.57M-87.01 -40.57L-94.26 -43.95M-83.14 -48L-96.99 -56M-78.64 -55.06L-85.19 -59.65M-73.54 -61.71L-79.67 -66.85M-67.88 -67.88L-79.2 -79.2M-61.71 -73.54L-66.85 -79.67M-55.06 -78.64L-59.65 -85.19M-48 -83.14L-56 -96.99M-40.57 -87.01L-43.95 -94.26M-32.83 -90.21L-35.57 -97.73M-24.85 -92.73L-28.99 -108.18M-16.67 -94.54L-18.06 -102.42M-8.37 -95.63L-9.06 -103.6M0 -96L0 -112M8.37 -95.63L9.06 -103.6M16.67 -94.54L18.06 -102.42M24.85 -92.73L28.99 -108.18M32.83 -90.21L35.57 -97.73M40.57 -87.01L43.95 -94.26M48 -83.14L56 -96.99M55.06 -78.64L59.65 -85.19M61.71 -73.54L66.85 -79.67M67.88 -67.88L79.2 -79.2M73.54 -61.71L79.67 -66.85M90.21 -32.83L97.73 -35.57M92.73 -24.85L108.18 -28.99M94.54 -16.67L102.42 -18.06M95.63 -8.37L103.6 -9.06"/>
+
+  <!-- ring: radius 90; the triangle's corners sit on it -->
+  <circle r="90" fill="none" stroke="url(#copper)" stroke-width="1.75"/>
+
+  <g transform="rotate(60)">
+    <!-- inscribed triangle: chord (top side) and the string drawn back to the nock (bottom corner) -->
+    <path d="M-77.94 -45L0 90L77.94 -45Z" fill="none" stroke="url(#copper-turned)" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- bow: a crescent over the chord, 11 thick at the grip, tapering to the two upper corners -->
+    <path d="M-77.94 -45A104.29 104.29 0 0 1 77.94 -45A138.56 138.56 0 0 0 -77.94 -45Z" fill="url(#copper-turned)"/>
+    <!-- arrow: shaft from the nock through the centre, barbed head past the ring -->
+    <path d="M0 95V-88" fill="none" stroke="url(#copper-turned)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M0 -106L8.5 -80L0 -87L-8.5 -80Z" fill="url(#copper-turned)"/>
+    <!-- fletching: three chevrons, clear of the string -->
+    <path d="M-7 51L0 44L7 51M-7 60L0 53L7 60M-7 69L0 62L7 69" fill="none" stroke="url(#copper-turned)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

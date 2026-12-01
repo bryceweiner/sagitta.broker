@@ -1,0 +1,52 @@
+.DS_Store
+
+# js
+node_modules/
+dist/
+# docs/site's staging build (bun run build:staging), which never ships
+dist-staging/
+# the app's mock board (bun run build:mock, a dev mode) and the e2e suite's fixture build: neither ever ships
+dist-mock/
+dist-e2e/
+# the opt-in local-stack e2e build (app/playwright.local.config.ts)
+dist-local/
+coverage/
+*.tsbuildinfo
+.vercel/
+.astro/
+.ponder/
+generated/
+
+# foundry
+# live proofs the FORK=1 v4 suite records just before it runs (contracts/test/fork/V4Fork.t.sol)
+contracts/test/fixtures/proofs/live/
+contracts/out/
+contracts/cache/
+contracts/dependencies/
+contracts/broadcast/*/31337/
+contracts/broadcast/**/dry-run/
+lcov.info
+
+# env and secrets
+.env
+.env.*
+!.env.example
+*.key
+keys/
+
+# logs
+*.log
+
+# backtest raw pulls (P0.5); the summaries in backtest/out are committed
+backtest/data/
+
+# local agent worktrees and settings
+.claude/
+
+# deploy-script rehearsals on an anvil fork (contracts/script/Deploy.s.sol, DEPLOY_DIR=deployments/dry-run)
+contracts/deployments/dry-run/
+# the deploy-script unit tests' own core.json directories (test/unit/DeployPreflight.t.sol, RehearseMainnet.t.sol)
+contracts/deployments/unit-test/
+
+# wrangler's local state (a local `wrangler pages functions build`); deploys run in a temporary directory
+.wrangler/

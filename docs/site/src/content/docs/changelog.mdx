@@ -1,0 +1,66 @@
+---
+title: Changelog
+description: What changed in Sagitta, newest first.
+---
+
+import { CHAINLINK_FEEDS } from "../../lib/feeds";
+import { P } from "../../lib/params";
+
+## Launch
+
+Sagitta opens on Elysium with these markets, rules and tools.
+
+**Markets**
+
+- **[Stocks](/markets/stock-tokens/) first.** Tokenized stocks and ETFs from xStocks, Ondo Global Markets and Backpack,
+  each priced from its own token's trading as Jupiter reports it, and listed while its price is fresh and liquid. Each
+  stock shows its plain ticker, its company and where its session stands. See
+  [Weekends and market hours](/markets/weekends/).
+- **Every Chainlink crypto feed on Solana.** {CHAINLINK_FEEDS.length} feeds in all: SOL, BTC and the other crypto feeds, the
+  stablecoins and the exchange rates. Each opens with a market already listed. See
+  [Chainlink markets](/markets/chainlink/).
+- **Relayed prices.** Elysium has no oracle of its own, so Sagitta's price signers read each price on Solana, sign it
+  and post it on Elysium as a round of a relayed feed, which takes a round only within {P.postWindow} of its
+  observation. Every round is public in [`GET /api/readings`](/api/#readings). See
+  [Relayed prices](/oracles/relayed-prices/).
+- **Anyone can list.** [List a market](/trading/on-the-site/#listing) on `/new` offers the stock tokens first, then the
+  Chainlink feeds, in one transaction. A token or feed can carry several markets, each with its own pots.
+
+**Trading**
+
+- **±100×, no caps, nothing liquidates.** At each reading the losing pot pays the winning pot 100 times the move. See
+  [Pots and the keep factor](/trading/pots/).
+- **Fills at NAV after the commit.** A mint or redemption fills at the
+  [first reading after its commit](/glossary/#first-reading): the first round observed more than {P.feedLag} after it.
+  See [Delayed NAV](/trading/delayed-nav/).
+- **{P.fee} in, {P.fee} out,** split between the pots, the burn, the keepers' bounties and, with a referral link, the
+  referrer. See [Fees and referrals](/trading/fees/).
+- **[The burn](/markets/sagitta/).** The burn share buys and burns $SAGITTA on its Montra pool from launch, at most
+  once in each window of {P.burnPeriod}, with a price floor from proven prices and a cap on its move.
+
+**The site, the API and the tools**
+
+- **Simple and Pro.** Simple shows a card per stock or feed in plain words; Pro is the full terminal. See
+  [Simple and Pro](/trading/on-the-site/#simple-and-pro).
+- **Search from the top of every page.** Type a ticker, a name or a contract address, in either view, and pick the
+  market from the list. See [Trading on the site](/trading/on-the-site/).
+- **The burn on both front pages.** The Simple front page closes with the burn, as the Pro board does: the burn's
+  share of each fee, the HYPE in the burn vault and the $SAGITTA burned so far.
+- **Your browser reads the chain** for the open market and your own holdings, from Elysium's public endpoint. Every
+  transaction is built by the SDK, its payees checked on chain and the call simulated before your wallet sees it. See
+  [Trading on the site](/trading/on-the-site/).
+- **[The API](/api/)** serves the boards, the feed, portfolios, the readings and link previews. Every call counts
+  against a budget: 2 a minute without a key, 30 with a free [API key](/agents/#api-keys).
+- **Dollar figures** beside HYPE amounts come from the HYPE / USD relayed feed, posted from Hyperliquid's mid price.
+  No market reads it. See [HYPE in US dollars](/oracles/relayed-prices/#hype-in-us-dollars).
+- **[Agents](/agents/).** The [trading API](/agents/#the-trading-api) builds trades and upkeep for you to sign, and two
+  command-line clients, `sagitta.mjs` and `nash.mjs`, run from a single file.
+- **[The SDK](/sdk/)** reads markets and builds every call as an unsigned transaction, behind the payee guard.
+- **[Keepers](/keepers/).** Anyone can apply readings and fill tickets for their bounties.
+
+**Governance**
+
+- **An immutable core.** Deployed markets, side tokens and relayed feeds never change, and no admin path reaches the
+  HYPE in pots, tickets, owed balances or fees. The Market's code is a fixed router and four fixed facets, with no
+  upgrade path. Settings change only through a {P.minDelayAdj} timelock, and a guardian or the sentinel can pause new
+  mints and remove a price signer. See [Security](/security/) and [Contracts](/contracts/).

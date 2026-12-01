@@ -1,0 +1,304 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`preview heads site 1`] = `
+"<title>sagitta.broker — call the move at 100×</title>
+<meta name="description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="sagitta.broker — call the move at 100×" />
+<meta property="og:description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one." />
+<meta property="og:url" content="https://sagitta.broker/" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="sagitta.broker: call the move at 100×" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="sagitta.broker — call the move at 100×" />
+<meta name="twitter:description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og" />
+<meta name="twitter:image:alt" content="sagitta.broker: call the move at 100×" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads site, shared 1`] = `
+"<title>sagitta.broker — call the move at 100×</title>
+<meta name="description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one. Shared by 0x5a91…e0F1." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="sagitta.broker — call the move at 100×" />
+<meta property="og:description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one. Shared by 0x5a91…e0F1." />
+<meta property="og:url" content="https://sagitta.broker/?ref=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="sagitta.broker: call the move at 100×" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="sagitta.broker — call the move at 100×" />
+<meta name="twitter:description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one. Shared by 0x5a91…e0F1." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og" />
+<meta name="twitter:image:alt" content="sagitta.broker: call the move at 100×" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, memecoin 1`] = `
+"<title>$KOI · ±100× UP and DOWN pots</title>
+<meta name="description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta property="og:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/koi" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=koi" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=koi" />
+<meta name="twitter:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, memecoin, side shared by a wallet, tagged 1`] = `
+"<title>$KOI · ±100× UP and DOWN pots</title>
+<meta name="description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE. Shared by 0x5a91…e0F1." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta property="og:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE. Shared by 0x5a91…e0F1." />
+<meta property="og:url" content="https://sagitta.broker/m/koi?ref=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1&amp;side=up" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=koi&amp;side=0&amp;owner=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1&amp;v=r1834" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE. Shared by 0x5a91…e0F1." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=koi&amp;side=0&amp;owner=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1&amp;v=r1834" />
+<meta name="twitter:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, stock token live 1`] = `
+"<title>TSLAx · Tesla xStock · ±100× UP and DOWN pots</title>
+<meta name="description" content="Tesla xStock (TSLAx), a tokenized stock priced by its own market. UP pot 5.512 HYPE (76× payout) · DOWN pot 4.209 HYPE (131× payout) · price $395.46. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="TSLAx · Tesla xStock · ±100× UP and DOWN pots" />
+<meta property="og:description" content="Tesla xStock (TSLAx), a tokenized stock priced by its own market. UP pot 5.512 HYPE (76× payout) · DOWN pot 4.209 HYPE (131× payout) · price $395.46. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/tslax" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=tslax" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TSLAx ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TSLAx · Tesla xStock · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="Tesla xStock (TSLAx), a tokenized stock priced by its own market. UP pot 5.512 HYPE (76× payout) · DOWN pot 4.209 HYPE (131× payout) · price $395.46. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=tslax" />
+<meta name="twitter:image:alt" content="TSLAx ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, stock token closed 1`] = `
+"<title>TSLAon · Tesla (Ondo Tokenized) · ±100× UP and DOWN pots</title>
+<meta name="description" content="TSLAon, Tesla (Ondo Tokenized), a tokenized stock priced by its own market. UP pot 0.8123 HYPE (235× payout) · DOWN pot 1.909 HYPE (43× payout) · price $395.46. Its market is closed until the next session. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="TSLAon · Tesla (Ondo Tokenized) · ±100× UP and DOWN pots" />
+<meta property="og:description" content="TSLAon, Tesla (Ondo Tokenized), a tokenized stock priced by its own market. UP pot 0.8123 HYPE (235× payout) · DOWN pot 1.909 HYPE (43× payout) · price $395.46. Its market is closed until the next session. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/tslaon" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=tslaon" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TSLAon ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TSLAon · Tesla (Ondo Tokenized) · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="TSLAon, Tesla (Ondo Tokenized), a tokenized stock priced by its own market. UP pot 0.8123 HYPE (235× payout) · DOWN pot 1.909 HYPE (43× payout) · price $395.46. Its market is closed until the next session. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=tslaon" />
+<meta name="twitter:image:alt" content="TSLAon ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, Chainlink live 1`] = `
+"<title>SOL/USD · ±100× UP and DOWN pots</title>
+<meta name="description" content="SOL/USD (Solana), priced by its Chainlink feed. UP pot 41.21 HYPE (94× payout) · DOWN pot 38.88 HYPE (106× payout) · price $176.28. One of 2 SOL/USD markets on this feed, each with its own pots. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="SOL/USD · ±100× UP and DOWN pots" />
+<meta property="og:description" content="SOL/USD (Solana), priced by its Chainlink feed. UP pot 41.21 HYPE (94× payout) · DOWN pot 38.88 HYPE (106× payout) · price $176.28. One of 2 SOL/USD markets on this feed, each with its own pots. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/sol?s=12" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=sol" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="SOL/USD ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SOL/USD · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="SOL/USD (Solana), priced by its Chainlink feed. UP pot 41.21 HYPE (94× payout) · DOWN pot 38.88 HYPE (106× payout) · price $176.28. One of 2 SOL/USD markets on this feed, each with its own pots. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=sol" />
+<meta name="twitter:image:alt" content="SOL/USD ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, Chainlink, the feed's second market 1`] = `
+"<title>SOL/USD · ±100× UP and DOWN pots</title>
+<meta name="description" content="SOL/USD (Solana), priced by its Chainlink feed. UP pot 0.9512 HYPE (358× payout) · DOWN pot 3.403 HYPE (28× payout) · price $176.28. One of 2 SOL/USD markets on this feed, each with its own pots. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="SOL/USD · ±100× UP and DOWN pots" />
+<meta property="og:description" content="SOL/USD (Solana), priced by its Chainlink feed. UP pot 0.9512 HYPE (358× payout) · DOWN pot 3.403 HYPE (28× payout) · price $176.28. One of 2 SOL/USD markets on this feed, each with its own pots. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/sol-usd-e71100000002" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=sol-usd-e71100000002" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="SOL/USD ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SOL/USD · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="SOL/USD (Solana), priced by its Chainlink feed. UP pot 0.9512 HYPE (358× payout) · DOWN pot 3.403 HYPE (28× payout) · price $176.28. One of 2 SOL/USD markets on this feed, each with its own pots. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=sol-usd-e71100000002" />
+<meta name="twitter:image:alt" content="SOL/USD ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, memecoin, the coin's second market 1`] = `
+"<title>$KOI · ±100× UP and DOWN pots</title>
+<meta name="description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 0.4215 HYPE (444× payout) · DOWN pot 1.87 HYPE (23× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta property="og:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 0.4215 HYPE (444× payout) · DOWN pot 1.87 HYPE (23× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/koi-2b3c4d5e6f70" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=koi-2b3c4d5e6f70" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 0.4215 HYPE (444× payout) · DOWN pot 1.87 HYPE (23× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=koi-2b3c4d5e6f70" />
+<meta name="twitter:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, sunset with an empty side 1`] = `
+"<title>$WAGMI · ±100× UP and DOWN pots</title>
+<meta name="description" content="$WAGMI, a memecoin priced by its Uniswap pool. UP pot 0 HYPE (empty) · DOWN pot 0.75 HYPE (0.0× payout) · price 0.0₆412 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="$WAGMI · ±100× UP and DOWN pots" />
+<meta property="og:description" content="$WAGMI, a memecoin priced by its Uniswap pool. UP pot 0 HYPE (empty) · DOWN pot 0.75 HYPE (0.0× payout) · price 0.0₆412 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/0x5a5a5a5a5a5a5a5a5a5a5a5a5a5a000000000001" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=0x5a5a5a5a5a5a5a5a5a5a5a5a5a5a000000000001" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="$WAGMI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="$WAGMI · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="$WAGMI, a memecoin priced by its Uniswap pool. UP pot 0 HYPE (empty) · DOWN pot 0.75 HYPE (0.0× payout) · price 0.0₆412 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=0x5a5a5a5a5a5a5a5a5a5a5a5a5a5a000000000001" />
+<meta name="twitter:image:alt" content="$WAGMI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, unknown 1`] = `
+"<title>sagitta.broker — call the move at 100×</title>
+<meta name="description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="sagitta.broker — call the move at 100×" />
+<meta property="og:description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one." />
+<meta property="og:url" content="https://sagitta.broker/m/nope" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="sagitta.broker: call the move at 100×" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="sagitta.broker — call the move at 100×" />
+<meta name="twitter:description" content="Go long or short at 100× on tokenized stocks and crypto, settled in HYPE on Elysium. Nothing liquidates: each reading moves the losing pot to the winning one." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og" />
+<meta name="twitter:image:alt" content="sagitta.broker: call the move at 100×" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads market, rewrite form 1`] = `
+"<title>$KOI · ±100× UP and DOWN pots</title>
+<meta name="description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta property="og:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/koi" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=koi" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=koi" />
+<meta name="twitter:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads wallet 1`] = `
+"<title>0x5a91…e0F1&#39;s 100× positions</title>
+<meta name="description" content="0x5a91…e0F1&#39;s open sides at ±100×, valued at pot NAV. Nothing liquidates, and the other side is the one paying." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="0x5a91…e0F1&#39;s 100× positions" />
+<meta property="og:description" content="0x5a91…e0F1&#39;s open sides at ±100×, valued at pot NAV. Nothing liquidates, and the other side is the one paying." />
+<meta property="og:url" content="https://sagitta.broker/p/0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?owner=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="0x5a91…e0F1&#39;s 100× positions and their worth at pot NAV" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="0x5a91…e0F1&#39;s 100× positions" />
+<meta name="twitter:description" content="0x5a91…e0F1&#39;s open sides at ±100×, valued at pot NAV. Nothing liquidates, and the other side is the one paying." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?owner=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1" />
+<meta name="twitter:image:alt" content="0x5a91…e0F1&#39;s 100× positions and their worth at pot NAV" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`preview heads wallet, rewrite form, X handle 1`] = `
+"<title>0x5a91…e0F1&#39;s 100× positions</title>
+<meta name="description" content="0x5a91…e0F1&#39;s open sides at ±100×, valued at pot NAV. Nothing liquidates, and the other side is the one paying." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="0x5a91…e0F1&#39;s 100× positions" />
+<meta property="og:description" content="0x5a91…e0F1&#39;s open sides at ±100×, valued at pot NAV. Nothing liquidates, and the other side is the one paying." />
+<meta property="og:url" content="https://sagitta.broker/p/0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?owner=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="0x5a91…e0F1&#39;s 100× positions and their worth at pot NAV" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="0x5a91…e0F1&#39;s 100× positions" />
+<meta name="twitter:description" content="0x5a91…e0F1&#39;s open sides at ±100×, valued at pot NAV. Nothing liquidates, and the other side is the one paying." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?owner=0x5a9177aB0c1D2e3F405162738495a6B7c8D9e0F1" />
+<meta name="twitter:image:alt" content="0x5a91…e0F1&#39;s 100× positions and their worth at pot NAV" />
+<meta name="twitter:site" content="@sagittabroker" />
+<!-- cache-control: public, max-age=0, must-revalidate -->"
+`;
+
+exports[`page.ts behaviour injectHead replaces the shell's title, description and any og/twitter tags, once 1`] = `
+"<!doctype html><html><head>
+<meta charset="UTF-8" />
+<title>$KOI · ±100× UP and DOWN pots</title>
+<meta name="description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sagitta.broker" />
+<meta property="og:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta property="og:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta property="og:url" content="https://sagitta.broker/m/koi" />
+<meta property="og:image" content="https://api.sagitta.broker/api/og?m=koi" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="$KOI · ±100× UP and DOWN pots" />
+<meta name="twitter:description" content="$KOI, a memecoin priced by its Uniswap pool. UP pot 12.35 HYPE (26× payout) · DOWN pot 3.21 HYPE (385× payout) · price 0.0₄4279 HYPE. One of 2 $KOI markets on this coin, each with its own pots. Moving its pool 1% costs 1.73 HYPE. Nothing liquidates; every reading settles in HYPE." />
+<meta name="twitter:image" content="https://api.sagitta.broker/api/og?m=koi" />
+<meta name="twitter:image:alt" content="$KOI ±100× market card: price, 24 h chart, and the UP and DOWN pots" />
+</head><body><div id="root"></div></body></html>"
+`;

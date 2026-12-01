@@ -1,0 +1,15 @@
+{
+  "commitMint_v4_idlePaysNewest": "141962",
+  "commitMint_v4_intoWaitingQueue": "104881",
+  "execute_v4_lostMintWithForfeit": "109030",
+  "execute_v4_lostRedeemWithForfeit": "121914",
+  "execute_v4_oneReading_sixteenMints": "857465",
+  "execute_v4_oneReading_twoMints": "255830",
+  "postRoot": "165901",
+  "postRoot_tx": "255585",
+  "postWithRoot_solitary": "303864",
+  "postWithRoot_solitary_tx": "445452",
+  "post_slot0": "150463",
+  "post_slot0_tx": "222491",
+  "readingAt": "10594"
+}

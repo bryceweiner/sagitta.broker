@@ -1,0 +1,56 @@
+---
+title: Weekends and market hours
+description: Which stock tokens trade around the clock, which follow the US trading week, and what a closure means for readings and tickets.
+---
+
+import { P } from "../../../lib/params";
+
+A stock token's market moves with the token's own trading. Some tokens trade on chain at every hour; others follow the
+US trading week and pause over weekends and holidays. A market only moves when a reading is posted, so a token's quiet
+hours are quiet hours for its market too.
+
+## Hours by issuer
+
+| Issuer | Hours |
+| --- | --- |
+| **xStocks** | On chain around the clock, every day |
+| **Backpack** | Around the clock |
+| **Ondo Global Markets** | 24/5: from Sunday 8:05 PM to Friday 7:59 PM US Eastern, with short pauses between sessions, closed over weekends and on US market holidays |
+
+A token's own hours decide when its readings can move. Each stock shows where its session stands.
+
+## What a closure means
+
+These rules apply to Ondo's tokens, whose issuer closes them over weekends and holidays:
+
+- **Pots don't move while the token is closed.** Sagitta's price signers post no reading for a token while its issuer
+  has it closed.
+- **The closure lands in one reading.** The first reading after a closure of a day or more carries the whole move since
+  the last price before it. A 2% gap at the open moves about 86% of the losing pot in a single reading.
+- **Tickets wait for the second reading.** The signers mark that first reading as the first after a closure, and such a
+  reading pays its move but fills no waiting ticket. Those tickets fill at the reading after it, inside the reopened
+  session, so nobody fills at Friday's stale price or at the opening print (see
+  [first reading after a commit](/glossary/#first-reading)). Until then your HYPE, or your side tokens, wait in the
+  market.
+- **The same goes for any long gap.** The signers mark an Ondo token's reading as the first after a closure when its
+  price comes more than {P.closureGap} after the token's previous price, so a holiday gets the same treatment as a
+  weekend. xStocks and Backpack tokens trade around the clock, and their readings never carry the mark.
+- **Short pauses don't count.** The minutes Ondo pauses between its weekday sessions are no closure, and a reading
+  after one fills tickets as usual.
+
+The mark is part of what the signers sign, so it is on chain with the reading, and
+[`GET /api/readings`](/api/#readings) shows it as the reading's flags. Sagitta's watchdog checks the mark on the stock
+readings it checks: a mark on a token that trades around the clock, or one that disagrees with the gap recorded when
+the reading was signed, counts as a mismatch (see [Relayed prices](/oracles/relayed-prices/#checks)).
+
+## Long silences
+
+A closure never freezes a market. A market freezes only if its oldest waiting ticket still has no reading
+{P.maxWait} after its commit, far longer than any weekend or holiday. That happens only to a token whose price stopped:
+the market then freezes at its last price, waiting mints are refunded, and holders redeem at the frozen price (see
+[Refunds](/trading/refunds/#when-a-market-freezes)).
+
+The Chainlink markets' feeds trade every day around the clock and carry no closure mark: the first round after any gap
+is a live price and fills waiting tickets as usual. A listed stock token is also watched for freshness during its
+trading hours: an Ondo token is not checked while its stock's market is closed, nor in the first minutes after it
+reopens. See [Stock tokens](/markets/stock-tokens/#which-tokens-list).

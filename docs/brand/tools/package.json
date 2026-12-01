@@ -1,0 +1,19 @@
+{
+  "name": "@sagitta/brand-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wordmark": "bun wordmark.ts",
+    "render": "bun render.ts",
+    "build": "bun wordmark.ts && bun render.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@sagitta/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "opentype.js": "2.0.0"
+  }
+}

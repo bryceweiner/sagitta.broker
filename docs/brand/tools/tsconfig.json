@@ -1,0 +1,8 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    // Build tools: they run under Bun and read and write files.
+    "types": ["bun"]
+  },
+  "include": ["*.ts"]
+}

@@ -1,0 +1,94 @@
+---
+title: Pots and the keep factor
+description: How each price reading moves HYPE from the losing pot to the winning pot at 100×.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { P } from "../../../lib/params";
+
+Each market holds two pots of native HYPE, the UP pot and the DOWN pot. Holding a side's tokens means owning a share of
+that side's pot. Mints and fees add HYPE to the pots, redemptions take it out, and every price reading moves HYPE from
+one pot to the other.
+
+## The keep factor
+
+At each reading the market compares the new price with the previous reading's. The move is measured in **ticks**,
+Uniswap's unit: one tick is a factor of 1.0001 in price, about 0.01%. If the price rose, DOWN loses; if it fell, UP
+loses. The losing pot then keeps
+
+<p class="formula"><strong>k = 1.0001<sup>−100·|Δ|</sup></strong></p>
+
+of its HYPE, where Δ is the move in ticks and 100 is the leverage, fixed on every market. It pays the rest,
+**1 − k**, to the winning pot.
+
+In price terms the same rule reads: for a move from price P₀ to P₁, the losing pot keeps (P₀/P₁)<sup>100</sup> after a
+rise and (P₁/P₀)<sup>100</sup> after a fall.
+
+| Move | Share of the losing pot paid, on a rise | on a fall |
+| --- | ---: | ---: |
+| 0.01% (1 tick) | 1.0% | 1.0% |
+| 0.1% | 9.5% | 9.5% |
+| 0.25% | 22.1% | 22.1% |
+| 0.5% | 39.3% | 39.4% |
+| 1% | 63.0% | 63.4% |
+| 2% | 86.2% | 86.7% |
+| 3% | 94.8% | 95.2% |
+| 5% | 99.2% | 99.4% |
+| 10% | 99.99% | over 99.99% |
+
+A worked check: after a 1% rise at 100×, the losing pot keeps
+(1/1.01)<sup>100</sup> ≈ 0.36971 of its HYPE.
+
+## What it means for each side
+
+- **The losing side** loses 1 − k of its pot, whatever the size of either pot: roughly 100× the move for small moves,
+  approaching all of it for large ones, and never more.
+- **The winning side** gains what the losing pot paid, shared across the winning pot. For small moves that is about
+  100 × (losing pot ÷ winning pot) × the move. A small pot facing a large one wins far more than 100× the move; a large
+  pot facing a small one wins less. The site shows this as each side's **payout leverage**.
+
+For example, with 2 HYPE in the UP pot and 1 HYPE in the DOWN pot, a 0.5% rise moves 39.3% of the DOWN pot, 0.393 HYPE,
+to UP. DOWN holders lose 39.3%; UP holders gain 0.393 ÷ 2, about 19.6%.
+
+## The fine print
+
+- **Rounding.** The market works in ticks with 18 decimals, so a move of 0.37 ticks pays as exactly that. The payment
+  is rounded down, in favour of the losing pot, to the wei.
+- **Dust.** A losing pot never pays below **{P.dust}**: what it would pay past that floor stays in it.
+- **Both sides must be live.** A reading pays only while each side has at least {P.minLive} in circulation. While a
+  side is below that, readings still update the price the market measures moves from, but no HYPE moves, and the move
+  is never paid later.
+- **Readings are levels.** Each reading is compared with the previous applied one. Rounds are posted when tickets need
+  them, so a market that waited an hour for its next round pays the hour's net move in one reading; a move that came
+  and went in between is never paid.
+- **Steps.** On a round the price signers flag as a step, a move of {P.stepTicks} ticks (a factor of {P.stepFactor}) or
+  more pays nothing. They flag a stock split its token's price didn't absorb (see
+  [Splits and dividends](/oracles/splits-and-dividends/#steps)), and a copied Chainlink round whose move is its own:
+  they saw every Chainlink round since the last copy, and none they left out moved the price (see
+  [Chainlink markets](/markets/chainlink/#steps)). A copy that carries the moves of rounds left out is not flagged and
+  pays its whole move, however large. Every other round pays its whole move: at 100× any move above 5% already pays
+  over 99% of the losing pot.
+
+## No liquidations
+
+A reading takes a share of the losing pot, never a fixed amount, so a pot shrinks toward its {P.dust} floor, never past
+it, and no position is ever closed for you. A side that has lost most of its pot keeps its tokens and can win a later reading,
+when it collects a share of the other, larger pot.
+
+## NAV
+
+A side's NAV, what one of its tokens is worth, is its pot divided by its token supply, with two small virtual
+amounts added:
+
+<p class="formula"><strong>NAV = (pot + {P.virtualAssets}) ÷ (supply + {P.virtualShares})</strong></p>
+
+The virtual amounts keep the first mint into an empty side from being priced against nothing. Each side's pot starts
+at {P.dust}, paid by whoever lists the market, and keeps it for good. A ticket fills at the NAV right after its own
+reading; a mint into a live side is priced after the part of its fee that stays in its own pot is added (see
+[Fees and referrals](/trading/fees/)). The contracts report NAV with 36 decimals (`nav(side)`), so a pot with HYPE in it
+never shows a NAV of zero, however crushed.
+
+<Aside type="note" title="When a side empties">
+  When the last holder of a side redeems, its pot keeps its {P.dust}. Anything above that, which no token owns any
+  more, goes to the burn.
+</Aside>

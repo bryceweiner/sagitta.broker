@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // CI tools: they run under Bun on the Mac and in GitHub Actions.
+    "types": ["bun"]
+  },
+  "include": ["*.ts"]
+}

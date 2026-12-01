@@ -1,0 +1,156 @@
+---
+title: Keepers
+description: The permissionless work that keeps markets moving, the bounty share of fees and the proof fee that pay for it, and what Sagitta's own keeper, prover, price signer and watchdog do.
+---
+
+import { P } from "../../lib/params";
+
+A market only moves when someone applies a reading, and a ticket only fills when someone executes it. Nothing about
+that work is privileged: **anyone can do it**, and the bounty share of every fee pays for it. There is no keeper
+contract and no allowlist. Only the relayed rounds themselves need the price signers' signatures (see
+[Relayed prices](/oracles/relayed-prices/)); a Montra coin's prices are [price proofs](#price-proofs), which anyone can
+post.
+
+## The work list
+
+Each market's `needsWork()` view says what it needs:
+
+| Field | Meaning |
+| --- | --- |
+| `executable` | A ticket can fill now: its reading has been applied, or the market is frozen |
+| `readingReady` | A call would apply a reading. Keepers act on it only while `barrier` is set: an idle market's pots move when its users trade or poke |
+| `lost` | On a Montra market: the waiting ticket's price went unproven within {P.proofWindow} while a later one was proven, so a call refunds it less the [forfeit](/trading/refunds/#the-forfeit), unless it has waited {P.maxWait} (then `silent` is set instead) |
+| `silent` | A call would freeze the market: its oldest waiting ticket has had no reading for {P.maxWait} (on a Montra market, whether its price is still pending or already lost), or, on a Montra market, a [loss run](/oracles/price-proofs/#loss-runs) made the freeze due and every ticket placed before it has settled |
+| `retirable` | The market's version or listing was sunset, its coin blocked or its feed switched off: `retire()` is open |
+| `barrier` | The commit time of the oldest ticket still waiting, or 0 |
+| `accruedBurn` | The burn share `collectFees()` would send to the burn vault |
+
+## The upkeep calls
+
+| Job | Call | What it does |
+| --- | --- | --- |
+| Execute | `execute(maxTickets, beneficiary)` | Applies the readings that are ready and fills up to {P.maxTickets} matured tickets, oldest first, each at the NAV right after its own reading. The bounty goes to `beneficiary` |
+| Poke | `poke()` | The same, up to {P.pokeTickets} tickets, with the bounty to the caller |
+| Retire | `retire()` | Retires a market once `retirable` is set. Tickets committed before the call still fill at their own readings; the market freezes at the first round observed more than {P.feedLag} after the call, and its holders redeem at that price |
+| Collect | `collectFees()` | Sends the market's accrued burn share to the burn vault |
+| Reclaim | `reclaim(id)` | Returns a set-aside redemption's tokens to its owner (only a settlement bug sets one aside) |
+| Claim | `claimFor(account)` | Sends an account the HYPE it is owed; the account itself can use `claim(to)` |
+
+Each call does at most {P.maxReadings} readings, and reports how many readings and tickets it handled and whether more
+is left (`more`). A duplicate call, such as a second poke with nothing new to read, does nothing.
+
+No commit ever fills a ticket: only pokes and execute calls do, so keepers matter for every waiting ticket. When they
+act doesn't change the price a ticket fills at: that is fixed by the
+[first reading after its commit](/glossary/#first-reading).
+
+## Backlogs
+
+A market applies every round of its feed, once and in order. Rounds are posted when some market on the feed has a
+ticket waiting, so a sibling nobody touched for a while keeps a backlog of those rounds, and whoever executes its next
+ticket walks it, up to {P.maxReadings} rounds per call, {P.backlogRoundGas} a round. Each market on a feed walks the same
+rounds on its own. A keeper can skip a backlog that the waiting tickets' bounties don't pay for, and whoever holds a
+small ticket can always execute it themselves.
+
+## Price proofs
+
+On a [Montra coin's market](/markets/montra/) a ticket fills only once its [price proof](/oracles/price-proofs/) is
+posted, and posting it is keeper work like any other: open to anyone, with no allowlist. Each ticket pays a
+[proof fee](/trading/fees/#the-proof-fee) to whoever posts the price that fills it, {P.proofFee} by default, one
+payment per price per market covering every ticket that price fills there.
+
+| Call | On | What it does |
+| --- | --- | --- |
+| `postWithRoot(rootProof, slot0Proof, beneficiary)` | The pool's `V4PoolOracle` | Stores the second's root and the pool's price in one call |
+| `post(tau, slot0Proof, beneficiary)` | The pool's `V4PoolOracle` | Stores the pool's price for a second whose root another post already stored |
+| `postRoot(rootProof)` | `V4StateRoots` | Stores a second's root alone, so several pools' posts of that second can share it |
+
+`rootProof` is `(tau, headerB, headerNext, accountProof)`: the RLP headers of the last block of second `tau` and of its
+child, and the PoolManager's account proof at that block. `slot0Proof` is the storage proof of the pool's price word.
+A post sends no HYPE, pays its own gas, and earns the proof fees when the price applies. A post of a second that is
+already stored does nothing, and a post {P.proofWindow} or more after `tau` reverts `TooLate`.
+
+- **The beneficiary is a free parameter.** The proof fees go to the address a post names as its `beneficiary` (the
+  sender when it names none). A proof is public data that anyone can fetch from a node, so whoever lands a valid post
+  first earns the fees.
+- **Posts compete.** The first valid post of a second takes every fee for it, and a later one only spends gas. Send
+  posts in their own transactions, never bundled with an execute, so a reverting execute never takes a proof down with
+  it.
+
+## Epoch rolls
+
+The execute call whose mint rolls a side to a new [epoch](/trading/epochs/) also deploys the side's new token,
+{P.epochRollGas} more, once per roll. Estimate gas before sending an execute. Keepers never convert anyone's tokens:
+holders convert their own, and redemptions take old tokens directly.
+
+## Who pays
+
+{P.bountyShare} of every fee goes to bounties. Executing a ticket earns **that ticket's bounty share, up to
+{P.bountyCap}**, and the rest of the share goes to the burn; there is no bounty pool. A call's bounties are added up and
+kept for the beneficiary in the market, which collects them with `claim(to)`. A refunded ticket pays no fee and so no
+bounty.
+
+The bounties also pay for the rounds the tickets wait on: there is no reading fee. On a quiet market a lone ticket's
+round and its execute cost about {P.loneTicketGas} gas, {P.loneTicketCost} at Elysium's {P.minBaseFee} minimum base
+fee. The bounty share of a mint at the {P.minMint} minimum is {P.minMintBounty}, which covers that with {P.minMintSpare}
+to spare, and a call that fills several tickets shares the cost. Smaller shares rely on bigger tickets sharing the
+call, or on their owners: **Execute** on the market page fills a matured ticket for the gas and pays its bounty to
+whoever sends it.
+
+A few addresses can never be paid by a market: the market itself, its side tokens, its feed, the factory, the Registry,
+the burn vault, Multicall3, WHYPE, the market implementation and its four facets. A `poke`, or an `execute` that names
+no beneficiary, sent from one of them forfeits its bounties to the burn, and naming one as the beneficiary is refused.
+Any other contract, a keeper's own batching contract included, is credited like any account, even if it can't receive
+HYPE, and collects with `claim(to)`. A call can fail only as a whole: a call short of gas reverts, and never refunds,
+freezes or sets aside a ticket.
+
+## Sagitta's keeper
+
+Sagitta runs a keeper of its own, with a standby that takes a job only once it has been due a while longer. Neither has
+special rights: every call they send is one anyone could, and every round they post carries the price signers'
+signatures like any other. The keeper pays for its own work from what the work earns: bounties, proof fees and the
+burn's grid fees. It:
+
+1. **posts relayed rounds** the price signers sign: the reading every waiting ticket needs, a memecoin feed's
+   [pool readings](/oracles/pool-readings/) among them, a retiring market's freeze reading and the first round a new
+   listing starts from, each inside its post window, and each listed by [`GET /api/readings`](/api/#readings); and, on
+   its own schedule, HYPE's price in US dollars, which no market reads (see
+   [HYPE in US dollars](/oracles/relayed-prices/#hype-in-us-dollars));
+2. **proves Montra prices**: posts the [price proof](#price-proofs) of every waiting ticket's second as soon as that
+   second ends, in its own transaction, and a retiring Montra market's final price, and collects the proof fees;
+3. **executes**: the due tickets of every market, the longest-waiting first, up to {P.maxTickets} tickets a call, and
+   the execute that freezes a silent market;
+4. **retires**: each market whose `retirable` is set, and the executes of a retired market until it freezes;
+5. **collects** each market's burn share when it is worth the gas, and withdraws its own bounties with `claim`;
+6. **runs the burn**: posts the four grid readings each burn needs, then calls `buyAndBurn()` inside its window, and
+   collects the grid fees it has earned (see [The burn](/markets/sagitta/));
+7. **lists**: checks every stock token against the listing floor daily, writes the feed-list proposals for the
+   timelock, lists each newly listed stock token's first market, and watches listed stock tokens for the quick stop
+   (see [Stock tokens](/markets/stock-tokens/#which-tokens-list));
+8. **watches**: compares a stock reading with the record of Jupiter's answer kept when it was signed or its own sample
+   of Jupiter, a copied round with the Chainlink round it names, a pool round with its three marks worked out again
+   from the origin chain on a {P.poolWatchdogAdj} cycle, and a HYPE / USD round with Hyperliquid's one-minute high and
+   low, fires the sentinel on a mismatch, and raises a round it can't check with Sagitta's operators (see
+   [Relayed prices](/oracles/relayed-prices/#checks) and [Pool readings](/oracles/pool-readings/#checks)).
+
+It simulates every call before sending it, and never sends one that would revert. It sends a call only when what the
+call earns it covers the gas, plus a margin, with three exceptions that go out whatever they pay: a round a waiting
+ticket needs, a retire with the executes of a retired market until it freezes, and the execute that freezes a silent
+market. Elysium orders transactions by their priority fee; the keeper tips nothing on ordinary work and a little on a
+round at its last chance to post. It warns its operators when a ticket has waited six days with no reading, a day
+before the market would freeze.
+
+## Run your own
+
+- With the SDK: `readWork` lists what each market needs, and its builders make the `poke`, `execute`, `retire` and
+  `collectFees` calls for your key to sign (see [SDK](/sdk/)).
+- With the CLI: `node sagitta.mjs work` lists what is pending, then `poke <market>` and `execute <market>` (see
+  [Agents](/agents/#upkeep)).
+- Over HTTP: `GET /api/arena?keeper=1` lists the same work, and `POST /api/arena` builds each call for your key to sign
+  (see [The trading API](/agents/#the-trading-api)).
+- Without it: call the market contract directly (see [Contracts](/contracts/) and
+  [Exit without the site](/trading/exit-without-the-site/)).
+
+Price proofs are open to anyone too: whoever posts the proof that fills a Montra ticket earns its
+[proof fee](/trading/fees/#the-proof-fee) (see [Price proofs](#price-proofs)). So are grid readings for the burn:
+whoever posts one that a burn uses earns the vault's grid fee, {P.gridFee}, and collects it with the vault's `claim`
+(see [The burn](/markets/sagitta/#grid-readings-pay-their-posters)).

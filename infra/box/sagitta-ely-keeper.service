@@ -1,0 +1,78 @@
+# /etc/systemd/system/sagitta-ely-keeper.service: Sagitta on Elysium's keeper on the keeper box (`infra/box/deploy.sh
+# ely-keeper`), a second machine in another region that runs Elysium mainnet's keeper alone (BOX_ROLE=keeper,
+# KEEPER_ROLE=primary): the executes, the relay's posts, the watchdog and the sentinel, the stock watch, the burn and the
+# treasury sweep. No API, no indexer, no tunnel: the process serves /health on loopback only (port 8795) and the firewall
+# admits nothing inbound (infra/box/harden.sh --role keeper; SSH over Tailscale). It runs as the dedicated non-login user
+# `sagitta-ely-keeper`, which no other process on the machine shares (the signer beside it is `sagitta-ely-signer`).
+
+[Unit]
+Description=Sagitta on Elysium keeper box (mainnet): keeper, relay, watchdog, burn
+Documentation=file:///opt/sagitta-ely-keeper/current/services/box/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=sagitta-ely-keeper
+Group=sagitta-ely-keeper
+# the primary price signer's socket (/run/sagitta-ely-signer/signer.sock, 0660 in a 0750 directory of this group)
+SupplementaryGroups=sagitta-ely-signer
+# Settings live here: owned by root, mode 0600. Fill it with `infra/box/deploy.sh env ely-keeper`.
+EnvironmentFile=/etc/sagitta-ely-keeper/box.env
+# The keeper's key, made on the box by `infra/box/deploy.sh keys ely-keeper` (root, 0600; never printed).
+EnvironmentFile=-/etc/sagitta-ely-keeper/keeper.env
+# The keeper box's role (always the primary). `deploy.sh env ely-keeper` writes the same values into box.env, which
+# would win over these (systemd lets an EnvironmentFile override Environment=), so the two never disagree
+Environment=BOX_ROLE=keeper
+Environment=KEEPER_ROLE=primary
+Environment=BOX_TRUST_CLOUDFLARE=0
+Environment=BOX_PORT=8795
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+# The sentinel's hot key (the SignerSet's sentinel: remove a price signer and pause mints, nothing else), one secp256k1
+# key as hex, made on the box by `deploy.sh keys ely-keeper` (root 0600, never printed): systemd hands the service a
+# private copy ($CREDENTIALS_DIRECTORY/sentinel.key) that only it can read (services/box/src/main.ts).
+LoadCredential=sentinel.key:/etc/sagitta-ely-keeper/sentinel.key
+WorkingDirectory=/opt/sagitta-ely-keeper/current/services/box
+ExecStart=/usr/local/bin/bun --smol src/main.ts
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+# main.ts stops the keeper (letting its sends settle) and flushes alerts within 25 s
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+# /var/lib/sagitta-ely-keeper holds box.sqlite (the keeper's rounds, the prover's log, chore state)
+StateDirectory=sagitta-ely-keeper
+StateDirectoryMode=0750
+UMask=0077
+
+# A small VPS with swap, shared with the other lines' units, tailscaled and sshd; no indexer
+MemoryHigh=400M
+MemoryMax=600M
+LimitNOFILE=65536
+
+# Hardening. MemoryDenyWriteExecute stays off: Bun's JIT needs writable, executable memory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

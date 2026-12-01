@@ -1,0 +1,115 @@
+---
+title: The burn
+description: How the burn vault buys and burns $SAGITTA on its Montra pool at known times, and how its price floor, move cap and fees work.
+---
+
+import { DEAD_ADDRESS } from "@sagitta/sdk";
+import { P } from "../../../lib/params";
+
+Part of every trading fee goes to the burn (see [Fees](/trading/fees/#where-a-fee-goes)). It accrues as HYPE in each
+market, anyone moves it to the **burn vault**, an immutable contract, and the vault spends it buying **$SAGITTA**, the
+house token, in its pool on Montra and sending what it buys to the dead address. Nothing else can spend it.
+
+## $SAGITTA on Montra
+
+$SAGITTA launches on Montra, a launchpad on Elysium. A Montra launch is one Uniswap v4 pool against native HYPE, run
+through Montra's hook, with the coin's whole supply in one locked position. There is no bonding curve and no
+migration: the coin trades in that pool from its first second.
+
+The burn is set up with the deployment itself. The vault's token, its price source, its burner and maxSpend are set
+once, by the deployer, in the vault's bootstrap, which seals the vault in the same call; after it only the timelock
+changes the price source, the burner and maxSpend, with its 72-hour delay, and the token never changes. The first burn
+runs once the pool has four proven grid readings, {P.firstBurnAfter} after the launch setup, and from then on each burn
+spends from everything the vault has collected, at the rate below.
+
+## The $SAGITTA market
+
+$SAGITTA has a market of its own from launch day: a [Montra coin's market](/markets/montra/) on its pool, priced by
+[price proofs](/oracles/price-proofs/) like any Montra coin, with the same fees, the same {P.leverage} and its own
+pots. Any other Montra coin lists once it has graduated; the house token is pinned to its pool from the deployment, so
+its market lists from launch day, once its early-buy window is over.
+
+## When burns run
+
+- **Windows.** A burn runs only in the first {P.burnOpen} of each {P.burnPeriod} window, at most one per window, and
+  never within {P.burnCooldown} of the last one. Anyone can call `buyAndBurn()`, and Sagitta's keeper calls it inside
+  the windows.
+- **The site shows** the next window, the vault's balance and what the next burn will spend.
+
+## How much a burn spends
+
+Each burn spends the smaller of:
+
+- **{P.burnSpend} of the vault's free balance**: what it holds, less the grid fees it owes (below);
+- **maxSpend**, set in the vault's bootstrap to {P.launchMaxSpend} and afterwards only by the timelock. It stays at or
+  below {P.burnDepth} of the pool's HYPE depth, and never above {P.burnCeiling}. A Montra pool opens with
+  {P.montraOpeningDepth} of depth around its price, so {P.launchMaxSpend} is about {P.launchMaxSpendShare} of it.
+  Sagitta's keeper checks the pool's depth every hour and alerts when maxSpend has grown past that rule; as the pool
+  fills, the timelock raises it.
+
+The tokens bought go to the dead address, <code>{DEAD_ADDRESS}</code>.
+
+## The price floor
+
+A burn must buy at least a floor set from proven prices only, never from the pool's live price. The prices are taken at
+fixed **grid seconds**, the last second before each window opens, and each is a **grid reading**: the pool's price at
+the end of that second, proven from Elysium's own block hashes (block headers and a proof of the PoolManager's storage,
+checked on chain), and posted by anyone within {P.gridPostWindow} of its second.
+
+- the **fresh term** uses the window's own grid price and the previous window's, whichever buys fewer tokens, so one
+  push held across a single grid second can't block a burn;
+- the **anchor** is the median of the three grid prices before the window's own, less {P.anchorSlack}, so loosening
+  the floor takes pushes held across two of those seconds;
+- the quote is the larger of the two. The vault takes {P.floorDiscount} off it as its floor, and the burn also needs at
+  least the quote less the pool's buy fee and {P.allow} for price impact.
+
+A burn needs all {P.gridReadings} grid prices. One missed grid price blocks burns for **{P.gridBlocked}**, the four
+windows that use it. Sagitta's keeper posts the grid prices from four windows before each burn it plans.
+
+## The move cap
+
+- **A burn that would move the price more than about {P.movePct} is refused.** The swap may lower the pool's square-root
+  price by at most {P.moveBps} from the higher of the proven fresh price and the pool's price at that moment, which is
+  about {P.movePct} on the price itself. A spend too large for that cap reverts whole: Montra's hook refuses a buy that
+  would cross its price limit rather than fill part of it.
+- **A burn never pays above its price limit.** If the pool's price is above the limit when the window opens, that
+  window's burn is skipped and the next window tries again.
+
+## Montra's fee
+
+Montra's hook charges a fee on every buy, on the HYPE side, at the pool's own rate: one of Montra's tiers, from 1% to
+{P.montraMaxFee}, and higher for a while after the pool opens if it was set up with an opening surcharge. The burner reads
+the pool's buy fee when it is set up, after any such surcharge has run out, and allows for it in the burn's minimum
+output. The floor's {P.floorDiscount} discount covers the highest tier plus the {P.allow} allowance, {P.floorRoom} in
+all. The fee the burner read stays fixed: if the pool's fee later rose above it, a burn would fall short of its minimum
+output and not run, the HYPE would stay in the vault, and Sagitta's keeper would alert until the timelock names a new
+burner.
+
+## Grid readings pay their posters
+
+The burn vault pays for its own grid readings. Whoever posts a grid price that a burn uses earns the **grid fee**:
+
+- a burn pays every grid reading its floor used, once per reading. The first burn after a pause pays four; while burns
+  run every window, it is about one per window;
+- the fee is fixed when the vault is deployed: **{P.gridFee}**. No setting changes it;
+- it is set aside before the burn's spend is sized, so a spend never uses HYPE the vault owes;
+- a burn that would spend less than the fees it pays doesn't run and pays nothing. Its readings wait for a burn worth
+  their fees, so a small vault burns again only once it holds enough;
+- a reading that no burn uses within the four windows that can use it is never paid;
+- the poster collects with the vault's `claim`. The vault never pays itself, the timelock, its token, its price source
+  or burner, the dead address or Multicall3; a fee owed to any of them stays in the burn;
+- fees an account leaves unclaimed for {P.feeExpiry} after its latest credit can be returned to the burn by anyone,
+  with the vault's `expire`. Each new credit restarts the {P.feeExpiry}, and a claim is never refused for age.
+
+## When a window has no burn
+
+A window passes without a burn when one of its grid prices is missing, when the pool's price is above the burn's limit,
+or when the spend would not cover the grid fees it owes. The HYPE stays in the vault for a later window, and nothing
+else can spend it.
+
+## Who sets the burner
+
+After the launch setup, the vault's price source, its burner and maxSpend are 72-hour timelock settings: the timelock
+names the contract that reads the floor, names the contract that makes the swap, and sets maxSpend, never above
+{P.burnCeiling}. It can't withdraw the vault's HYPE, change the grid fee or choose when a burn runs. See
+[What admins can do](/security/#what-admins-can-do).

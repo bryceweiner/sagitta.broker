@@ -1,0 +1,82 @@
+# /etc/systemd/system/sagitta-ely-signer-staging.service: the Elysium price signer for staging on Elysium's testnet
+# (chain 99801), on the API box beside sagitta-ely-box-staging.service (`infra/box/deploy.sh ely-signer-staging`), and
+# on the keeper box beside sagitta-ely-staging-keeper.service (`deploy.sh ely-signer-staging-keeper`) when staging runs
+# on both boxes: there the keeper box's is staging's primary and the API box's its standby, as mainnet's two signers are
+# (alone on the API box, it is staging's only signer). Each signs for its own box's staging keeper alone
+# (ELYSIUM_SIGNER_POSTERS). Mainnet's signers never sign for staging, nor these for mainnet: each has its own key, user,
+# socket and data. It is the only process
+# that loads its key, serves staging's keeper on a unix socket, recomputes every round it is asked for, and refuses stale
+# windows and disagreeing clocks (services/box/src/signer/main.ts); it prices staging from the same Solana mainnet sources.
+#
+# It runs as its own non-login user, `sagitta-ely-signer-staging`. The key is one secp256k1 key as hex, root 0600 at
+# /etc/sagitta-ely-signer-staging/signer.key, made on its box by `deploy.sh keys ely-signer-staging` (or
+# `keys ely-signer-staging-keeper`) and never printed;
+# systemd hands the service a private copy ($CREDENTIALS_DIRECTORY/signer.key) that only it can read. Without the key
+# the unit does not start; without its deployment (staging's ELYSIUM_SIGNER_SET, ELYSIUM_REGISTRY and ELYSIUM_FROM_BLOCK,
+# or the deployed 99801 record) or its poster it exits 78 and stays down.
+#
+# The socket is /run/sagitta-ely-signer-staging/signer.sock, mode 0660 in a 0750 directory of group
+# `sagitta-ely-signer-staging` (the user's own group, which deploy.sh creates): its box's staging keeper reaches it
+# through its unit's SupplementaryGroups (sagitta-ely-box-staging.service, sagitta-ely-staging-keeper.service). The
+# deploy script installs it; nothing else does.
+
+[Unit]
+Description=Sagitta Elysium price signer (testnet staging)
+Documentation=file:///opt/sagitta-ely-signer-staging/current/services/box/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=sagitta-ely-signer-staging
+Group=sagitta-ely-signer-staging
+# `infra/box/deploy.sh env ely-signer-staging` (or ely-signer-staging-keeper): BOX_NETWORK, the Elysium and Solana
+# upstreams, the relay's deployment, ELYSIUM_SIGNER_ROLE, ELYSIUM_SIGNER_POSTERS, ELYSIUM_SIGNER_SOCKET, JUPITER_API_KEY,
+# HELIUS_API_KEY, ELYSIUM_HC_PING_SIGNER and the alerts' settings; root 0600
+EnvironmentFile=/etc/sagitta-ely-signer-staging/signer.env
+LoadCredential=signer.key:/etc/sagitta-ely-signer-staging/signer.key
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+WorkingDirectory=/opt/sagitta-ely-signer-staging/current/services/box
+ExecStart=/usr/local/bin/bun --smol src/signer/main.ts
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# /run/sagitta-ely-signer-staging holds the socket (its group reaches it); /var/lib/sagitta-ely-signer-staging holds
+# signer.sqlite: the audit log of everything signed, the samples and the market list
+RuntimeDirectory=sagitta-ely-signer-staging
+RuntimeDirectoryMode=0750
+StateDirectory=sagitta-ely-signer-staging
+StateDirectoryMode=0750
+UMask=0077
+
+MemoryHigh=200M
+MemoryMax=300M
+LimitNOFILE=4096
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

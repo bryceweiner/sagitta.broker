@@ -1,0 +1,31 @@
+---
+// Replaces Starlight's Footer: Starlight's own (pagination and the rest), then a small row linking Privacy and Terms.
+// Every page renders it, the splash home page too, which has no sidebar.
+import Default from "@astrojs/starlight/components/Footer.astro";
+---
+
+<Default><slot /></Default>
+<nav class="policies" aria-label="Policies">
+  <a href="/privacy/">Privacy</a>
+  <a href="/terms/">Terms</a>
+</nav>
+
+<style>
+  .policies {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 1rem;
+    margin-top: 2rem;
+    font-family: var(--font-body);
+    font-size: var(--sl-text-xs);
+  }
+  .policies a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .policies a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+</style>

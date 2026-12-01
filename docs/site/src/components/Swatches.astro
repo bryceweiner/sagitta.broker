@@ -1,0 +1,72 @@
+---
+// The palette, rendered from @sagitta/tokens so the brand page can never drift from the tokens.
+// Every colour token gets a row, in the tokens' own order; a new token shows up without an edit here.
+import { color, kebab, type ColorToken } from "@sagitta/tokens";
+
+/** The use of each colour, as docs/brand/README.md describes it. */
+const uses: Partial<Record<ColorToken, string>> = {
+  base: "Page ground",
+  surface: "Panels",
+  elevated: "Raised panels, inputs",
+  overlay: "Hover and pressed grounds",
+  rule: "2px panel rules",
+  ruleBright: "Button and focus rules",
+  accent: "Copper: links, primary buttons, the mark",
+  accentHi: "Copper highlight",
+  accentShade: "Copper shade",
+  onAccent: "Text on copper",
+  accent2: "Lavender, the second accent",
+  up: "UP words and numbers",
+  down: "DOWN words and numbers",
+  warn: "Warnings: amber-gold, clear of the copper",
+  textPrimary: "Headings and body",
+  textSecondary: "Secondary copy and mono micro-labels",
+  textMuted: "Decorative only: rules, watermarks, disabled glyphs",
+  textMono: "Numbers, addresses",
+};
+
+const rows = (Object.keys(color) as ColorToken[]).map((token) => ({ token, hex: color[token], use: uses[token] ?? "" }));
+---
+
+<table class="swatches">
+  <thead>
+    <tr>
+      <th>Colour</th>
+      <th>Token</th>
+      <th>CSS</th>
+      <th>Hex</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(({ token, hex, use }) => (
+        <tr>
+          <td>
+            <span class="chip" style={{ background: hex }} />
+          </td>
+          <td>
+            <code>{token}</code>
+          </td>
+          <td>
+            <code>--color-{kebab(token)}</code>
+          </td>
+          <td>
+            <code>{hex}</code>
+          </td>
+          <td>{use}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .chip {
+    display: inline-block;
+    width: 2rem;
+    height: 1.25rem;
+    vertical-align: middle;
+    border: var(--rule) solid var(--color-rule-bright);
+  }
+</style>

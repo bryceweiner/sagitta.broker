@@ -1,0 +1,52 @@
+---
+// The Contracts page's table of the chain contracts Sagitta uses on Elysium, every address from
+// `@sagitta/config/elysium`, the one place Sagitta keeps Elysium's chain addresses: WHYPE, Montra's registry and the
+// Uniswap v4 PoolManager Montra uses, the Nitro precompile and the EIP-2935 history, Multicall3, CreateX and the Safe.
+import { ELYSIUM_INFRA, ELYSIUM_NITRO, ELYSIUM_TOKENS, MONTRA } from "@sagitta/config/elysium";
+import { explorerAddress } from "../lib/chain";
+
+const rows: [string, string, string][] = [
+  ["WHYPE", ELYSIUM_TOKENS.whype, "Wrapped HYPE; never a payee"],
+  ["Montra registry", MONTRA.registry, "Lists Montra's launch hook and the PoolManager its pools live in"],
+  [
+    "Uniswap v4 PoolManager",
+    MONTRA.poolManager,
+    "Holds $SAGITTA's Montra pool: the burn buys there, and its grid readings are proofs of this contract's storage",
+  ],
+  ["ArbSys precompile", ELYSIUM_NITRO.arbSys, "L2 block numbers and recent block hashes"],
+  [
+    "EIP-2935 block-hash history",
+    ELYSIUM_NITRO.blockHashHistory,
+    `The last ${ELYSIUM_NITRO.blockHashHistoryLength.toLocaleString("en-US")} L2 block hashes`,
+  ],
+  ["Multicall3", ELYSIUM_INFRA.multicall3, "Batched reads; never a payee"],
+  ["CreateX", ELYSIUM_INFRA.createX, "Deterministic deployments: every core address, the Market's facets included, is known before it is deployed"],
+  ["Safe 1.4.1 SafeL2", ELYSIUM_INFRA.safe.singletonL2v141, "The implementation behind the treasury Safe"],
+  ["Safe 1.4.1 proxy factory", ELYSIUM_INFRA.safe.proxyFactoryV141, "Creates the treasury Safe"],
+];
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Contract</th>
+      <th>Address</th>
+      <th>Used for</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(([name, address, use]) => (
+        <tr>
+          <td>{name}</td>
+          <td>
+            <a href={explorerAddress(address)}>
+              <code>{address}</code>
+            </a>
+          </td>
+          <td>{use}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

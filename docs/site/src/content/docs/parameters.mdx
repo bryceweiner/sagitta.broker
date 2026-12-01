@@ -1,0 +1,137 @@
+---
+title: Parameters
+description: Every number that defines a Sagitta market, which are fixed in the contracts, and which the timelock can change within bounds.
+---
+
+import { CHAINLINK_FEEDS } from "../../lib/feeds";
+import { P } from "../../lib/params";
+
+Most numbers are fixed in the contracts' code and can't change. The few the timelock can set are marked, with the
+bounds the contracts hold them to. A market's own redemption minimum, bounty cap and payout stipend are copied into it
+when it is listed, so a later change reaches only markets listed after it.
+
+## Markets
+
+| Parameter | Value |
+| --- | --- |
+| Chain | {P.chain}, chain ID {P.chainId}; everything settles in native {P.coin} |
+| Leverage | {P.leverage} on every market, fixed |
+| Pot caps | None |
+| Keep factor | The losing pot keeps 1.0001<sup>−100·\|Δ\|</sup>, Δ the move in ticks, rounded in favour of the losing pot ([details](/trading/pots/)) |
+| Fill rule | At the [first reading after the commit](/glossary/#first-reading): the first round observed more than {P.feedLag} after it ({P.poolLag} on a memecoin's pool feed), or on a Montra coin's market the pool's proven price at the end of the second after the commit's second ([details](/trading/delayed-nav/)) |
+| Cancel | None |
+| Readings | Each round of the market's relayed feed, once and in order ([details](/oracles/relayed-prices/)); on a Montra coin's market, proven prices of its pool ([details](/oracles/price-proofs/)) |
+| Markets per asset | Any number per stock token, per feed and per memecoin, across versions, each with its own seed and pots ([details](/markets/#several-markets-on-one-feed)) |
+| Chainlink feeds | Every crypto push feed Chainlink publishes on Solana, {CHAINLINK_FEEDS.length}, each relayed onto Elysium with its own decimals ([the list](/markets/chainlink/#all-feeds)); its feeds for stocks are not listed |
+| Side tokens | Plain ERC-20s with 18 decimals, at CREATE2 addresses set by the listing's salts (a later epoch's tokens at addresses fixed by the market, side and epoch) |
+| Epoch roll | Before a mint would take a side past 2<sup>127</sup> base units (about 1.7 × 10<sup>20</sup> tokens); old tokens convert at the ratio fixed at the roll ([details](/trading/epochs/)) |
+| NAV precision | 36 decimals in every view and event, so a pot with {P.coin} in it never reads 0 |
+| The Market's code | A fixed router and four fixed facets of one unchanged contract, each under Elysium's code-size limit ([details](/start/elysium/#the-markets-code)) |
+
+## Amounts
+
+| Parameter | Value |
+| --- | --- |
+| Minimum mint | {P.minMint}. Timelock, between {P.minMintLo} and {P.minMintHi}; the markets also refuse anything below {P.minMintFloor} |
+| Minimum redemption | Tokens worth {P.minRedeem} at the current NAV. Timelock, between {P.minRedeemLo} and {P.minRedeemHi}, per market at listing. None once a market is frozen |
+| Listing seed | {P.seed}, paid by the lister: {P.dust} in each pot, for good |
+| Dust | {P.dust}: a losing pot never pays below it, and an empty side's pot holds exactly that |
+| Virtual amounts in NAV | {P.virtualAssets} and {P.virtualShares} per side: NAV = (pot + {P.virtualAssets}) ÷ (supply + {P.virtualShares}) |
+| Live side | At least {P.minLive} in circulation. A reading pays only while both sides are live |
+
+## Timing
+
+| Parameter | Value |
+| --- | --- |
+| Silence freeze | {P.maxWait}: a market whose oldest waiting ticket has had no reading that long freezes at its current price |
+| Lag | {P.feedLag}: a ticket fills only at a round observed more than a minute after its commit. A memecoin's pool feed uses {P.poolLag} |
+| Post window | {P.postWindow}: a relayed feed takes a round only within a minute of its observation, and only after the feed's newest round |
+| Closure | A stock reading the price signers flag as the first after a closure pays its move but fills no waiting ticket. They flag an Ondo token's reading that comes more than {P.closureGap} after its previous price |
+| Step | {P.stepFactor}× ({P.stepTicks} ticks): on a round the price signers flag as a step, a move that large or larger applies but pays nothing. They flag a stock reading across a corporate action, and a copied Chainlink round whose move is its own: they saw every Chainlink round since the last copy, and none they left out moved the price. An unflagged round always pays its whole move |
+| Work per call | Up to {P.maxReadings} readings; up to {P.pokeTickets} tickets per `poke()` and {P.maxTickets} per `execute()` |
+
+## Relayed prices
+
+| Parameter | Value |
+| --- | --- |
+| Signers | Up to {P.maxSigners} keys on the signer set's list; the timelock adds them ([details](/oracles/relayed-prices/#who-signs)) |
+| Threshold | {P.threshold}: one signature is enough for a round. Timelock, between 1 and the number of signers |
+| Removal | The guardian or the sentinel removes a signer at once; only the timelock adds one back |
+| Sentinel | A key set at deployment and replaced only through the timelock, with exactly two powers: removing a price signer and pausing new mints |
+| Signer clock | The signer refuses to sign while Solana's newest block, Elysium's newest block and its own clock disagree by more than {P.clockGate} |
+| Record | Every round, with the price signers' keys that signed it, in [`GET /api/readings`](/api/#readings) |
+| Stock listing floor | Jupiter's price for a slot at most {P.listingFloorSlots} ({P.listingFloorTime}) behind Solana's newest, and at least {P.listingFloorUsd} of liquidity ([details](/markets/stock-tokens/#which-tokens-list)) |
+| Quick stop | A listed stock token sampled every {P.stockWatch} in its trading hours; {P.stockStrikes} failed samples in a row pause new mints on its markets |
+| Split mark | A split of {P.splitMin} or more applied by adjusting balances is flagged as a step ([details](/oracles/splits-and-dividends/#steps)) |
+
+## Memecoins
+
+| Parameter | Value |
+| --- | --- |
+| Launchpads | Pump.fun (Solana), Pons (Robinhood Chain) and Montra (Elysium), every market on Elysium ([details](/markets/memecoins/)) |
+| Price | In the coin's own quote: SOL, ETH or HYPE |
+| Pool reading | {P.poolMarks} marks {P.poolGrid} apart, *T* − 10, *T* − 5 and *T*, each the pool's price after the last final transaction at or before it; their geometric mean, with no flags ([details](/oracles/pool-readings/)) |
+| Pool lag | {P.poolLag}: a ticket committed at second *c* rides the round at the first multiple of {P.poolGrid} at or after *c* + {P.poolTargetPad} |
+| Robinhood Chain marks | Read from blocks at least {P.rhDepth} below the chain's head, and checked again once finalized |
+| Pool watchdog | Takes up pool rounds on a {P.poolWatchdogAdj} cycle |
+| A pool's age at its first round | At least {P.poolMinAge} |
+| Stems | A relayed coin's symbol's ASCII letters and digits, up to {P.stemMax}. Reserved: every stock ticker's, every Chainlink feed's key, and {P.houseStems} |
+| Montra coins | Stage 2 or above, quoted in native HYPE, the early-buy window over ([details](/markets/montra/)) |
+| Proof window | {P.proofWindow}: a Montra price is proven within it, or it is lost ([details](/oracles/price-proofs/#the-proof-window)) |
+| Forfeit | A ticket whose own price was lost gives up its proof fee and {P.forfeit} of its principal, to the burn |
+| Loss runs | Losses at most {P.lossGap} apart chain; a loss settled {P.maxWait} or more after its run began makes the freeze due |
+| Idle price | With no ticket waiting, a Montra market applies a proven price at most {P.idleAge} old |
+| Listing price | A Montra listing's first price may be up to {P.seedAge} old |
+| Small sides | On a Montra market, a side below {P.minLiveUnits} share units plays at reduced size ([details](/markets/montra/#small-sides-play-at-reduced-size)) |
+| Liquidity floor | None: each memecoin market shows its [manipulation cost](/markets/manipulation-cost/) |
+
+## HYPE in US dollars
+
+The site's dollar figures come from a relayed feed of its own, which no market reads ([details](/oracles/relayed-prices/#hype-in-us-dollars)).
+
+| Parameter | Value |
+| --- | --- |
+| Source | Hyperliquid's mid price for HYPE, from its free public API; the answer is the mid with {P.hypeUsdDecimals} decimals, rounded down |
+| Cross-check | The signer refuses while CoinGecko's price for HYPE, when it answers, differs by more than {P.hypeUsdCrossCheck} |
+| When a round posts | Once the mid has moved {P.hypeUsdDeviation} from the last posted price, or {P.hypeUsdHeartbeat} after the last round's observation |
+| Watchdog band | The high and low, widened by {P.hypeUsdCandleSlack}, of any Hyperliquid one-minute candle from {P.clockGate} before the round's observation to {P.hypeUsdWindowAfter} after it (two across a minute's end); a round outside all of them is checked again after {P.hypeUsdRecheck} |
+| Stale | `GET /api/price` answers no price once the newest round is more than {P.hypeUsdStale} old |
+
+## Fees and bounties
+
+| Parameter | Value |
+| --- | --- |
+| Mint fee | {P.fee} of the {P.coin} committed |
+| Redemption fee | {P.fee} of the {P.coin} paid out |
+| Fee split | {P.potsShare} pots, {P.burnShare} burn, {P.bountyShare} bounties |
+| Fee split, mint with a referrer | {P.potsShare} pots, {P.burnShareReferred} burn, {P.bountyShare} bounties, {P.referrerShare} referrer |
+| Funding rule | {P.fundingShare} of the pots' share goes to the other pot when it is the smaller one; on a Montra coin's market the share slides with the pots' ratio, reaching {P.fundingShare} once one pot is twice the other ([details](/trading/fees/#the-pots-the-funding-rule)) |
+| Proof fee | {P.proofFee} ({P.proofFeeWei}) per commit on a Montra coin's market, to whoever posts the price that fills it. Timelock, between {P.proofFeeLo} and {P.proofFeeHi}, per market at listing ([details](/trading/fees/#the-proof-fee)) |
+| Rounding | The fee rounds up; the burn, bounty and referrer shares round down; the pots take the rest |
+| Executor bounty | The ticket's bounty share, up to {P.bountyCap}. Timelock, at most {P.bountyCapMax}, per market at listing. The rest of the share goes to the burn |
+| Reading fee | None: the bounties pay for the rounds tickets wait on |
+| Payout gas | {P.pushStipend} for each payout or refund sent; a failed send is kept to claim. Timelock, between {P.pushStipendMin} and {P.pushStipendMax}, per market at listing |
+
+## Governance
+
+| Parameter | Value |
+| --- | --- |
+| Timelock delay | {P.minDelay}, on an OpenZeppelin TimelockController owned by a 1-of-1 Safe; it can't be lowered below {P.minDelay}. An operation can be executed for {P.grace} after its delay ends; after that it can only be cancelled, or scheduled again |
+| Guardian | Can pause new mints and tips, and remove a price signer, at once; only the timelock unpauses or adds a signer back |
+| What the timelock sets | The minimums, the bounty cap, the proof fee and the payout gas above. The feeds, and the feed owner every new feed must have. Pins and blocks of coins. The price signers and their threshold, the guardian and the sentinel. Unpausing, new versions, and sunsets of a version or a market. The burn vault's price source, burner and spending cap |
+| What nothing can touch | The {P.coin} in pots, waiting tickets, owed balances and accrued fees; a deployed contract's code; a committed ticket; a stored round |
+
+## The burn
+
+| Parameter | Value |
+| --- | --- |
+| Burn window | The first {P.burnOpen} of every {P.burnPeriod} ({P.burnPeriodS}), at most one burn per window |
+| Cooldown | {P.burnCooldown} between burns |
+| Spend | The smaller of {P.burnSpend} of the vault's free balance (what it doesn't owe) and maxSpend |
+| maxSpend | {P.launchMaxSpend} as the vault's bootstrap sets it, about {P.launchMaxSpendShare} of the {P.coin} depth a Montra pool opens with; then timelock, at most {P.burnCeiling}; kept at or below {P.burnDepth} of the pool's {P.coin} depth |
+| Grid spacing | {P.burnPeriodS}: a grid second is the last second before each window opens, and a burn needs {P.gridReadings} |
+| Grid fee | {P.gridFee} ({P.gridFeeWei}) per grid reading a burn uses, paid once, fixed when the vault is deployed, to whoever posted it, from the burn vault; the poster collects it with `claim(to)`. The timelock is never paid one. Fees left unclaimed for {P.feeExpiry} after the account's latest credit can be returned to the burn by anyone (`expire(account)`) |
+| Anchor slack | {P.anchorSlack} below the median of the three grid prices before the window's own |
+| Floor discount | {P.floorDiscount} below the price source's quote |
+| Burn minOut allowance | {P.allow}, besides the pool's buy fee |
+| Move cap | {P.moveBps} on the pool's square-root price, about {P.movePct} on the price |

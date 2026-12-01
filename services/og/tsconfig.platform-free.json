@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // The link-preview side (meta, query parsing, key resolution, formatting) is plain ES2022 with no ambient types, so a
+    // Cloudflare Pages Function, the Bun API and a later Expo app can all import it. Using Bun, Node or DOM
+    // globals in these files fails this check.
+    "types": []
+  },
+  "files": ["src/meta.ts", "src/query.ts", "src/resolve.ts", "src/format.ts", "src/text.ts", "src/cmap.ts", "src/image.ts", "src/types.ts"]
+}

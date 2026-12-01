@@ -1,0 +1,79 @@
+# /etc/systemd/system/sagitta-ely-signer.service: the Elysium price signer, on both boxes (plan, "Signers"): the keeper
+# box's is the primary (`infra/box/deploy.sh ely-signer`), the API box's a standby that signs only once a round has gone
+# unposted for its delay (`deploy.sh ely-signer-api`). It is the only process that loads the signer key, serves the
+# keepers on a unix socket, recomputes every round it is asked for, and refuses stale windows and disagreeing clocks
+# (services/box/src/signer/main.ts). Its Jupiter, Chainlink and HYPE samplers run in it too.
+#
+# It runs as its own non-login user, `sagitta-ely-signer`, which nothing else shares: no other process can read its
+# environment or its key. The key is one secp256k1 key as hex (0x optional), root 0600 at
+# /etc/sagitta-ely-signer/signer.key, made on the box by `deploy.sh keys ely-signer` (or ely-signer-api) and never
+# printed; systemd hands the service a private copy ($CREDENTIALS_DIRECTORY/signer.key) that only it can read. Without
+# the key the unit does not start; without its deployment (ELYSIUM_SIGNER_SET, ELYSIUM_REGISTRY, ELYSIUM_FROM_BLOCK, or a
+# deployed record) or its posters (ELYSIUM_SIGNER_POSTERS, its own box's keeper) it exits 78 and stays down.
+#
+# The socket is /run/sagitta-ely-signer/signer.sock, mode 0660 in a 0750 directory of group `sagitta-ely-signer` (the
+# user's own group, which deploy.sh creates): the box's keeper reaches it by having that group in its unit
+# (SupplementaryGroups=sagitta-ely-signer in sagitta-ely-box.service and sagitta-ely-keeper.service), and the keeper
+# box's unit also loads the sentinel's key (LoadCredential=sentinel.key). The deploy script installs it; nothing else
+# does.
+
+[Unit]
+Description=Sagitta Elysium price signer
+Documentation=file:///opt/sagitta-ely-signer/current/services/box/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=sagitta-ely-signer
+Group=sagitta-ely-signer
+# `infra/box/deploy.sh env ely-signer` (or ely-signer-api): BOX_NETWORK, the Elysium and Solana upstreams, the relay's
+# deployment, ELYSIUM_SIGNER_ROLE, ELYSIUM_SIGNER_POSTERS, ELYSIUM_SIGNER_SOCKET, JUPITER_API_KEY, HELIUS_API_KEY,
+# ELYSIUM_HC_PING_SIGNER and the alerts' settings; root 0600
+EnvironmentFile=/etc/sagitta-ely-signer/signer.env
+LoadCredential=signer.key:/etc/sagitta-ely-signer/signer.key
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+WorkingDirectory=/opt/sagitta-ely-signer/current/services/box
+ExecStart=/usr/local/bin/bun --smol src/signer/main.ts
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# /run/sagitta-ely-signer holds the socket (its group reaches it); /var/lib/sagitta-ely-signer holds signer.sqlite: the
+# audit log of everything signed, the samples and the market list
+RuntimeDirectory=sagitta-ely-signer
+RuntimeDirectoryMode=0750
+StateDirectory=sagitta-ely-signer
+StateDirectoryMode=0750
+UMask=0077
+
+MemoryHigh=200M
+MemoryMax=300M
+LimitNOFILE=4096
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

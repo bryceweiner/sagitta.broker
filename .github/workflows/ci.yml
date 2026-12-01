@@ -1,0 +1,310 @@
+# Sagitta CI. Each job runs only when its area changes: the `changes` job decides, with
+# .github/scripts/changes.sh. Versions are pinned below and match the Mac. Deep fuzzing, FORK=1 suites and
+# Playwright stay on the Mac. See .github/workflows/README.md.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A newer push to a pull request cancels that pull request's run, since the new run diffs the whole pull request.
+# Pushes to main never cancel or replace each other: each push's run checks only the files that push changed, so
+# each push gets a group of its own. (GitHub replaces a pending run in a shared group even without cancel-in-progress.)
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail
+
+env:
+  BUN_VERSION: 1.4.4
+  FOUNDRY_VERSION: v1.5.1
+  # sha512 of @foundry-rs/forge-linux-amd64 at FOUNDRY_VERSION on npm (Foundry's own build: foundry-rs/foundry
+  # .github/workflows/npm.yml, with npm provenance). Change both together:
+  #   curl -sL https://registry.npmjs.org/@foundry-rs/forge-linux-amd64/-/forge-linux-amd64-<version>.tgz | sha512sum
+  FORGE_SHA512: 96aea1a2efe6d4f0e8255179b777f17f0269fc9d07e10a0a13b5c1fdfcfaecf656f354e1b2dc89c063d14bfe22d2c2b0560b4149d7a01847004fc8a4f4a6af2a
+  SOLC_VERSION: 0.8.37 # must equal solc_version in contracts/foundry.toml (the slither job checks)
+  SLITHER_VERSION: 0.11.5
+  CRYTIC_COMPILE_VERSION: 0.3.11 # Slither's compile driver, as on the Mac
+
+jobs:
+  changes:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      contracts: ${{ steps.areas.outputs.contracts }}
+      typescript: ${{ steps.areas.outputs.typescript }}
+      app: ${{ steps.areas.outputs.app }}
+      docs: ${{ steps.areas.outputs.docs }}
+      ci: ${{ steps.areas.outputs.ci }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # a push's `before` commit and a pull request's merge base
+          filter: blob:none # commits and trees only; the diff never reads file contents
+          persist-credentials: false
+      - id: areas
+        run: bash .github/scripts/changes.sh
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          GIT_NO_LAZY_FETCH: "1" # a missing commit means "run everything", never a fetch
+
+  contracts:
+    needs: changes
+    if: needs.changes.outputs.contracts == 'true'
+    # Not ubuntu-slim: after P1 merged, forge test took about 14 minutes on its single vCPU (55 s on the Mac), and
+    # the push to main ran past slim's 15-minute cap and was cancelled (run 42164366914).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: contracts
+    env:
+      FOUNDRY_PROFILE: ci # ~1,000 fuzz runs, and the fmt ignore list
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # forge comes from npm, not GitHub release downloads: on 2026-11-08 those returned 504s for hours, and
+      # foundry-toolchain (through foundryup) could not install. The tarball is pinned by FORGE_SHA512 above.
+      - name: Install forge
+        working-directory: .
+        run: |
+          url="https://registry.npmjs.org/@foundry-rs/forge-linux-amd64/-/forge-linux-amd64-${FOUNDRY_VERSION#v}.tgz"
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/forge.tgz" "$url"
+          echo "$FORGE_SHA512  $RUNNER_TEMP/forge.tgz" | sha512sum -c -
+          tar -xzf "$RUNNER_TEMP/forge.tgz" -C "$RUNNER_TEMP" package/bin/forge
+          install -D -m 0755 "$RUNNER_TEMP/package/bin/forge" "$HOME/.foundry/bin/forge"
+          echo "$HOME/.foundry/bin" >> "$GITHUB_PATH"
+          "$HOME/.foundry/bin/forge" --version
+      - name: Install Solidity dependencies
+        run: |
+          forge --version
+          forge soldeer install
+      # Bun for the SDK's ABI drift check below; that script needs no `bun install`.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: forge fmt --check
+      # Sizes what gets deployed (src/ only) against Elysium's caps, the standard 24,576 B runtime (EIP-170) and
+      # 49,152 B initcode (EIP-3860), and holds each of the Market's four facets 1,024 B under the runtime cap. Test
+      # harnesses and mocks are not sized.
+      - run: bash ../.github/scripts/sizes.sh
+      # packages/sdk/src/abi must be what this build generates (packages/sdk/scripts/gen-abis.ts reads the out/ the
+      # size step just built). changes.sh runs this job for those files too, so a hand edit cannot slip past.
+      - run: bun ../packages/sdk/scripts/gen-abis.ts --check
+      # The Market's facets run on one storage, each clone's: MarketCore, every facet and test/utils/MarketMonolith.sol
+      # must lay it out alike, and the router must declare none (layouts.sh, layouts.test.ts; forge inspect).
+      - run: bash ../.github/scripts/layouts.sh
+      # Fails on any solc warning in src/, test/ or script/. solc reports at most 256 warnings and solady's deprecated
+      # memory-safe-assembly comments fill them in every build of this tree, so the check builds a throwaway copy
+      # with that comment deleted from dependencies/ (warnings.sh, warnings.test.ts). It builds in its own directory,
+      # so it leaves the lint cache below alone.
+      - run: bash ../.github/scripts/warnings.sh
+      - run: forge test -vvv
+      # Keep this step last: after an edit, Foundry 1.5.1's lint leaves a cache that makes the next `forge test` skip
+      # suites (contracts/test/README.md). It fails on warning-level lints (e.g. incorrect-shift,
+      # divide-before-multiply, unsafe-typecast) in our own code; gas and info lints are notes and pass. It cannot see
+      # solc warnings past solc's 256-warning cap, which solady fills: the warnings.sh step above covers those.
+      - run: forge lint -D warnings
+
+  slither:
+    needs: changes
+    if: needs.changes.outputs.contracts == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # forge comes from npm, not GitHub release downloads: on 2026-11-08 those returned 504s for hours, and
+      # foundry-toolchain (through foundryup) could not install. The tarball is pinned by FORGE_SHA512 above.
+      - name: Install forge
+        working-directory: .
+        run: |
+          url="https://registry.npmjs.org/@foundry-rs/forge-linux-amd64/-/forge-linux-amd64-${FOUNDRY_VERSION#v}.tgz"
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/forge.tgz" "$url"
+          echo "$FORGE_SHA512  $RUNNER_TEMP/forge.tgz" | sha512sum -c -
+          tar -xzf "$RUNNER_TEMP/forge.tgz" -C "$RUNNER_TEMP" package/bin/forge
+          install -D -m 0755 "$RUNNER_TEMP/package/bin/forge" "$HOME/.foundry/bin/forge"
+          echo "$HOME/.foundry/bin" >> "$GITHUB_PATH"
+          "$HOME/.foundry/bin/forge" --version
+      - name: Install Solidity dependencies
+        run: forge soldeer install
+      - name: Check the solc pin
+        # Slither analyses what forge compiles, and forge compiles with foundry.toml's solc_version.
+        run: |
+          pinned=$(forge config --json | jq -r .solc)
+          if [ "$pinned" != "$SOLC_VERSION" ]; then
+            echo "::error file=contracts/foundry.toml::solc_version is $pinned but ci.yml pins SOLC_VERSION=$SOLC_VERSION. Change both together."
+            exit 1
+          fi
+      - name: Install Slither
+        run: |
+          python3 -m venv "$RUNNER_TEMP/slither"
+          "$RUNNER_TEMP/slither/bin/pip" install --quiet --disable-pip-version-check \
+            "slither-analyzer==$SLITHER_VERSION" "crytic-compile==$CRYTIC_COMPILE_VERSION"
+          echo "$RUNNER_TEMP/slither/bin" >> "$GITHUB_PATH"
+      - name: Slither (fails on high-impact findings)
+        # weak-prng is excluded (owner approved, 2026-11-08): its only matches are BurnVault's burn windows
+        # (block.timestamp % BURN_PERIOD), which are schedule arithmetic, not randomness. No contract draws randomness
+        # on chain. Keep package.json's contracts:slither in step.
+        run: |
+          slither --version
+          slither . --fail-high --exclude-dependencies --filter-paths dependencies/ --exclude weak-prng
+
+  typescript:
+    needs: changes
+    if: needs.changes.outputs.typescript == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: bun run check:workspaces
+      - run: bun run typecheck
+      - run: bun run test
+
+  # The local-node checks the typescript job skips (it has no Foundry): services/box's, which need forge's build and
+  # anvil (a signed round lands on a RelayedFeed; the relay milestone's done-when, a ticket filling on the whole Elysium
+  # deploy: StagingDeploy's two passes on anvil as chain 99801, the first round, a listing and a commit, then the box's
+  # relay and execute; and the listings milestone's, the readings ledger matching the chain), the SDK's push probe on a
+  # real EVM (anvil), and the staging tools' keystore and Safe-signature checks (cast). ELYSIUM_LOCAL_NODE=1 turns every
+  # skip for a missing anvil, cast or artifact into a failure.
+  local-node:
+    needs: changes
+    if: needs.changes.outputs.contracts == 'true' || needs.changes.outputs.typescript == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # forge, anvil and cast from npm, each tarball pinned by its sha512 (anvil's and cast's: npm's dist.integrity for
+      # @foundry-rs/<tool>-linux-amd64 at FOUNDRY_VERSION, the same Foundry build as forge's)
+      - name: Install forge, anvil and cast
+        env:
+          ANVIL_SHA512: d7b010380716d7f88b43d6dab684d634c0e9ea1702be1e6b1f47f97e4133bec8afe744aae90e23cb2181df46047509c716492699034ab19cff475461bb2c4992
+          CAST_SHA512: 5798d1ed5252359e6da69dbda32a7678954a62b05837e63f4a394faf053caec5d2b2a0ed9214089cc3c0d15db17076720517b90d17cd6895035c05d02de03fd0
+        run: |
+          for tool in forge anvil cast; do
+            url="https://registry.npmjs.org/@foundry-rs/${tool}-linux-amd64/-/${tool}-linux-amd64-${FOUNDRY_VERSION#v}.tgz"
+            curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/$tool.tgz" "$url"
+          done
+          echo "$FORGE_SHA512  $RUNNER_TEMP/forge.tgz" | sha512sum -c -
+          echo "$ANVIL_SHA512  $RUNNER_TEMP/anvil.tgz" | sha512sum -c -
+          echo "$CAST_SHA512  $RUNNER_TEMP/cast.tgz" | sha512sum -c -
+          for tool in forge anvil cast; do
+            mkdir -p "$RUNNER_TEMP/$tool"
+            tar -xzf "$RUNNER_TEMP/$tool.tgz" -C "$RUNNER_TEMP/$tool" "package/bin/$tool"
+            install -D -m 0755 "$RUNNER_TEMP/$tool/package/bin/$tool" "$HOME/.foundry/bin/$tool"
+          done
+          echo "$HOME/.foundry/bin" >> "$GITHUB_PATH"
+          "$HOME/.foundry/bin/forge" --version
+          "$HOME/.foundry/bin/anvil" --version
+          "$HOME/.foundry/bin/cast" --version
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      # src/ and script/ only: the deploy script and the contracts it deploys (the tests' own suites are the contracts job's)
+      - name: Build the contracts
+        working-directory: contracts
+        run: |
+          forge soldeer install
+          forge build --skip test
+      - name: The box's local-node tests
+        working-directory: services/box
+        env:
+          ELYSIUM_LOCAL_NODE: "1"
+        run: bun test test/relay-anvil.test.ts test/relay-fill-anvil.test.ts test/readings-anvil.test.ts --timeout 300000
+      - name: The SDK's push probe on anvil
+        working-directory: packages/sdk
+        env:
+          ELYSIUM_LOCAL_NODE: "1"
+        run: bun test src/push-probe.test.ts --timeout 120000
+      - name: The staging tools' keystore and Safe-signature checks (cast)
+        working-directory: scripts
+        env:
+          ELYSIUM_LOCAL_NODE: "1"
+        run: bun test staging/keys.test.ts staging/safe.test.ts --timeout 120000
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.app == 'true' || needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      # A directory with a bun.lock of its own is not a root workspace, so it installs separately.
+      - name: Build app/
+        if: needs.changes.outputs.app == 'true'
+        working-directory: app
+        run: |
+          if [ -f bun.lock ]; then bun install --frozen-lockfile; fi
+          # A production build needs the complete Elysium mainnet record, which the launch deploy writes. Until then CI
+          # compiles the production bundle as a preview (marked, so check-build would refuse to ship it).
+          if grep -q '"status": *"pending"' ../packages/config/src/deployments/99901.json; then
+            SAGITTA_ALLOW_PENDING_MAINNET=1 bun run build:preview
+          else
+            bun run build
+          fi
+          # The staging build needs the Elysium testnet record, which the staging deploy writes; until then there is none.
+          if grep -q '"status": *"pending"' ../packages/config/src/deployments/99801.json; then
+            echo "staging build skipped: packages/config/src/deployments/99801.json is pending"
+          else
+            bun run build:staging
+          fi
+      - name: Build docs/site/
+        if: needs.changes.outputs.docs == 'true'
+        working-directory: docs/site
+        run: |
+          if [ -f bun.lock ]; then bun install --frozen-lockfile; fi
+          bun run build
+
+  # Lints the workflows (actionlint, which runs the image's shellcheck over each `run:` block) and the
+  # shell scripts behind them and the deploy scripts, whenever .github/, scripts/hooks/ or infra/ changes.
+  ci-lint:
+    needs: changes
+    if: needs.changes.outputs.ci == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    env:
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 # linux_amd64 tarball
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        run: |
+          tarball="$RUNNER_TEMP/actionlint.tar.gz"
+          curl -sSLf -o "$tarball" \
+            "https://github.com/rhysd/actionlint/releases/download/v$ACTIONLINT_VERSION/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "$ACTIONLINT_SHA256  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      - name: shellcheck
+        run: shellcheck --version && shellcheck .github/scripts/*.sh scripts/hooks/pre-push scripts/hooks/install.sh infra/box/deploy.sh infra/pages/deploy.sh

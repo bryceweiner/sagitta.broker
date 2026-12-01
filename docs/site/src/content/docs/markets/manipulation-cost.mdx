@@ -1,0 +1,46 @@
+---
+title: Manipulation cost
+description: What it takes to move a memecoin pool's price by 1%, shown on every memecoin market in place of a liquidity floor.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { P } from "../../../lib/params";
+
+Every memecoin market shows its pool's **manipulation cost**: what it takes, in the pool's own quote (SOL, ETH or
+HYPE), to move the pool's price by 1%. Memecoin markets have no liquidity floor and no cap tied to depth, so this is how
+Sagitta shows a pool's depth: a number rather than a warning flag.
+
+## How to read it
+
+The smaller the number, the cheaper it is to move the price that the market follows. A pool that moves 1% for an
+ordinary trade can swing a reading with that trade, and at {P.leverage} a 1% reading moves about 63% of the losing pot.
+A pool that takes a large position for the same 1% behaves much more like {P.leverage} on the coin itself.
+
+When a coin has several markets, they all follow the same pool, so one push moves every one of them, each paying from
+its own pots.
+
+## What a push has to do
+
+- **Pump.fun and Pons coins.** A [pool reading](/oracles/pool-readings/) is the mean of {P.poolMarks} marks
+  {P.poolGrid} apart, so a push moves a whole reading only if it stands across all three: for {P.poolHold}. A push that
+  stands across one mark moves a third of the reading, and one undone before a mark moves none of it.
+- **Montra coins.** A [price proof](/oracles/price-proofs/) reads the pool at the end of a second, so a push moves a
+  ticket's price only if it stands across the end of that second. The figure counts the pool's whole buy fee, which a
+  push up pays on top of its price impact.
+
+Treat the figure as an estimate, never as a floor: liquidity can be added or removed between readings, and a move that
+crosses into thinner liquidity costs less.
+
+## What it does not measure
+
+- **What a push costs the pusher.** Moving the price is a trade, not a payment: a pusher who buys and later sells back
+  gets most of it back, minus the pool's fee each way and whatever the price does against them while they hold.
+- **Tomorrow's depth.** Liquidity providers add and remove liquidity at any time. The number describes the pool as it
+  has been, not as it will be.
+
+Stock and Chainlink markets show no manipulation cost: a push on a memecoin's pool never moves them.
+
+<Aside type="tip" title="Read the pool before the side">
+  Check the manipulation cost before you size a position on a memecoin market. Where it is small, assume someone can
+  and will move the price, in either direction.
+</Aside>

@@ -1,0 +1,50 @@
+---
+title: Oracles
+description: Where a market's price readings come from, and the one rule they all follow.
+sidebar:
+  label: Overview
+---
+
+import { P } from "../../../lib/params";
+
+A Sagitta market only moves on a price reading. Elysium has no price oracle of its own, so nearly every market reads a
+**relayed feed**: rounds of a price observed on another chain, signed by Sagitta's price signers and posted on
+Elysium. Every relayed round is listed with the keys that signed it by [`GET /api/readings`](/api/#readings). A Montra
+coin's market reads its own pool on Elysium instead, through price proofs anyone can post.
+
+| Market | Source | Page |
+| --- | --- | --- |
+| Stock | The token's price on Jupiter at a stated Solana slot | [Relayed prices](/oracles/relayed-prices/#stock-readings) |
+| Chainlink | A copy of a round of the asset's Chainlink feed on Solana, made when a market needs one | [Chainlink rounds](/oracles/chainlink-rounds/) |
+| Pump.fun and Pons coins | The geometric mean of the coin's pool price at three marks five seconds apart, from Solana's or Robinhood Chain's final history | [Pool readings](/oracles/pool-readings/) |
+| Montra coins | A proof of the coin's pool state on Elysium at the end of a past second | [Price proofs](/oracles/price-proofs/) |
+
+Every relayed market reads its feed the same way, one round at a time and in order, and every ticket fills by the same
+rule: at the [first reading after its commit](/glossary/#first-reading), the first round observed more than
+{P.feedLag} after it, or {P.poolLag} on a memecoin's pool feed. A Montra ticket fills at the pool's proven price at the
+end of the second after its commit's second. Who signs a round, and the rules a feed holds every round to, are on
+[Relayed prices](/oracles/relayed-prices/).
+
+One more relayed feed prices nothing: HYPE in US dollars, posted from Hyperliquid's mid price for the site's dollar
+figures. No market reads it (see [HYPE in US dollars](/oracles/relayed-prices/#hype-in-us-dollars)).
+
+## Rule zero
+
+**No market price ever comes from a live read**: a pool's current price, its reserves or balances, or an oracle's
+answer taken at the moment of a trade.
+
+Anything read live can be set by an earlier step of the same transaction: push the pool, read it, pay out, push it
+back. A contract that samples the current price sees one instant, and whoever sends the transaction owns that instant.
+The safe source is one fixed before the transaction began: a round the price signers have already signed and stored,
+of a price observed before it landed, or a proven price of a pool at a past second. A pool reading reads only the
+origin chain's final history, never its live state. Montra coins' markets and the burn's price floor read proven prices
+of their pools at past seconds, and a live value may only make one of the burn's bounds more conservative (see
+[The burn](/markets/sagitta/#the-price-floor)).
+
+## More
+
+- [Splits and dividends](/oracles/splits-and-dividends/): how a stock token's price per base unit carries through its
+  issuer's corporate actions, and what a step is.
+- [Why held pushes count](/oracles/held-pushes/): which pushes on a memecoin's pool reach a reading, and why.
+- [Weekends and market hours](/markets/weekends/): when stock tokens pause, and what the first reading after a closure
+  does.

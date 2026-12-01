@@ -1,0 +1,8 @@
+{
+  "name": "@sagitta/pages-deploy",
+  "private": true,
+  "description": "Wrangler, pinned, for infra/pages/deploy.sh. Not a root workspace: it has its own bun.lock and installs only when a deploy runs.",
+  "devDependencies": {
+    "wrangler": "4.151.3"
+  }
+}

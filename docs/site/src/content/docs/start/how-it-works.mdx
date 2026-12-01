@@ -1,0 +1,62 @@
+---
+title: How it works
+description: Sagitta's markets in one minute, then a trade from commit to exit.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { P } from "../../../lib/params";
+
+## In one minute
+
+Every market follows one price: a tokenized stock such as TSLAx, or a crypto feed such as SOL/USD. It holds two pots
+against that price, UP and DOWN, and each pot has a token of its own. At each new reading the move is scaled by **100**
+and settled between the pots, so the side that called it wrong pays the side that called it right. Against you, a 0.1%
+move takes roughly 9.5% of your pot, a 1% move roughly 63% and a 3% move roughly 95%.
+
+A token is a share of its pot, so yours gain and lose with it. **Nothing liquidates** and no balance can fall below
+zero. Still, 100× means 100×, and a stock token can move 1% between two readings, so choose your size with that in
+mind.
+
+To get in, you mint UP or DOWN at that side's NAV; to get out, you redeem at NAV. Each costs {P.fee}. Both fill at the
+[first reading after your commit](/glossary/#first-reading), priced from data observed after the commit, so no fill
+happens at a price anyone has already seen.
+
+## A trade, start to finish
+
+1. **Choose a market and take aim.** UP if you expect the price to rise, DOWN if you expect it to fall.
+2. **Commit a mint.** Your HYPE goes to the market and waits there, in neither pot, until the first reading after your
+   commit.
+3. **That reading fills it.** The pots settle the reading's move first. Your HYPE, less the {P.fee} fee, then buys side
+   tokens at the side's NAV as it stands after that move.
+4. **Hold.** Each later reading shifts HYPE between the pots, and your tokens follow your side's pot.
+5. **Commit a redemption.** Your side tokens go back to the market. The first reading after that commit settles its
+   move, then pays your tokens out in HYPE at NAV, less {P.fee}.
+
+Applying readings and filling tickets is open to anyone, and keepers do it for a bounty, so you don't need to come
+back for a ticket to fill. Whoever does it, and whenever, the fill price is the same. A committed ticket can't be
+cancelled: it fills, or, in the few cases on [Refunds](/trading/refunds/), it is refunded.
+
+## Know where the price comes from
+
+Nearly every price is a relayed price: observed on another chain, signed by Sagitta's price signers and posted on
+Elysium, where the market's feed holds each round to fixed rules (see [Relayed prices](/oracles/relayed-prices/)).
+Every posted round is listed with its signers by [`GET /api/readings`](/api/#readings). A Montra coin's price is proven
+from its own pool on Elysium instead (see [Price proofs](/oracles/price-proofs/)).
+
+- **A stock token** moves with its own trading, as Jupiter reports it. Ondo's tokens pause over weekends and US
+  holidays, and the first reading after a closure pays the whole gap at once (see
+  [Weekends and market hours](/markets/weekends/)).
+- **A Chainlink market** moves when Chainlink publishes a new round of its feed on Solana, every day of the week.
+- **A memecoin market** moves with the coin's own pool, in the coin's own quote: SOL, ETH or HYPE. Anyone with size
+  can push a thin pool, so each memecoin market shows its [manipulation cost](/markets/manipulation-cost/) (see
+  [Memecoin markets](/markets/memecoins/)).
+- **Readings come on demand.** A round is posted when a ticket waits for one, not on a schedule, so after a quiet
+  stretch the first reading carries every move since the last one.
+
+A token or a feed can carry several markets, each with pots of its own.
+
+<Aside type="caution" title="At 100×">
+  A reading pays out of the losing pot in proportion to the move, so a 3% move takes about 95% of the losing pot and a
+  5% move over 99%. Your loss is bounded by what you put in, and a side that has lost most of its pot can win it back,
+  but expect large swings on every market.
+</Aside>

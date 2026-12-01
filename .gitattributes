@@ -1,0 +1,40 @@
+# Lockfiles are generated: never merge them as text. A collision becomes a conflict to resolve
+# by re-running `bun install`, instead of a silently corrupted file (see PR #5).
+bun.lock merge=binary linguist-generated=true
+
+# The public repository is the code and the public docs only. Everything else is export-ignored: `git archive` leaves out
+# every path marked export-ignore, and the public repository's tree is built from that archive, which is scanned before it
+# is pushed, never from a commit's own tree, which still holds them. A later `-export-ignore` keeps a path an earlier
+# pattern would leave out.
+CLAUDE.md export-ignore
+.claude export-ignore
+audit-*.md export-ignore
+*-checklist.md export-ignore
+# docs/: only the docs site's source and the brand kit (its files and the tools that render them) ship
+docs/* export-ignore
+docs/site -export-ignore
+docs/brand -export-ignore
+docs/brand/README.md export-ignore
+docs/brand/logo-reference.webp export-ignore binary
+# the backtest's outputs, and the copy guard's fingerprint fixtures
+backtest/out export-ignore
+packages/copy/fixtures export-ignore
+# the script that fingerprints the reference text for those fixtures: it reads a checkout of it by path
+scripts/copy export-ignore
+# developer notes: every README except the repository's own and the CLI's public guide (served on the site)
+.github/workflows/README.md export-ignore
+app/README.md export-ignore
+contracts/README.md export-ignore
+contracts/test/README.md export-ignore
+infra/box/README.md export-ignore
+infra/pages/README.md export-ignore
+packages/api-types/README.md export-ignore
+packages/config/README.md export-ignore
+packages/copy/README.md export-ignore
+packages/sdk/README.md export-ignore
+scripts/hooks/README.md export-ignore
+services/box/README.md export-ignore
+services/indexer/README.md export-ignore
+services/og/README.md export-ignore
+services/og/fonts/README.md export-ignore
+docs/site/README.md export-ignore

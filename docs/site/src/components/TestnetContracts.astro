@@ -1,0 +1,49 @@
+---
+// The Contracts page's testnet section, in the staging build only (src/lib/build-mode.ts): what Elysium's testnet has
+// at the addresses Sagitta uses, from `@sagitta/config/elysium-testnet` (which only this component and ChainTable.astro
+// import): its own WHYPE, and Multicall3, CreateX and the EIP-2935 history at their mainnet addresses. The published
+// site names no testnet.
+import { ELYSIUM_TESTNET, ELYSIUM_TESTNET_CONTRACTS } from "@sagitta/config/elysium-testnet";
+import { buildMode } from "../lib/build-mode";
+
+const staging = buildMode(import.meta.env.MODE) === "staging";
+const rows: [string, string][] = [
+  ["WHYPE", ELYSIUM_TESTNET_CONTRACTS.whype],
+  ["Multicall3", ELYSIUM_TESTNET_CONTRACTS.multicall3],
+  ["CreateX", ELYSIUM_TESTNET_CONTRACTS.createX],
+  ["EIP-2935 block-hash history", ELYSIUM_TESTNET_CONTRACTS.blockHashHistory],
+];
+---
+
+{
+  staging && (
+    <>
+      <h2 id="testnet">Testnet</h2>
+      <p>
+        The staging deployment runs on {ELYSIUM_TESTNET.name} (chain <code>{ELYSIUM_TESTNET.id}</code>). It relays the
+        same prices as mainnet. The testnet has no Safe 1.4.1 and no Montra, so the Safe flow and the burn are rehearsed
+        on a fork of mainnet instead. Its addresses are listed here once it is deployed. What the testnet already has:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Contract</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, address]) => (
+            <tr>
+              <td>{name}</td>
+              <td>
+                <a href={`${ELYSIUM_TESTNET.explorer}/address/${address}`}>
+                  <code>{address}</code>
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}

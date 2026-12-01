@@ -1,0 +1,15 @@
+# Cloudflare Pages response headers for docs.sagitta.broker.
+# Pages are HTML that changes with each release, so the edge keeps them five minutes and browsers revalidate; a removed
+# page never lingers at the edge for days. Only the hashed build assets are cached for long (scripts/check-shipping.ts
+# checks both).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
+
+# Hashed build assets never change under the same name.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

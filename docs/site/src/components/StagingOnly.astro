@@ -1,0 +1,9 @@
+---
+// Renders its content in the staging build only (src/lib/build-mode.ts). In production the content is never
+// rendered, so it never reaches dist/: a page can name the testnet inside <StagingOnly> and nowhere else.
+import { buildMode } from "../lib/build-mode";
+
+const staging = buildMode(import.meta.env.MODE) === "staging";
+---
+
+{staging && <slot />}

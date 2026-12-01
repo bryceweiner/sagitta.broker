@@ -1,0 +1,13 @@
+{
+  "balanceOf": "8119",
+  "burn_allOfCustody": "19955",
+  "burn_partOfCustody": "19955",
+  "clone": "48077",
+  "initialize": "77021",
+  "marketPull": "37188",
+  "mint_existingHolder": "20043",
+  "mint_newHolder": "54243",
+  "permit": "58300",
+  "transferFrom": "23315",
+  "transfer_newHolder": "35095"
+}

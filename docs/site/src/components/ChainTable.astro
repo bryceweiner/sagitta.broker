@@ -1,0 +1,66 @@
+---
+// The network table on the Elysium page: mainnet, plus a testnet column in the staging build only
+// (src/lib/build-mode.ts), so the published site names no testnet. The testnet's facts come from
+// `@sagitta/config/elysium-testnet`, which only this component and TestnetContracts.astro import.
+import { ELYSIUM_TESTNET } from "@sagitta/config/elysium-testnet";
+import { buildMode } from "../lib/build-mode";
+import { bareUrl, ELYSIUM } from "../lib/chain";
+
+const staging = buildMode(import.meta.env.MODE) === "staging";
+const testnetCoin = ELYSIUM_TESTNET.nativeCurrency.symbol;
+const networks = staging
+  ? [
+      { label: "Mainnet", ...ELYSIUM, gas: ELYSIUM.coin },
+      { label: "Testnet", ...ELYSIUM_TESTNET, gas: `testnet ${testnetCoin}` },
+    ]
+  : [{ label: "Value", ...ELYSIUM, gas: ELYSIUM.coin }];
+---
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      {networks.map((n) => <th>{n.label}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name</td>
+      {networks.map((n) => <td>{n.name}</td>)}
+    </tr>
+    <tr>
+      <td>Chain ID</td>
+      {
+        networks.map((n) => (
+          <td>
+            <code>{n.id}</code>
+          </td>
+        ))
+      }
+    </tr>
+    <tr>
+      <td>Public RPC</td>
+      {
+        networks.map((n) => (
+          <td>
+            <code>{n.publicRpc}</code>
+          </td>
+        ))
+      }
+    </tr>
+    <tr>
+      <td>Explorer</td>
+      {
+        networks.map((n) => (
+          <td>
+            <a href={n.explorer}>{bareUrl(n.explorer)}</a>
+          </td>
+        ))
+      }
+    </tr>
+    <tr>
+      <td>Gas and settlement</td>
+      {networks.map((n) => <td>{n.gas}</td>)}
+    </tr>
+  </tbody>
+</table>

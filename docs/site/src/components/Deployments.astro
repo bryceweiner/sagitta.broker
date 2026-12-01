@@ -1,0 +1,104 @@
+---
+// The Contracts page's Deployments section: Sagitta's mainnet contracts on Elysium, rendered from the mainnet record in
+// packages/config (src/lib/deployments.ts). Every contract's name and role is always listed; each address shows "—"
+// until the deploy writes the record as deployed, and then the explorer link, with no page edit. The price signers and
+// the launch feeds follow once the record is deployed. The glob matches nothing until the file exists, and a pending
+// record renders like an absent one.
+import { ELYSIUM, explorerAddress } from "../lib/chain";
+import { deployment, deploymentTable } from "../lib/deployments";
+
+// The path must be a literal for Vite; content.test.ts checks it is MAINNET_RECORD.
+const records = import.meta.glob("../../../../packages/config/src/deployments/99901.json", { eager: true, import: "default" });
+const record = Object.values(records)[0];
+const rows = deploymentTable(record);
+const deployed = deployment(record);
+const classes: Record<string, string> = { Crypto: "Crypto, around the clock", Equity24x5: "Stock token" };
+---
+
+<p>
+  Sagitta on {ELYSIUM.name} (chain <code>{ELYSIUM.id}</code>), from <code>packages/config</code>. Markets are found
+  through the Registry's <code>MarketRegistered</code> events, and every relayed feed through the signer set's
+  <code>FeedDeployed</code> events.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Contract</th>
+      <th>Address</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((r) => (
+        <tr>
+          <td>{r.name}</td>
+          <td>
+            {r.address ? (
+              <a href={explorerAddress(r.address)}>
+                <code>{r.address}</code>
+              </a>
+            ) : (
+              "—"
+            )}
+          </td>
+          <td>{r.role}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+{
+  deployed ? (
+    <>
+      <p>
+        The price signers' {deployed.signers.length} keys, of which a round needs {deployed.threshold}:{" "}
+        {deployed.signers.map((s, i) => (
+          <>
+            {i > 0 && ", "}
+            <a href={explorerAddress(s)}>
+              <code>{s}</code>
+            </a>
+          </>
+        ))}
+        .{deployed.poolId && (
+          <>
+            {" "}
+            $SAGITTA's Montra pool is <code>{deployed.poolId}</code>.
+          </>
+        )}
+      </p>
+      <details>
+        <summary>The {deployed.feeds.length} feeds the deployment listed</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Feed</th>
+              <th>Description</th>
+              <th>Kind</th>
+              <th>Decimals</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            {deployed.feeds.map((f) => (
+              <tr>
+                <td>{f.symbol}</td>
+                <td>{f.description}</td>
+                <td>{classes[f.feedClass]}</td>
+                <td>{f.decimals}</td>
+                <td>
+                  <a href={explorerAddress(f.feed)}>
+                    <code>{f.feed}</code>
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </>
+  ) : (
+    <p>The price signers: —. The feeds the deployment listed: —.</p>
+  )
+}

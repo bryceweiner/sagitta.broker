@@ -1,0 +1,4298 @@
+{
+ "meta": {
+  "generator": "packages/sdk/scripts/gen-relayed-vectors.ts (bun)",
+  "format": "Integers are decimal strings; addresses EIP-55; digests, slots and words 32-byte hex."
+ },
+ "typehash": "0x9e9675b7aad2ab8a0637f160ab2bfa1bc23e975a6bc7ef5efdd334360c0aff23",
+ "digests": [
+  {
+   "name": "a stock reading on Elysium",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 0,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0xebf50ee1dca2e56ffd565c91a19b9e89c2c81e83ee0a105aaeaac8742c4570d4"
+  },
+  {
+   "name": "the same round on the testnet",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99801",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 0,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0xc1ffab8ddf12cccd8b84f5d6fbe59ca437e0036359051917eca1bc24eabec73d"
+  },
+  {
+   "name": "the same round for another poster",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 0,
+   "poster": "0xBb0D9b1cB4f3913151500a5D9E3872cdff3E7c2a",
+   "digest": "0x5d9c1f03b198485341c7fa46fccec4a531c881cc4ca11145ae9fa8a78055532d"
+  },
+  {
+   "name": "the same round on another feed",
+   "feed": "0xFdCf6E678B13532B5FFdB5e3776d2F89e561EA8B",
+   "chainId": "99901",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 0,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0x461a338aecf6fdbf7c4f582dcfeeff32a38b1d6ec97f2b38804488a9b300f865"
+  },
+  {
+   "name": "CLOSURE",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 1,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0xfc3fa25d29e4498af1fe0fbfb30eba6081ff505c31bfc898f8a7bcd213f2c15b"
+  },
+  {
+   "name": "STEP",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 2,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0x862ca93136fbd357998a6b022dd7f2b555ed09fd1999444d77c0e55a711887eb"
+  },
+  {
+   "name": "both flags",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 3,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0xbec4dbdde9c19772b885837f32da360d7c54aa939a2ff436c2236a2b2a6eae69"
+  },
+  {
+   "name": "every flag bit",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 255,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0xa4f86c9a7ea71cd161f4e9048e12561a65462e7ae31b0730b1097576b753bbf0"
+  },
+  {
+   "name": "the smallest answer, time and ref",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "1",
+   "observedAt": "1",
+   "ref": "0",
+   "flags": 0,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0xaea923942c53ac0fb678b70bff8020f70f7c042a9a6dd05a5314d0c68ed3f413"
+  },
+  {
+   "name": "the largest answer, time and ref",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "170141183460469231731687303715884105727",
+   "observedAt": "4294967295",
+   "ref": "72057594037927935",
+   "flags": 0,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0x145be206d16b17ee48b0765070710d829ca37f288c36cb6ba8cceb93e07f8dd4"
+  },
+  {
+   "name": "a copied Chainlink round (8 decimals, its round id)",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "99901",
+   "answer": "9312345678901",
+   "observedAt": "1800000000",
+   "ref": "123456789",
+   "flags": 2,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0x1b897e217ebaf3fc9a2c146423a3ba23ede651250e26140aa718524de6ce782d"
+  },
+  {
+   "name": "a local node",
+   "feed": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "chainId": "31337",
+   "answer": "391052500000000000000",
+   "observedAt": "1800000000",
+   "ref": "468197806",
+   "flags": 0,
+   "poster": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "digest": "0x5a065df215074749e205cea3f516e72b705c3e73c478181dea161953ae3930b0"
+  },
+  {
+   "name": "seeded 0",
+   "feed": "0x55D3520B153B0b0825aF67E8B3e35be0b4C34C0E",
+   "chainId": "1",
+   "answer": "42870393446567158908057951758983033056",
+   "observedAt": "3805639921",
+   "ref": "57435479330080688",
+   "flags": 193,
+   "poster": "0x3BBE27fAC420267ed7004C744Ec3Bb6E3B5e61Ec",
+   "digest": "0xe63deb2cc73f79fe2225ea099e3b16ac91df2e11686804d57d6efc96b25f999e"
+  },
+  {
+   "name": "seeded 1",
+   "feed": "0x32e01d43a67D7597DD63Cf0E52139cE03e61dad4",
+   "chainId": "31337",
+   "answer": "162894936280781494682297423967400957985",
+   "observedAt": "1025002004",
+   "ref": "36503979509474467",
+   "flags": 77,
+   "poster": "0x1eb0113B950A9a2C34A2EE81A95d5BFDe51835Ee",
+   "digest": "0x4f8323e451976a9c1d6ed7f16b09db05fd8f588f86b7aa80f548e20d64e73a82"
+  },
+  {
+   "name": "seeded 2",
+   "feed": "0x78Fd277356614b565C7023f35DE3348Fc066b9E7",
+   "chainId": "99801",
+   "answer": "18503787431149311706005415692970213927",
+   "observedAt": "3767921783",
+   "ref": "39650328780158683",
+   "flags": 185,
+   "poster": "0xBb393b13D484D74121e9A711a385F4D23bDc38C2",
+   "digest": "0x3c8340614fa0e3a06694b1cdd1376080b9ca4b9d214d3a632c98abbe9c182bcc"
+  },
+  {
+   "name": "seeded 3",
+   "feed": "0xD014387eC33d555EeBF5a1a31C2dE104C00180cf",
+   "chainId": "2670304028",
+   "answer": "165450020944780132130606571984945891460",
+   "observedAt": "3858783894",
+   "ref": "56187759615354271",
+   "flags": 126,
+   "poster": "0x93A37d9b0170d91BD4FaebBbb53eF272CF243227",
+   "digest": "0xeeb8a0af900845a428de7d2c9147782dd61b0d3229b58fa356a9801730fcc276"
+  },
+  {
+   "name": "seeded 4",
+   "feed": "0xBf96962776B5985231d10269c848c348f4b6baae",
+   "chainId": "1012318276",
+   "answer": "149776170473476725400133923612243360038",
+   "observedAt": "595678004",
+   "ref": "44707488339534975",
+   "flags": 204,
+   "poster": "0xbD5D7a353cE82707A8af87042221ECfF2e40cB82",
+   "digest": "0xd7c96abaf3e870613a68695efe9df854567d824c2f447fb587e38722ac480acd"
+  },
+  {
+   "name": "seeded 5",
+   "feed": "0xD44f61A58417bA955ABFAc605AEaeFFcAfC992af",
+   "chainId": "31337",
+   "answer": "102971397481005460525776165389838486977",
+   "observedAt": "3052084804",
+   "ref": "2149335559768119",
+   "flags": 178,
+   "poster": "0xbD6e0021fA11D30fcbF61fF1642bB0585024fF1B",
+   "digest": "0x9cd6fb97f7bd816905f7cb65ac4bb67cbf4f9ee9dc04e554aa9ca92ee1839c65"
+  },
+  {
+   "name": "seeded 6",
+   "feed": "0x1A433044678Be4c4C0C2488F822D33e642166f98",
+   "chainId": "514592264",
+   "answer": "39486647337237321044957019303257982337",
+   "observedAt": "2452517429",
+   "ref": "19994313215211365",
+   "flags": 199,
+   "poster": "0x3e87D182834ca434fcC05d86EAB475D8b5FB2321",
+   "digest": "0x3aba1f28046e0ce17ad4a055c45210ae980cebf84b5c0ff56284373f2849e32d"
+  },
+  {
+   "name": "seeded 7",
+   "feed": "0xB3f9e1893e96f370418982E82383345332bbdD31",
+   "chainId": "1",
+   "answer": "97466127658663358211123617961769713535",
+   "observedAt": "3784213651",
+   "ref": "27209714678253544",
+   "flags": 205,
+   "poster": "0x327fca124569F5d47bA647dA53Fe3FFDA5BcD1cC",
+   "digest": "0xfdb75a22bab2ac0f391ca0d09931e15c4c455ba323f3f95c5b35fdb1072b3026"
+  },
+  {
+   "name": "seeded 8",
+   "feed": "0x5a6957894FaeE8d14172887b2903b183e81437ce",
+   "chainId": "99801",
+   "answer": "8975623454198020605972246290793002360",
+   "observedAt": "3479112446",
+   "ref": "30039776582084637",
+   "flags": 224,
+   "poster": "0x3E865B220aE541f5b0968b097C0542F800E5E74a",
+   "digest": "0x9df68ef7ffaf6085025654d4f75b63d7e1ee52d44e0ea8ee8642d328f93c53b2"
+  },
+  {
+   "name": "seeded 9",
+   "feed": "0x57950c6d3226fDCF9A7Cf4991E61dC4CD4BaAb91",
+   "chainId": "1",
+   "answer": "150015793321613073930992823869816322376",
+   "observedAt": "1149166189",
+   "ref": "33709526572587746",
+   "flags": 117,
+   "poster": "0x3bDA01A7aC2eD2f80A40E6277dCC65bDB8d81256",
+   "digest": "0x193f36384b2ab7f23d45a5ff987894a5aeb481da7b829ac722ae220c2b8dde11"
+  },
+  {
+   "name": "seeded 10",
+   "feed": "0xD8d0a40aE980b704c2EC6851A343333f9ca973A6",
+   "chainId": "99801",
+   "answer": "54569199165057798581866088771189652395",
+   "observedAt": "660585873",
+   "ref": "25017875364002147",
+   "flags": 112,
+   "poster": "0x1c488F8f522089b46656FD7A32B1FeDD5E2438cb",
+   "digest": "0x7140ed138cdad4986478e8a251c70fa8d0925a4e2f957e860535b75587045426"
+  },
+  {
+   "name": "seeded 11",
+   "feed": "0x3DbB2AD652716Bb96E4847061c811B1fE1E7b266",
+   "chainId": "106605113",
+   "answer": "93298918785981499164685630188609263552",
+   "observedAt": "1175984505",
+   "ref": "27995215143034524",
+   "flags": 208,
+   "poster": "0x768819b49fA72fDd642C7724617a2277C9e4Cc97",
+   "digest": "0xc39cbc9f7ef18ecb1d52108cfc485b59cfa15cac7ee529749dbac2ac87f1899f"
+  },
+  {
+   "name": "seeded 12",
+   "feed": "0xBA7FACD3415ab70abe211B0cC5166eC7dbDb158F",
+   "chainId": "1",
+   "answer": "48033516449081607924110958423648336070",
+   "observedAt": "1326066103",
+   "ref": "8943761469020877",
+   "flags": 144,
+   "poster": "0x3d5f0108c4C6be3Af0A3279666bf606491902523",
+   "digest": "0x374fc4510fc31e69b85db5ac89567ed42f0977aa9622b6f3a1e5079a74b8d5a1"
+  },
+  {
+   "name": "seeded 13",
+   "feed": "0x5b669334e3dBb116057D4F44b5Fd8D3b195863d4",
+   "chainId": "31337",
+   "answer": "102157187786543409470601814511541474568",
+   "observedAt": "3423706544",
+   "ref": "49906433284559539",
+   "flags": 205,
+   "poster": "0xB18c40d0EcD41446D82EfFF94086E4b44e84d298",
+   "digest": "0x8894f3baf98a6000997b5c214f10e4f7576d82ba3cca426fab864ee212ea3ffd"
+  },
+  {
+   "name": "seeded 14",
+   "feed": "0x1D97122638b9880134Ae684eC2b7dDCC84Da5555",
+   "chainId": "4105983896",
+   "answer": "153748773389971765875806219427203930889",
+   "observedAt": "1657956167",
+   "ref": "38133571387382246",
+   "flags": 175,
+   "poster": "0x95859bd5Cb8FB807CAfa87BFffa75e60787ccA79",
+   "digest": "0x618e4f0b51b5ae457bef579c73933cf3731da41fcb20a19b6d3ed2c884c24799"
+  },
+  {
+   "name": "seeded 15",
+   "feed": "0x990F501F05B1a914E549cc88E76f974A9D74e168",
+   "chainId": "99901",
+   "answer": "129805757712575921174515119674155999611",
+   "observedAt": "757479263",
+   "ref": "25363153652330822",
+   "flags": 151,
+   "poster": "0x30d623f47599d198a668C1634b422C27D3035997",
+   "digest": "0x87ffddfd648d1259a414b412a88281caa07420f0500f73fca6b50dec0e7c0970"
+  },
+  {
+   "name": "seeded 16",
+   "feed": "0x94c708B75E8034d720E3Ef94EBc5feaA911B6E20",
+   "chainId": "31337",
+   "answer": "4182552990393494461698404673865169913",
+   "observedAt": "223681381",
+   "ref": "26532604504212772",
+   "flags": 55,
+   "poster": "0x779B02E4026B663af957B2ee0Bc78e570391E9eC",
+   "digest": "0x413f9d853b42fa2365eddde6bbc1ec912b9c9bfddc15b16f468f372f93a3b19b"
+  },
+  {
+   "name": "seeded 17",
+   "feed": "0x3ca414539A749566E96458aDD7170167Cb5EBFdc",
+   "chainId": "99901",
+   "answer": "88871666178872721277634517486949032833",
+   "observedAt": "477091266",
+   "ref": "28498122551148765",
+   "flags": 181,
+   "poster": "0x52e24C73A49F319519c05759F2Cf1fC5E2813B3F",
+   "digest": "0x53c2c51dab01c110ec8984378cd68253942e12e8f687c7a8e364c874f578f6ae"
+  },
+  {
+   "name": "seeded 18",
+   "feed": "0x11F601f061Ca3759a01bafb048351133572C8ed0",
+   "chainId": "1",
+   "answer": "26549106825941591867741264409469257054",
+   "observedAt": "1162462620",
+   "ref": "28177068593442654",
+   "flags": 39,
+   "poster": "0x73dB2012c174Cc92798710dB2b7961540bAFb72E",
+   "digest": "0x03741566d02608ebe2f22a83cb300aaf1b90d58d69168c8121aaa3557b9bcb28"
+  },
+  {
+   "name": "seeded 19",
+   "feed": "0x762D6fd326F719A6B69e57343c0D340C59B2dB58",
+   "chainId": "31337",
+   "answer": "43863140436720820688941532801170656126",
+   "observedAt": "1598090159",
+   "ref": "12223646582837141",
+   "flags": 238,
+   "poster": "0xF8a97107b9e361cB173970c53bfed47dF7824827",
+   "digest": "0xd46e400adb6d5cd1151ccf0d5874a79b73ba2cc3b61dc75cb8554041f5ad755a"
+  },
+  {
+   "name": "seeded 20",
+   "feed": "0x5EccD1491Ff258D23108DC4F26fC2EeF6A56256E",
+   "chainId": "31337",
+   "answer": "138475772835984290027604065837930187908",
+   "observedAt": "133803034",
+   "ref": "18977254294229434",
+   "flags": 208,
+   "poster": "0x3942a5867287024Aa7fD96CF7F01346C34157921",
+   "digest": "0x1da056f4b64d2d452493d089ee99eca9ed0cbc9b61e1535cd980edc34ba3f9a6"
+  },
+  {
+   "name": "seeded 21",
+   "feed": "0x3903027E255e83D24408C7AE48c816814253625a",
+   "chainId": "2791291276",
+   "answer": "79729937209146050757614295094647303546",
+   "observedAt": "1762879202",
+   "ref": "51446980918734833",
+   "flags": 137,
+   "poster": "0xbb39558113b400576D087fFEEdAD5bb184974a4F",
+   "digest": "0x7c1b60d455b96361548d76cd6071e0040c10b1c032453049ca5a9a3deca2c623"
+  },
+  {
+   "name": "seeded 22",
+   "feed": "0xBc3B1eF39F8c631aA84F72452fA2e175dDbF5f31",
+   "chainId": "1",
+   "answer": "166626745313739973258996809513222801610",
+   "observedAt": "750580156",
+   "ref": "47777739967128693",
+   "flags": 0,
+   "poster": "0xB882965D6FD5A0248ACF3603Ea2BdB1b53284c56",
+   "digest": "0x9dcfd07c87a4e5acf8f5647b31c3cb6483a11449f23e6df95b81ddd3751c4ae3"
+  },
+  {
+   "name": "seeded 23",
+   "feed": "0x1349c9e932d31EF38B0Cd0cC6c73262cF02Cb307",
+   "chainId": "99901",
+   "answer": "67618143010419373099853516277231692759",
+   "observedAt": "4186108112",
+   "ref": "4986273989259124",
+   "flags": 109,
+   "poster": "0xD9fB59Cc1229954A15a1Ca5b79e4eFf03d50E436",
+   "digest": "0xd98209558795e58f231b732c27de924d1a65f37a5210c0d541d0fbe6f41d23ef"
+  },
+  {
+   "name": "seeded 24",
+   "feed": "0x3ca9352cf11E2e5C7dC92a6E56343cBce398Ee8E",
+   "chainId": "31337",
+   "answer": "81156823971821368210885153995181062376",
+   "observedAt": "1008944792",
+   "ref": "32228448722086258",
+   "flags": 54,
+   "poster": "0x94f260272d889F154502C382FeDF99f3698cB105",
+   "digest": "0xd1be5a343af8b0ffbfcfc3915a9a215d933b70218103e0e60b96bcce468474ac"
+  },
+  {
+   "name": "seeded 25",
+   "feed": "0xB3A1fE1D7f151C4b48d7652568bF99ED3ABbB385",
+   "chainId": "99801",
+   "answer": "79533014111884829976459972723126290844",
+   "observedAt": "310309820",
+   "ref": "37506917970014257",
+   "flags": 139,
+   "poster": "0xd2597739308dF267c95C9D304e008B61a2Dc83A4",
+   "digest": "0x39cfba9b87e6d51c2a5d5ac9308848084999cbdc07f885b84b29ac68fdf62d9b"
+  },
+  {
+   "name": "seeded 26",
+   "feed": "0x57Aef8386Dbf905dBCF915515781E7f1707e5143",
+   "chainId": "2679690624",
+   "answer": "3039122989232145288942668611815108790",
+   "observedAt": "1950285855",
+   "ref": "20176261474741675",
+   "flags": 201,
+   "poster": "0x7591580A527E512eb2b581FF30BD8190d0dA6018",
+   "digest": "0x9252193c692c297b1c55e073e14f2f12c26ebbe8eaaf2aa053230b5e1462b388"
+  },
+  {
+   "name": "seeded 27",
+   "feed": "0xF46bd65719271Bab06135AbfbFC505a983a9d373",
+   "chainId": "2565696147",
+   "answer": "136847897253432741852644552112549246476",
+   "observedAt": "1873114379",
+   "ref": "59708208545676382",
+   "flags": 223,
+   "poster": "0x93A606177B0a0d206fD8cd06Cf9Eaeb70B180452",
+   "digest": "0xfbe9d7870496130d2ad643b50037506931fe421fa00cff6a70a5c0968866be0e"
+  },
+  {
+   "name": "seeded 28",
+   "feed": "0x302D00242B449F9649Fb4Ef5a5c7dA5bC1891a02",
+   "chainId": "99801",
+   "answer": "5800715194604919323854922384796773857",
+   "observedAt": "901797411",
+   "ref": "47161274088884333",
+   "flags": 193,
+   "poster": "0xb64A78D36369F888f5Bf92e5531b30417009452D",
+   "digest": "0x2e88fa96e8019c8c719d7554512e191969ff6f3deb9e563bdc5b9d16cda717e0"
+  },
+  {
+   "name": "seeded 29",
+   "feed": "0x932692cEf633bEf095fe1A13259c2094Dc8775F7",
+   "chainId": "2716364014",
+   "answer": "13471188463705384371535997160732628239",
+   "observedAt": "1595257029",
+   "ref": "35900228137373867",
+   "flags": 140,
+   "poster": "0x9CdaBC0325A3648f80a4c2CC0a88fBb83511fB89",
+   "digest": "0x75599750bec2c555e6662654126900d2f8d8b546f3d7e27ce78c8034578c0f0e"
+  },
+  {
+   "name": "seeded 30",
+   "feed": "0xFB356cEde0C533Eb27b3cEDCCe57EDF65d34A780",
+   "chainId": "1",
+   "answer": "23643325444220337070401655309255517670",
+   "observedAt": "1085679569",
+   "ref": "25244672565140538",
+   "flags": 115,
+   "poster": "0xd000dfDA19Aa65d95B8b7a8061F0E1F657277ef4",
+   "digest": "0x2bc52803935446738ecdfe5b22bc9796d7c994e087fcb7af5c584dd8c0d588c6"
+  },
+  {
+   "name": "seeded 31",
+   "feed": "0x167A618d1a57f4E167487e05fa771AAfcbADA5A9",
+   "chainId": "1",
+   "answer": "80857566792982931558677124482840222968",
+   "observedAt": "2539336233",
+   "ref": "33738455240829068",
+   "flags": 235,
+   "poster": "0xf25Da23172E99EDc6DB35Fb8923f6aAEB0b4a82F",
+   "digest": "0xfc44bff5de3250f947464f3d346f63e07c881fadacef2a9bb212b3527a1a4d50"
+  },
+  {
+   "name": "seeded 32",
+   "feed": "0xd344445eF142BF73C98b7D91E8141da12863D7F3",
+   "chainId": "99801",
+   "answer": "28790036596601002653970096210539853869",
+   "observedAt": "1323616643",
+   "ref": "69431338915610256",
+   "flags": 110,
+   "poster": "0x9d9a842B7da110996A86FFa88979c50186C4eae0",
+   "digest": "0x8b236505ba0b90558b72ce48bd3cece89f4bc4e30338cb528781e99b5070491d"
+  },
+  {
+   "name": "seeded 33",
+   "feed": "0x5115b9cC96AfBb7512E71F437C3117e08E318a7E",
+   "chainId": "31337",
+   "answer": "111735599315753041819445508575721798562",
+   "observedAt": "3871268812",
+   "ref": "22576537646137064",
+   "flags": 137,
+   "poster": "0x9aE4a50b5a9FE7AA94E53604ad26C5e6b9e9B1F4",
+   "digest": "0x5daaf2a19971d3bb80e0bee359394c05577db48aa6bfc8b5789fd720c0139a0c"
+  },
+  {
+   "name": "seeded 34",
+   "feed": "0xfb71d6715c3ecC264317Db362E0e659777a393D0",
+   "chainId": "31337",
+   "answer": "86067441877950882963307927441403370771",
+   "observedAt": "2453628713",
+   "ref": "36271315911768895",
+   "flags": 215,
+   "poster": "0x15F424fd8A5C923b92264F01bA56Cf55c5505feB",
+   "digest": "0x1817f9f76ad3a01a6edfbd392009fd27c6636f00282437357cb4e2a0fab013f3"
+  },
+  {
+   "name": "seeded 35",
+   "feed": "0x5a6f5A69E1bcF31A03ddC880ABC12c7FBcEc8AaD",
+   "chainId": "31337",
+   "answer": "65426066608357296958431746516718214065",
+   "observedAt": "1217226858",
+   "ref": "69191211329678374",
+   "flags": 46,
+   "poster": "0x316752829356B5B08e0652Ce1B13e0B1a93AbC2D",
+   "digest": "0xa58ede833ca425a17ce70cedb07722bfef4f73ea98f14e7b51d29e0e5f5adf57"
+  },
+  {
+   "name": "seeded 36",
+   "feed": "0xD32D8a0Bbb1BaEf4b0FD244d946A40FD2C2f054f",
+   "chainId": "99901",
+   "answer": "126193697998034001865969523231327391474",
+   "observedAt": "2876526100",
+   "ref": "31666335716135579",
+   "flags": 10,
+   "poster": "0x9987c90e45d2F743b8761302aC14EbB0F63EA3B4",
+   "digest": "0xbb46de2e9514c40c4b9a123109be1413fd9da67bcedb70a69d56fde0ea0bd428"
+  },
+  {
+   "name": "seeded 37",
+   "feed": "0xD61CA24E7d1f6515FdC72BD52D7492fEA85eF30a",
+   "chainId": "99901",
+   "answer": "23543454614414869095152586895688457016",
+   "observedAt": "3211563963",
+   "ref": "2284463116124676",
+   "flags": 202,
+   "poster": "0xD67646C450380BAE02bBe2db4b252DAe613fD86C",
+   "digest": "0x2ac42284a15a2ea3345edb53d96b04ccf5eec817f50104b33c71576231ae7e98"
+  },
+  {
+   "name": "seeded 38",
+   "feed": "0x70CBcd03a309e039e9eA1C6f38ED3a9F915D1014",
+   "chainId": "99801",
+   "answer": "136880441696822422248805518496770748761",
+   "observedAt": "1187914172",
+   "ref": "56426503346976681",
+   "flags": 93,
+   "poster": "0x9e9f6Af90F7DF488b65A3211cE93690d687719E8",
+   "digest": "0xe6a7c88b2e9f17f5086ef9019ce3572c5376200dd363d88cef4a6b9bed60bc7f"
+  },
+  {
+   "name": "seeded 39",
+   "feed": "0x537161EB207dE927A696202400c4ccFA3A5AF615",
+   "chainId": "1",
+   "answer": "151605147844877810593575850512173062618",
+   "observedAt": "717696773",
+   "ref": "41136750886650489",
+   "flags": 250,
+   "poster": "0x9ade8127c399137023C0e7c577ce224f1CD37e43",
+   "digest": "0x98aff6c3b4a2003a7a9b9b796e35560d81f70b7cee12ef0c41c176acf18ccd0a"
+  }
+ ],
+ "signatures": [
+  {
+   "name": "one signer",
+   "digest": "0xebf50ee1dca2e56ffd565c91a19b9e89c2c81e83ee0a105aaeaac8742c4570d4",
+   "keys": [
+    "0x00000000000000000000000000000000000000000000000000000000000a11ce"
+   ],
+   "signers": [
+    "0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7"
+   ],
+   "sigs": "0x99c6a4a154a605143618220ef564c1f87146b0ab7b97728cf103be0faa439e5308d5c7d4876a680f06aa0481babda7ba590257ffff398af40faa00016a1f337c1c"
+  },
+  {
+   "name": "two signers, packed in ascending order whatever order they come in",
+   "digest": "0xc1ffab8ddf12cccd8b84f5d6fbe59ca437e0036359051917eca1bc24eabec73d",
+   "keys": [
+    "0x0000000000000000000000000000000000000000000000000000000000000b0b",
+    "0x00000000000000000000000000000000000000000000000000000000000a11ce"
+   ],
+   "signers": [
+    "0x0376AAc07Ad725E01357B1725B5ceC61aE10473c",
+    "0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7"
+   ],
+   "sigs": "0x3aee40378fb55527e2e0597d34dc41d2a7f3683568e175fe1b82dedac3216dcd76e03b170e8280345a8b4b0136aee40eb8da1658038953c244e6ff21510a17b41c90531c30d838b28d63c283736796ca297c05f4a0d41092ca8d6656c45a859cef1b6f6abe2e755b1d7e8614e1ac49fa315f6d0ec43ec4543a03d2db517f7be79a1b"
+  },
+  {
+   "name": "three signers",
+   "digest": "0xfc3fa25d29e4498af1fe0fbfb30eba6081ff505c31bfc898f8a7bcd213f2c15b",
+   "keys": [
+    "0x00000000000000000000000000000000000000000000000000000000000ca401",
+    "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+    "0x00000000000000000000000000000000000000000000000000000000000a11ce"
+   ],
+   "signers": [
+    "0x0F89F1868aF3b14a5eca86ed9a5404A742a11454",
+    "0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7",
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+   ],
+   "sigs": "0x282b6e1cd8af4400605e3eb2be3a7d44125dc857490f77bcf2d0414d2d1e42fd1b62e117125bec02ba957be607a31a39ce3b5a36ced877734bfae8ebeb21e9501c5b3c723cff9bd12a921af374e33a02dedb1f4bbe0e6cb66e02a3f1a8c2afc87e240b149a6bb2ac8727ee75eefd13e983a8a519cbfb05120e09e84cbed0ce66a21bfc578f6e56de5caef40add2a995fc9490b926c99a02b1b5186d34a3a8bb157dc6d44bec48ef17bf293a79c801778ae10fcbd8609e3ade695335b74954c3ad4f51b"
+  }
+ ],
+ "answers": [
+  {
+   "price": "391.0525",
+   "answer": "391052500000000000000",
+   "tickWad": "59691402591888901634108"
+  },
+  {
+   "price": "1",
+   "answer": "1000000000000000000",
+   "tickWad": "0"
+  },
+  {
+   "price": "0.000001",
+   "answer": "1000000000000",
+   "tickWad": "-138162013219798687961751"
+  },
+  {
+   "price": "1.2e-7",
+   "answer": "120000000000",
+   "tickWad": "-159365708695899790269383"
+  },
+  {
+   "price": "184467.44073709551615",
+   "answer": "184467440737095516150000",
+   "tickWad": "121258345052287451905717"
+  },
+  {
+   "price": "0.000000000000000001",
+   "answer": "1",
+   "tickWad": "-414486039659396063865253"
+  },
+  {
+   "price": "2",
+   "answer": "2000000000000000000",
+   "tickWad": "6931818373413818596871"
+  },
+  {
+   "price": "100",
+   "answer": "100000000000000000000",
+   "tickWad": "46054004406599562640583"
+  },
+  {
+   "price": "0.1",
+   "answer": "100000000000000000",
+   "tickWad": "-23027002203299781335292"
+  },
+  {
+   "price": "33.3333333333333333333",
+   "answer": "33333333333333333333",
+   "tickWad": "35067332222928739511376"
+  },
+  {
+   "price": "5e2",
+   "answer": "500000000000000000000",
+   "tickWad": "62149188236485525369003"
+  },
+  {
+   "price": "7.25E-3",
+   "answer": "7250000000000000",
+   "tickWad": "-49270001437006530376861"
+  },
+  {
+   "price": "123456789012.000000000000000001",
+   "answer": "123456789012000000000000000001",
+   "tickWad": "255404339818181362966964"
+  },
+  {
+   "price": "676491.15432171606585",
+   "answer": "676491154321716065850000",
+   "tickWad": "134253458734018456605648"
+  },
+  {
+   "price": "16005.1090733425963",
+   "answer": "16005109073342596300000",
+   "tickWad": "96811472924315639667405"
+  },
+  {
+   "price": "55789.0508",
+   "answer": "55789050800000000000000",
+   "tickWad": "109298793644311403190178"
+  },
+  {
+   "price": "914979.142482134",
+   "answer": "914979142482134000000000",
+   "tickWad": "137273428702855354986836"
+  },
+  {
+   "price": "568900.17485258641941",
+   "answer": "568900174852586419410000",
+   "tickWad": "132521228200613681603178"
+  },
+  {
+   "price": "514593.10097465629652",
+   "answer": "514593100974656296520000",
+   "tickWad": "131517893177912429858056"
+  },
+  {
+   "price": "705203.118541",
+   "answer": "705203118541000000000000",
+   "tickWad": "134669144525402823596450"
+  },
+  {
+   "price": "264367.0573756483",
+   "answer": "264367057375648300000000",
+   "tickWad": "124857180295934088873671"
+  },
+  {
+   "price": "987915.08617175214963839",
+   "answer": "987915086171752149638390",
+   "tickWad": "138040421839654370943231"
+  },
+  {
+   "price": "183197.0745773060622793185",
+   "answer": "183197074577306062279318",
+   "tickWad": "121189236684202620103623"
+  },
+  {
+   "price": "373175.0219145703",
+   "answer": "373175021914570300000000",
+   "tickWad": "128304442956759726526009"
+  },
+  {
+   "price": "44122.1410389950",
+   "answer": "44122141038995000000000",
+   "tickWad": "106952517267572994945545"
+  },
+  {
+   "price": "724019.10262572202",
+   "answer": "724019102625722020000000",
+   "tickWad": "134932476732715266995071"
+  },
+  {
+   "price": "731488.038987",
+   "answer": "731488038987000000000000",
+   "tickWad": "135035112785136242180227"
+  },
+  {
+   "price": "679934.1570701830170",
+   "answer": "679934157070183017000000",
+   "tickWad": "134304227209975820672007"
+  },
+  {
+   "price": "339208.08878313",
+   "answer": "339208088783130000000000",
+   "tickWad": "127350057371039990747271"
+  },
+  {
+   "price": "290282.1",
+   "answer": "290282100000000000000000",
+   "tickWad": "125792374077030635193090"
+  },
+  {
+   "price": "814380.082422",
+   "answer": "814380082422000000000000",
+   "tickWad": "136108629655105222120267"
+  },
+  {
+   "price": "314285.02508160743517",
+   "answer": "314285025081607435170000",
+   "tickWad": "126586884685796759729451"
+  },
+  {
+   "price": "975462.054448776",
+   "answer": "975462054448776000000000",
+   "tickWad": "137913560615580256656254"
+  },
+  {
+   "price": "642189.016783353927",
+   "answer": "642189016783353927000000",
+   "tickWad": "133733065787597255877469"
+  },
+  {
+   "price": "355303.0792217366",
+   "answer": "355303079221736600000000",
+   "tickWad": "127813654741841697467935"
+  },
+  {
+   "price": "387792.1125296303197883606",
+   "answer": "387792112529630319788360",
+   "tickWad": "128688680830791255809296"
+  },
+  {
+   "price": "170128.04762619097993238",
+   "answer": "170128047626190979932380",
+   "tickWad": "120449088591304236779934"
+  },
+  {
+   "price": "731974.07",
+   "answer": "731974070000000000000000",
+   "tickWad": "135041755325848858141426"
+  },
+  {
+   "price": "336140.081818",
+   "answer": "336140081818000000000000",
+   "tickWad": "127259195157943436184771"
+  },
+  {
+   "price": "36522.044",
+   "answer": "36522044000000000000000",
+   "tickWad": "105061965772854236843657"
+  },
+  {
+   "price": "975443.002246118635905",
+   "answer": "975443002246118635905000",
+   "tickWad": "137913365289260435583450"
+  },
+  {
+   "price": "964448.08614104",
+   "answer": "964448086141040000000000",
+   "tickWad": "137800002393279990772544"
+  },
+  {
+   "price": "367244.1",
+   "answer": "367244100000000000000000",
+   "tickWad": "128144227069803489672663"
+  }
+ ],
+ "rounds": [
+  {
+   "n": "1",
+   "answer": "831442664883312189331849352240",
+   "observedAt": "1800003933",
+   "postedAt": "1800003969",
+   "ref": "31218364111550950",
+   "flags": 2,
+   "slot": "0xe90b7bceb6e7df5418fb78d8ee546e97c83a08bbccc01a0644d599ccd2a7c2e0",
+   "word": "0x026ee8efcf5679e66b49e1816b49e15d0000000a7e8940ba2e641d6bf2781430"
+  },
+  {
+   "n": "2",
+   "answer": "653104034841115179202228528907",
+   "observedAt": "1800006150",
+   "postedAt": "1800006199",
+   "ref": "34058371914497448",
+   "flags": 0,
+   "slot": "0x679795a0195a1b76cdebb7c51d74e058aee92919b8c3389af86ef24535e8a28c",
+   "word": "0x0078ffe8a7977da86b49ea376b49ea06000000083e4afedfb074d73d731c270b"
+  },
+  {
+   "n": "3",
+   "answer": "170141183460469231731687303715884105727",
+   "observedAt": "1800009331",
+   "postedAt": "1800009370",
+   "ref": "71743025644810429",
+   "flags": 0,
+   "slot": "0x88601476d11616a71c5be67555bd1dff4b1cbf21533d2669b768b61518cfe1c3",
+   "word": "0x00fee1e6d6abb0bd6b49f69a6b49f6737fffffffffffffffffffffffffffffff"
+  },
+  {
+   "n": "4",
+   "answer": "1065195961502566101184246792080",
+   "observedAt": "1800010065",
+   "postedAt": "1800010093",
+   "ref": "72057594037927935",
+   "flags": 2,
+   "slot": "0xee60d0579bcffd98e668647d59fec1ff86a7fb340ce572e844f234ae73a6918f",
+   "word": "0x02ffffffffffffff6b49f96d6b49f9510000000d71d572ab3182607cd9ad3f90"
+  },
+  {
+   "n": "5",
+   "answer": "305189042303082438750601929605",
+   "observedAt": "1800012335",
+   "postedAt": "1800012390",
+   "ref": "42549530117016864",
+   "flags": 3,
+   "slot": "0xb98b78633099fa36ed8b8680c4f8092689e1e04080eb9cbb077ca38a14d7e384",
+   "word": "0x03972a927bfc0d206b4a02666b4a022f00000003da1e757e3049b6b547f6e385"
+  },
+  {
+   "n": "6",
+   "answer": "1078847094137019636521209385232",
+   "observedAt": "1800014328",
+   "postedAt": "1800014341",
+   "ref": "19584552461571336",
+   "flags": 0,
+   "slot": "0x59dd4b18488d12f51eda69757a0ed42a2010c14b564330cc74a06895e60c077b",
+   "word": "0x0045940bf48e95086b4a0a056b4a09f80000000d9df1667226c95eccd1935110"
+  },
+  {
+   "n": "7",
+   "answer": "514344401669871131860821841643",
+   "observedAt": "1800015968",
+   "postedAt": "1800015974",
+   "ref": "53829367441447089",
+   "flags": 0,
+   "slot": "0xacd8ef244210bb6898e73c48bf820ed8ecc857a3bab8d79c10e4fa92b1e9ca65",
+   "word": "0x00bf3d8644d4d8b16b4a10666b4a1060000000067defb79ccfc261d82dc396eb"
+  },
+  {
+   "n": "8",
+   "answer": "1150725189570521194636889417505",
+   "observedAt": "1800018455",
+   "postedAt": "1800018463",
+   "ref": "51504561135932707",
+   "flags": 0,
+   "slot": "0x3a5ea591190eeb3f8fcdced843c78df04ec0dfd42f5510375207515664fa0a75",
+   "word": "0x00b6fb201ed1d5236b4a1a1f6b4a1a170000000e863191334ec22d6dfc69e721"
+  },
+  {
+   "n": "9",
+   "answer": "555791918412339618012113453865",
+   "observedAt": "1800020313",
+   "postedAt": "1800020315",
+   "ref": "70089658506346270",
+   "flags": 0,
+   "slot": "0xf85cc6ffc513dc6cf7d199ef87b7a63cf9defe62251c1c247cd12f1eec7bff29",
+   "word": "0x00f9022c4db2ff1e6b4a215b6b4a21590000000703dc4cada092f3bd8108c329"
+  },
+  {
+   "n": "10",
+   "answer": "1021471016495700232312393017383",
+   "observedAt": "1800023899",
+   "postedAt": "1800023903",
+   "ref": "32237225313635019",
+   "flags": 3,
+   "slot": "0xd3604db978f6137b0d18816b77b2ce810487a3af08a922e0b184963be5f3adfc",
+   "word": "0x03728795eb5d0acb6b4a2f5f6b4a2f5b0000000ce48d0568c7de576f13cba827"
+  },
+  {
+   "n": "11",
+   "answer": "843127124406265405139090651366",
+   "observedAt": "1800026147",
+   "postedAt": "1800026160",
+   "ref": "52001598080183588",
+   "flags": 2,
+   "slot": "0xab9952baf6478d8cfb7253ce86a6c53a7b7549582c76210b1581ae682b7e556f",
+   "word": "0x02b8bf2d8d526d246b4a38306b4a38230000000aa44a694622eec7c78227b8e6"
+  },
+  {
+   "n": "12",
+   "answer": "779544314746074357995771633447",
+   "observedAt": "1800028874",
+   "postedAt": "1800028886",
+   "ref": "21247573049542843",
+   "flags": 0,
+   "slot": "0xbd814762a7e35d5c162a7570d14baa68bd622cabb1ad83d40dd70f8a88aa67c0",
+   "word": "0x004b7c8e1bf508bb6b4a42d66b4a42ca00000009d6d7f19bd2256ab8f5d59f27"
+  }
+ ],
+ "flagRule": {
+  "times": [
+   {
+    "obs": "1800000100",
+    "lastObs": "1800000000",
+    "lastTime": "1799999940",
+    "flags": 0,
+    "time": "1800000040"
+   },
+   {
+    "obs": "1800000100",
+    "lastObs": "1800000000",
+    "lastTime": "1799999940",
+    "flags": 1,
+    "time": "1799999940"
+   },
+   {
+    "obs": "1800000100",
+    "lastObs": "1800000000",
+    "lastTime": "1799999940",
+    "flags": 2,
+    "time": "1800000040"
+   },
+   {
+    "obs": "1800000100",
+    "lastObs": "1800000000",
+    "lastTime": "1799999940",
+    "flags": 3,
+    "time": "1799999940"
+   },
+   {
+    "obs": "1800090000",
+    "lastObs": "1800000000",
+    "lastTime": "1799999940",
+    "flags": 0,
+    "time": "1800089940"
+   },
+   {
+    "obs": "1800090000",
+    "lastObs": "1800000000",
+    "lastTime": "1799999940",
+    "flags": 129,
+    "time": "1799999940"
+   },
+   {
+    "obs": "61",
+    "lastObs": "0",
+    "lastTime": "0",
+    "flags": 0,
+    "time": "1"
+   },
+   {
+    "obs": "59",
+    "lastObs": "0",
+    "lastTime": "0",
+    "flags": 0,
+    "time": "0"
+   },
+   {
+    "obs": "1802740782",
+    "lastObs": "1802640610",
+    "lastTime": "1802640388",
+    "flags": 72,
+    "time": "1802740722"
+   },
+   {
+    "obs": "1807795856",
+    "lastObs": "1807602005",
+    "lastTime": "1807601817",
+    "flags": 95,
+    "time": "1807601817"
+   },
+   {
+    "obs": "1812509225",
+    "lastObs": "1812373879",
+    "lastTime": "1812373584",
+    "flags": 53,
+    "time": "1812373584"
+   },
+   {
+    "obs": "1808530865",
+    "lastObs": "1808523581",
+    "lastTime": "1808523327",
+    "flags": 85,
+    "time": "1808523327"
+   },
+   {
+    "obs": "1804419980",
+    "lastObs": "1804269834",
+    "lastTime": "1804269589",
+    "flags": 107,
+    "time": "1804269589"
+   },
+   {
+    "obs": "1808918308",
+    "lastObs": "1808714055",
+    "lastTime": "1808713868",
+    "flags": 1,
+    "time": "1808713868"
+   },
+   {
+    "obs": "1808476508",
+    "lastObs": "1808358964",
+    "lastTime": "1808358802",
+    "flags": 252,
+    "time": "1808476448"
+   },
+   {
+    "obs": "1808158047",
+    "lastObs": "1807972414",
+    "lastTime": "1807972320",
+    "flags": 17,
+    "time": "1807972320"
+   },
+   {
+    "obs": "1812470743",
+    "lastObs": "1812367509",
+    "lastTime": "1812367353",
+    "flags": 251,
+    "time": "1812367353"
+   },
+   {
+    "obs": "1809097509",
+    "lastObs": "1808923038",
+    "lastTime": "1808922734",
+    "flags": 188,
+    "time": "1809097449"
+   },
+   {
+    "obs": "1806749534",
+    "lastObs": "1806502501",
+    "lastTime": "1806502343",
+    "flags": 158,
+    "time": "1806749474"
+   },
+   {
+    "obs": "1811231664",
+    "lastObs": "1811230892",
+    "lastTime": "1811230690",
+    "flags": 191,
+    "time": "1811230690"
+   }
+  ],
+  "steps": [
+   {
+    "flags": 0,
+    "du": "0",
+    "unpaid": false
+   },
+   {
+    "flags": 0,
+    "du": "1",
+    "unpaid": false
+   },
+   {
+    "flags": 0,
+    "du": "1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 0,
+    "du": "2000000000000000000000",
+    "unpaid": false
+   },
+   {
+    "flags": 0,
+    "du": "-2000000000000000000000",
+    "unpaid": false
+   },
+   {
+    "flags": 0,
+    "du": "-1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 0,
+    "du": "20000000000000000000000",
+    "unpaid": false
+   },
+   {
+    "flags": 1,
+    "du": "0",
+    "unpaid": false
+   },
+   {
+    "flags": 1,
+    "du": "1",
+    "unpaid": false
+   },
+   {
+    "flags": 1,
+    "du": "1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 1,
+    "du": "2000000000000000000000",
+    "unpaid": false
+   },
+   {
+    "flags": 1,
+    "du": "-2000000000000000000000",
+    "unpaid": false
+   },
+   {
+    "flags": 1,
+    "du": "-1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 1,
+    "du": "20000000000000000000000",
+    "unpaid": false
+   },
+   {
+    "flags": 2,
+    "du": "0",
+    "unpaid": false
+   },
+   {
+    "flags": 2,
+    "du": "1",
+    "unpaid": false
+   },
+   {
+    "flags": 2,
+    "du": "1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 2,
+    "du": "2000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 2,
+    "du": "-2000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 2,
+    "du": "-1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 2,
+    "du": "20000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 3,
+    "du": "0",
+    "unpaid": false
+   },
+   {
+    "flags": 3,
+    "du": "1",
+    "unpaid": false
+   },
+   {
+    "flags": 3,
+    "du": "1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 3,
+    "du": "2000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 3,
+    "du": "-2000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 3,
+    "du": "-1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 3,
+    "du": "20000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 130,
+    "du": "0",
+    "unpaid": false
+   },
+   {
+    "flags": 130,
+    "du": "1",
+    "unpaid": false
+   },
+   {
+    "flags": 130,
+    "du": "1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 130,
+    "du": "2000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 130,
+    "du": "-2000000000000000000000",
+    "unpaid": true
+   },
+   {
+    "flags": 130,
+    "du": "-1999999999999999999999",
+    "unpaid": false
+   },
+   {
+    "flags": 130,
+    "du": "20000000000000000000000",
+    "unpaid": true
+   }
+  ]
+ },
+ "pool": {
+  "constants": {
+   "grid": "5",
+   "marks": "3",
+   "window": "15",
+   "poolLag": "15",
+   "feedLag": "60",
+   "decimals": "18",
+   "tag": "sagitta.pool.v1",
+   "ln": "99995000333308",
+   "maxAnswer": "170141183460469231731687303715884105727"
+  },
+  "origins": [
+   {
+    "key": "solana",
+    "caip2": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+    "id": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d"
+   },
+   {
+    "key": "robinhood",
+    "caip2": "eip155:4663",
+    "id": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a"
+   },
+   {
+    "key": "elysium",
+    "caip2": "eip155:99901",
+    "id": "0xc2814ed399d60bdd0db01a414d64103b43b6b6659c77196e206e8dbd90ec091f"
+   }
+  ],
+  "sources": [
+   {
+    "name": "M0's PumpSwap pool (a pump.fun graduate, WSOL)",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0xfb3bffb4e51ae5fae79130a6f879bda58c0a6d40321e577cd6ff6cfc20a6464f",
+    "source": "0x09e9754ee20d22653d924a041902930d55b9f96ca44d8af6738a6c2cab5ebead",
+    "stem": "BONK",
+    "description": "BONK / SOL"
+   },
+   {
+    "name": "M0's Pons V2 pool (native ETH)",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0xf36d5d7523c198775cf34e08ba854d3e742eed2de9924369ce3c4683e8b03ad2",
+    "source": "0xc7213e2dab68851264fd78aa5b0abe92008759488e152a3d4d9ceda4a030d4e1",
+    "stem": "HEY",
+    "description": "HEY / ETH"
+   },
+   {
+    "name": "PoolFeeds.t.sol's pool on Solana (cast: 0x0ff4e8bc...)",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0x000000000000000000000000000000000000000000000000000000000000b0e5",
+    "source": "0x0ff4e8bc7be2a272cba254a954f8afe03744c9133e618e379e4636aa72704f85",
+    "stem": "BONK",
+    "description": "BONK / SOL"
+   },
+   {
+    "name": "the same pool word on Robinhood Chain (cast: 0xe6a00073...)",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0x000000000000000000000000000000000000000000000000000000000000b0e5",
+    "source": "0xe6a00073f1208cdf1750c8783c6cf1c8e1836e6b7882d2edcff48d8b86ed4403",
+    "stem": "BONK",
+    "description": "BONK / ETH"
+   },
+   {
+    "name": "the zero pool",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "source": "0x754affe65370d908be37ae7691ac700a1ce20ebb64c148b7053a6f297ebf564a",
+    "stem": "A",
+    "description": "A / SOL"
+   },
+   {
+    "name": "the all-ones pool, the longest stem",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "source": "0x894b03037be133d550390b8400297407737347906fd05a45ca79f5f2c1b42634",
+    "stem": "ABCDEFGHIJKL",
+    "description": "ABCDEFGHIJKL / ETH"
+   },
+   {
+    "name": "seeded 0",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0xc13f26fe8cb1e7b3f5da49bd093928d8bf70e90fac9a3224083c75db34c893a7",
+    "source": "0x530444f9ae88289bfcc4234f50ca89d4ecdc0df9072f96d98b1c3ca1faefa5bd",
+    "stem": "flRhtCkrxqw",
+    "description": "flRhtCkrxqw / SOL"
+   },
+   {
+    "name": "seeded 1",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0x4dae0a5ec2c8a8c4320dd987da2319c06db1110003682204683f87840c486beb",
+    "source": "0xc019068fffa5d58997de0cbe14c583b5a7432d70f1918e1a6ff151fc53e0abb8",
+    "stem": "SXDXNE56G3HW",
+    "description": "SXDXNE56G3HW / ETH"
+   },
+   {
+    "name": "seeded 2",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0x2e9b528fdd84cd85209e6a333ef0e30d3c7a2ad27123b43bc2104a370c6cb1a6",
+    "source": "0x757d33012e69ea991af14f20822a8fcd75cd86ccbdb7d5017f42f18d6a5c0a5f",
+    "stem": "g",
+    "description": "g / SOL"
+   },
+   {
+    "name": "seeded 3",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0xbced786539bf66e4f30f1d960e108c54202aa57122c822321b10b5846078c3d9",
+    "source": "0x057305fdf360c0195554091958b6ac7cf40ea58a250ff6c0d5e9e9e1ed1436e0",
+    "stem": "NRO5jp",
+    "description": "NRO5jp / ETH"
+   },
+   {
+    "name": "seeded 4",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0x679df9185bae4705a471b2c9d6b6dfca9d56db8ce9913dc5b3c93c057db38c62",
+    "source": "0xf732d68c2c98ba8fc276dd2e1398c6ef347271cba08a26427fb72699b3d1216b",
+    "stem": "U",
+    "description": "U / SOL"
+   },
+   {
+    "name": "seeded 5",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0x86f76b78738f7180ec9516814ad541ee8eb6b93daa4e74797647c539b37b8440",
+    "source": "0xf3741c9258e47a540672e330cb8484599882a54cc01ce73bfbb009eb9a137649",
+    "stem": "pHOvVVC",
+    "description": "pHOvVVC / ETH"
+   },
+   {
+    "name": "seeded 6",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0xa92724dbbf4b6bdb4e90f0fef18a73b3322008bdacd2d3f84330863c7c503ed1",
+    "source": "0x082771fa39b30c04fd11dcf175273bbe0d033379ab741d8676a4c20b3c51f9ff",
+    "stem": "r5BlMI5",
+    "description": "r5BlMI5 / SOL"
+   },
+   {
+    "name": "seeded 7",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0x2940a6583749f2f4b4bacc7a952847d80c808c4f24b4896d7bd4ba077f39e649",
+    "source": "0xbfcb34081ae21509f0d7bad8840b3ed9ef1ae5966be5bd8529e226da1153c2a6",
+    "stem": "rXUpUlnE95Zz",
+    "description": "rXUpUlnE95Zz / ETH"
+   },
+   {
+    "name": "seeded 8",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0xc3df941f102c3fb0d2cc8d4eb977da6b24e7ff088b3ba351d868cf6690048582",
+    "source": "0x1ee39a40e0333ac311ea2b4fbce95bde6ad4b02ed41f3a97937f8b1c840c7de0",
+    "stem": "5hblc0OTNQ",
+    "description": "5hblc0OTNQ / SOL"
+   },
+   {
+    "name": "seeded 9",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0x67e4c35f96c0b402942d72002d5d05a3dd11de06888b3e5608d83a8c983c90bc",
+    "source": "0x4da5b26a2e8c924ce1473bd4cf2de368937e8f8eb5c2d0da4c4626e5c9acd48a",
+    "stem": "HwYYb",
+    "description": "HwYYb / ETH"
+   },
+   {
+    "name": "seeded 10",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "pool": "0x58d356a226a350c5ac6da8d87894b630dabc4c47202a6befce0b88f94c360508",
+    "source": "0x85eb25c5adc2bf18b1c1ec18b0a3979de8cd2c0cf5d3f282d281f9aae77cd4a3",
+    "stem": "5ryetwv3NEYu",
+    "description": "5ryetwv3NEYu / SOL"
+   },
+   {
+    "name": "seeded 11",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "pool": "0xeccacbe42e75f84a9ff42159425baacd5ebd9167cbfedbc968cd52df8f83d7f4",
+    "source": "0x5f2aa8407a3855fc40ed46f29bdece9b3084e2afa57dc4314c74b4719f563d1f",
+    "stem": "5A",
+    "description": "5A / ETH"
+   }
+  ],
+  "descriptions": [
+   {
+    "name": "a Pump.fun coin",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "BONK / SOL",
+    "stem": "BONK",
+    "ok": true
+   },
+   {
+    "name": "a Pons coin",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "description": "HEY / ETH",
+    "stem": "HEY",
+    "ok": true
+   },
+   {
+    "name": "lower case and digits",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "pepe2 / SOL",
+    "stem": "pepe2",
+    "ok": true
+   },
+   {
+    "name": "one character",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "description": "A / ETH",
+    "stem": "A",
+    "ok": true
+   },
+   {
+    "name": "twelve characters",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "ABCDEFGHIJKL / SOL",
+    "stem": "ABCDEFGHIJKL",
+    "ok": true
+   },
+   {
+    "name": "thirteen characters",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "ABCDEFGHIJKLM / SOL",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "the other origin's quote",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "BONK / ETH",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "the other origin's quote",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "description": "BONK / SOL",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "the quote in lower case",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "BONK / sol",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "no spaces",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "BONK/SOL",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "a space in the stem",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "description": "HE Y / ETH",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "a dash in the stem",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "BO-NK / SOL",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "a leading space",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": " BONK / SOL",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "no stem",
+    "origin": "robinhood",
+    "originId": "0x4c583a970094e332eaa480a6f7478093ea9b680af9ffceecda5867d8bb2afb4a",
+    "description": " / ETH",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "a stock's quote",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "BONK / USD",
+    "stem": "",
+    "ok": false
+   },
+   {
+    "name": "a letter outside ASCII",
+    "origin": "solana",
+    "originId": "0xac34a2a57879dd323ecc7d6ac5bde5aa2b94a61ed44d88a13859b549ff6d580d",
+    "description": "BÖNK / SOL",
+    "stem": "",
+    "ok": false
+   }
+  ],
+  "readings": [
+   {
+    "name": "M0's PumpSwap reading at 1796049450",
+    "origin": "solana",
+    "round": "1796049450",
+    "ref": "475798124",
+    "marks": [
+     "-95101658402770849363360",
+     "-95101658402770849363360",
+     "-95101658402770849363360"
+    ],
+    "nums": [
+     "36892313698",
+     "36892313698",
+     "36892313698"
+    ],
+    "dens": [
+     "497670550627576",
+     "497670550627576",
+     "497670550627576"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95101658402770849363360",
+    "answer": "74129991520450",
+    "answerTickWad": "-95101658402770849363360"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049455",
+    "origin": "solana",
+    "round": "1796049455",
+    "ref": "475798124",
+    "marks": [
+     "-95101658402770849363360",
+     "-95101658402770849363360",
+     "-95101658402770849363360"
+    ],
+    "nums": [
+     "36892313698",
+     "36892313698",
+     "36892313698"
+    ],
+    "dens": [
+     "497670550627576",
+     "497670550627576",
+     "497670550627576"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95101658402770849363360",
+    "answer": "74129991520450",
+    "answerTickWad": "-95101658402770849363360"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049460",
+    "origin": "solana",
+    "round": "1796049460",
+    "ref": "475798231",
+    "marks": [
+     "-95101658402770849363360",
+     "-95101658402770849363360",
+     "-95096330830185466549852"
+    ],
+    "nums": [
+     "36892313698",
+     "36892313698",
+     "36902142823"
+    ],
+    "dens": [
+     "497670550627576",
+     "497670550627576",
+     "497538019370053"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95099882545242388425524",
+    "answer": "74143156461484",
+    "answerTickWad": "-95099882545242514951850"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049465",
+    "origin": "solana",
+    "round": "1796049465",
+    "ref": "475798231",
+    "marks": [
+     "-95101658402770849363360",
+     "-95096330830185466549852",
+     "-95096330830185466549852"
+    ],
+    "nums": [
+     "36892313698",
+     "36902142823",
+     "36902142823"
+    ],
+    "dens": [
+     "497670550627576",
+     "497538019370053",
+     "497538019370053"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95098106687713927487688",
+    "answer": "74156323740516",
+    "answerTickWad": "-95098106687713999551291"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049470",
+    "origin": "solana",
+    "round": "1796049470",
+    "ref": "475798231",
+    "marks": [
+     "-95096330830185466549852",
+     "-95096330830185466549852",
+     "-95096330830185466549852"
+    ],
+    "nums": [
+     "36902142823",
+     "36902142823",
+     "36902142823"
+    ],
+    "dens": [
+     "497538019370053",
+     "497538019370053",
+     "497538019370053"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95096330830185466549852",
+    "answer": "74169493357960",
+    "answerTickWad": "-95096330830185466549852"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049475",
+    "origin": "solana",
+    "round": "1796049475",
+    "ref": "475798231",
+    "marks": [
+     "-95096330830185466549852",
+     "-95096330830185466549852",
+     "-95096330830185466549852"
+    ],
+    "nums": [
+     "36902142823",
+     "36902142823",
+     "36902142823"
+    ],
+    "dens": [
+     "497538019370053",
+     "497538019370053",
+     "497538019370053"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95096330830185466549852",
+    "answer": "74169493357960",
+    "answerTickWad": "-95096330830185466549852"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049480",
+    "origin": "solana",
+    "round": "1796049480",
+    "ref": "475798231",
+    "marks": [
+     "-95096330830185466549852",
+     "-95096330830185466549852",
+     "-95096330830185466549852"
+    ],
+    "nums": [
+     "36902142823",
+     "36902142823",
+     "36902142823"
+    ],
+    "dens": [
+     "497538019370053",
+     "497538019370053",
+     "497538019370053"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95096330830185466549852",
+    "answer": "74169493357960",
+    "answerTickWad": "-95096330830185466549852"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049485",
+    "origin": "solana",
+    "round": "1796049485",
+    "ref": "475798345",
+    "marks": [
+     "-95096330830185466549852",
+     "-95096330830185466549852",
+     "-95169645080511621456121"
+    ],
+    "nums": [
+     "36902142823",
+     "36902142823",
+     "36767138043"
+    ],
+    "dens": [
+     "497538019370053",
+     "497538019370053",
+     "499365289400744"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95120768913627518185275",
+    "answer": "73988467668474",
+    "answerTickWad": "-95120768913627539756354"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049490",
+    "origin": "solana",
+    "round": "1796049490",
+    "ref": "475798345",
+    "marks": [
+     "-95096330830185466549852",
+     "-95169645080511621456121",
+     "-95169645080511621456121"
+    ],
+    "nums": [
+     "36902142823",
+     "36767138043",
+     "36767138043"
+    ],
+    "dens": [
+     "497538019370053",
+     "499365289400744",
+     "499365289400744"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95145206997069569820698",
+    "answer": "73807883808893",
+    "answerTickWad": "-95145206997069703637388"
+   },
+   {
+    "name": "M0's PumpSwap reading at 1796049495",
+    "origin": "solana",
+    "round": "1796049495",
+    "ref": "475798345",
+    "marks": [
+     "-95169645080511621456121",
+     "-95169645080511621456121",
+     "-95169645080511621456121"
+    ],
+    "nums": [
+     "36767138043",
+     "36767138043",
+     "36767138043"
+    ],
+    "dens": [
+     "499365289400744",
+     "499365289400744",
+     "499365289400744"
+    ],
+    "ticks": [],
+    "meanTickWad": "-95169645080511621456121",
+    "answer": "73627740700844",
+    "answerTickWad": "-95169645080511621456121"
+   },
+   {
+    "name": "M0's Pons reading at 1796049875",
+    "origin": "robinhood",
+    "round": "1796049875",
+    "ref": "126596566",
+    "marks": [
+     "-182507000000000000000000",
+     "-182507000000000000000000",
+     "-182507000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182507",
+     "182507",
+     "182507"
+    ],
+    "meanTickWad": "-182507000000000000000000",
+    "answer": "11863640600",
+    "answerTickWad": "-182507000000629347415273"
+   },
+   {
+    "name": "M0's Pons reading at 1796049880",
+    "origin": "robinhood",
+    "round": "1796049880",
+    "ref": "126596615",
+    "marks": [
+     "-182507000000000000000000",
+     "-182507000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182507",
+     "182507",
+     "182206"
+    ],
+    "meanTickWad": "-182406666666666666666666",
+    "answer": "11983265595",
+    "answerTickWad": "-182406666667112762393299"
+   },
+   {
+    "name": "M0's Pons reading at 1796049885",
+    "origin": "robinhood",
+    "round": "1796049885",
+    "ref": "126596665",
+    "marks": [
+     "-182507000000000000000000",
+     "-182206000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182507",
+     "182206",
+     "182206"
+    ],
+    "meanTickWad": "-182306333333333333333333",
+    "answer": "12104096808",
+    "answerTickWad": "-182306333333776654614586"
+   },
+   {
+    "name": "M0's Pons reading at 1796049890",
+    "origin": "robinhood",
+    "round": "1796049890",
+    "ref": "126596715",
+    "marks": [
+     "-182206000000000000000000",
+     "-182206000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182206",
+     "182206",
+     "182206"
+    ],
+    "meanTickWad": "-182206000000000000000000",
+    "answer": "12226146402",
+    "answerTickWad": "-182206000000366564797018"
+   },
+   {
+    "name": "M0's Pons reading at 1796049895",
+    "origin": "robinhood",
+    "round": "1796049895",
+    "ref": "126596764",
+    "marks": [
+     "-182206000000000000000000",
+     "-182206000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182206",
+     "182206",
+     "182206"
+    ],
+    "meanTickWad": "-182206000000000000000000",
+    "answer": "12226146402",
+    "answerTickWad": "-182206000000366564797018"
+   },
+   {
+    "name": "M0's Pons reading at 1796049900",
+    "origin": "robinhood",
+    "round": "1796049900",
+    "ref": "126596814",
+    "marks": [
+     "-182206000000000000000000",
+     "-182206000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182206",
+     "182206",
+     "182206"
+    ],
+    "meanTickWad": "-182206000000000000000000",
+    "answer": "12226146402",
+    "answerTickWad": "-182206000000366564797018"
+   },
+   {
+    "name": "M0's Pons reading at 1796049905",
+    "origin": "robinhood",
+    "round": "1796049905",
+    "ref": "126596864",
+    "marks": [
+     "-182206000000000000000000",
+     "-182206000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182206",
+     "182206",
+     "182206"
+    ],
+    "meanTickWad": "-182206000000000000000000",
+    "answer": "12226146402",
+    "answerTickWad": "-182206000000366564797018"
+   },
+   {
+    "name": "M0's Pons reading at 1796049910",
+    "origin": "robinhood",
+    "round": "1796049910",
+    "ref": "126596914",
+    "marks": [
+     "-182206000000000000000000",
+     "-182206000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182206",
+     "182206",
+     "182206"
+    ],
+    "meanTickWad": "-182206000000000000000000",
+    "answer": "12226146402",
+    "answerTickWad": "-182206000000366564797018"
+   },
+   {
+    "name": "M0's Pons reading at 1796049915",
+    "origin": "robinhood",
+    "round": "1796049915",
+    "ref": "126596963",
+    "marks": [
+     "-182206000000000000000000",
+     "-182206000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182206",
+     "182206",
+     "182206"
+    ],
+    "meanTickWad": "-182206000000000000000000",
+    "answer": "12226146402",
+    "answerTickWad": "-182206000000366564797018"
+   },
+   {
+    "name": "M0's Pons reading at 1796049920",
+    "origin": "robinhood",
+    "round": "1796049920",
+    "ref": "126597013",
+    "marks": [
+     "-182206000000000000000000",
+     "-182206000000000000000000",
+     "-182029000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182206",
+     "182206",
+     "182029"
+    ],
+    "meanTickWad": "-182147000000000000000000",
+    "answer": "12298490253",
+    "answerTickWad": "-182147000000491454431083"
+   },
+   {
+    "name": "a flat pool: three equal marks",
+    "origin": "solana",
+    "round": "1800000000",
+    "ref": "475798410",
+    "marks": [
+     "-95101658402770849363360",
+     "-95101658402770849363360",
+     "-95101658402770849363360"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-95101658402770849363360",
+    "answer": "74129991520450",
+    "answerTickWad": "-95101658402770849363360"
+   },
+   {
+    "name": "a negative mean truncates toward zero",
+    "origin": "solana",
+    "round": "1800000005",
+    "ref": "1",
+    "marks": [
+     "-100000000000000000001",
+     "-100000000000000000000",
+     "-100000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-100000000000000000000",
+    "answer": "990050328741209514",
+    "answerTickWad": "-100000000000000010000"
+   },
+   {
+    "name": "a positive mean truncates toward zero",
+    "origin": "robinhood",
+    "round": "1800000010",
+    "ref": "2",
+    "marks": [
+     "100000000000000000001",
+     "100000000000000000000",
+     "100000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "100000000000000000000",
+    "answer": "1010049662092876534",
+    "answerTickWad": "99999999999999989999"
+   },
+   {
+    "name": "a push held on one mark moves a third of a reading",
+    "origin": "solana",
+    "round": "1800000015",
+    "ref": "3",
+    "marks": [
+     "-95101658402770849363360",
+     "-95101658402770849363360",
+     "-92101658402770849363360"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-94101658402770849363360",
+    "answer": "81925901182372",
+    "answerTickWad": "-94101658402770899115848"
+   },
+   {
+    "name": "price 1: tick 0",
+    "origin": "robinhood",
+    "round": "1800000020",
+    "ref": "4",
+    "marks": [
+     "0",
+     "0",
+     "0"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "0",
+    "answer": "1000000000000000000",
+    "answerTickWad": "0"
+   },
+   {
+    "name": "a Pons move between marks",
+    "origin": "robinhood",
+    "round": "1800000025",
+    "ref": "126596517",
+    "marks": [
+     "-182507000000000000000000",
+     "-182507000000000000000000",
+     "-182206000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "182507",
+     "182507",
+     "182206"
+    ],
+    "meanTickWad": "-182406666666666666666666",
+    "answer": "11983265595",
+    "answerTickWad": "-182406666667112762393299"
+   },
+   {
+    "name": "seeded PumpSwap 0",
+    "origin": "solana",
+    "round": "1800000100",
+    "ref": "434514067725",
+    "marks": [
+     "-16986181597665733317118",
+     "-60220731147751997385920",
+     "-16840037782841807527141"
+    ],
+    "nums": [
+     "95519654694702",
+     "1556125414702",
+     "86214407302123"
+    ],
+    "dens": [
+     "522103199823003",
+     "641603848235675",
+     "464404939228515"
+    ],
+    "ticks": [],
+    "meanTickWad": "-31348983509419846076726",
+    "answer": "43510994901298920",
+    "answerTickWad": "-31348983509419846076726"
+   },
+   {
+    "name": "seeded PumpSwap 1",
+    "origin": "solana",
+    "round": "1800000105",
+    "ref": "891184840263",
+    "marks": [
+     "-29973572440945185837826",
+     "-20342796097127498739523",
+     "-23039294931135198330848"
+    ],
+    "nums": [
+     "8735497591166",
+     "31824643960763",
+     "91172568840073"
+    ],
+    "dens": [
+     "174967858860815",
+     "243330076098043",
+     "912847081014345"
+    ],
+    "ticks": [],
+    "meanTickWad": "-24451887823069294302732",
+    "answer": "86720365115641188",
+    "answerTickWad": "-24451887823069294379403"
+   },
+   {
+    "name": "seeded PumpSwap 2",
+    "origin": "solana",
+    "round": "1800000110",
+    "ref": "550679752697",
+    "marks": [
+     "-30794430642687672697105",
+     "-29602233981881968228080",
+     "-21486521377603700901781"
+    ],
+    "nums": [
+     "11638722731795",
+     "26165791994415",
+     "16179324875765"
+    ],
+    "dens": [
+     "253060048829306",
+     "504984787713216",
+     "138695224628065"
+    ],
+    "ticks": [],
+    "meanTickWad": "-27294395334057780608988",
+    "answer": "65264758755868126",
+    "answerTickWad": "-27294395334057780738995"
+   },
+   {
+    "name": "seeded PumpSwap 3",
+    "origin": "solana",
+    "round": "1800000115",
+    "ref": "118765110969",
+    "marks": [
+     "-20950620012713107163384",
+     "-5965138846385467257252",
+     "-42450023925310473108681"
+    ],
+    "nums": [
+     "92634866507711",
+     "26265392916287",
+     "5802150109977"
+    ],
+    "dens": [
+     "752666966270946",
+     "47690693541997",
+     "404648469653934"
+    ],
+    "ticks": [],
+    "meanTickWad": "-23121927594803015843105",
+    "answer": "99055284288931142",
+    "answerTickWad": "-23121927594803015903109"
+   },
+   {
+    "name": "seeded PumpSwap 4",
+    "origin": "solana",
+    "round": "1800000120",
+    "ref": "645950710224",
+    "marks": [
+     "-4930918088673042519131",
+     "-16895143230554098076008",
+     "-23816259225318454103980"
+    ],
+    "nums": [
+     "70399358917195",
+     "53947579413775",
+     "48680575505621"
+    ],
+    "dens": [
+     "115267015714486",
+     "292201220561973",
+     "526782073076188"
+    ],
+    "ticks": [],
+    "meanTickWad": "-15214106848181864899706",
+    "answer": "218420184533880538",
+    "answerTickWad": "-15214106848181864919707"
+   },
+   {
+    "name": "seeded PumpSwap 5",
+    "origin": "solana",
+    "round": "1800000125",
+    "ref": "55201115313",
+    "marks": [
+     "-7470817489309557140589",
+     "-7952522054055062495194",
+     "-9297710974719003914579"
+    ],
+    "nums": [
+     "32645549716573",
+     "63564034220842",
+     "88270010858461"
+    ],
+    "dens": [
+     "68906667295889",
+     "140788710044281",
+     "223659550994567"
+    ],
+    "ticks": [],
+    "meanTickWad": "-8240350172694541183454",
+    "answer": "438676158419275774",
+    "answerTickWad": "-8240350172694541193454"
+   },
+   {
+    "name": "seeded PumpSwap 6",
+    "origin": "solana",
+    "round": "1800000130",
+    "ref": "444132707825",
+    "marks": [
+     "-25311521169532091144813",
+     "-23498962934106201753676",
+     "-28341814051954098684647"
+    ],
+    "nums": [
+     "21020949070267",
+     "77338472601349",
+     "45015834232065"
+    ],
+    "dens": [
+     "264157385585246",
+     "810758592441272",
+     "765901832309008"
+    ],
+    "ticks": [],
+    "meanTickWad": "-25717432718530797194378",
+    "answer": "76412063713835975",
+    "answerTickWad": "-25717432718530797244381"
+   },
+   {
+    "name": "seeded PumpSwap 7",
+    "origin": "solana",
+    "round": "1800000135",
+    "ref": "643281272974",
+    "marks": [
+     "-19548932903164862262232",
+     "-29611539952887397323696",
+     "-25448415401687887337309"
+    ],
+    "nums": [
+     "41655588191117",
+     "50561091833366",
+     "60827012504976"
+    ],
+    "dens": [
+     "294191548893405",
+     "976708545592229",
+     "774911075517396"
+    ],
+    "ticks": [],
+    "meanTickWad": "-24869629419246715641079",
+    "answer": "83172492728312227",
+    "answerTickWad": "-24869629419246715701082"
+   },
+   {
+    "name": "seeded PumpSwap 8",
+    "origin": "solana",
+    "round": "1800000140",
+    "ref": "568666322775",
+    "marks": [
+     "-25805819836338742817036",
+     "-19458502377366157293913",
+     "-25720900092672455601895"
+    ],
+    "nums": [
+     "70188329588369",
+     "30645177549144",
+     "61361850588481"
+    ],
+    "dens": [
+     "926704750809145",
+     "214482524110510",
+     "803317260121902"
+    ],
+    "ticks": [],
+    "meanTickWad": "-23661740768792451904281",
+    "answer": "93850163288590543",
+    "answerTickWad": "-23661740768792452000953"
+   },
+   {
+    "name": "seeded PumpSwap 9",
+    "origin": "solana",
+    "round": "1800000145",
+    "ref": "807864536322",
+    "marks": [
+     "-14278229799734993808789",
+     "-36386120070043365185199",
+     "-28357262161867787762909"
+    ],
+    "nums": [
+     "49535713499538",
+     "14905016879190",
+     "47716038635844"
+    ],
+    "dens": [
+     "206529960253867",
+     "566868836539547",
+     "813098306507508"
+    ],
+    "ticks": [],
+    "meanTickWad": "-26340537343882048918965",
+    "answer": "71796321237938005",
+    "answerTickWad": "-26340537343882049032305"
+   },
+   {
+    "name": "seeded PumpSwap 10",
+    "origin": "solana",
+    "round": "1800000150",
+    "ref": "341810097864",
+    "marks": [
+     "-60259943663292187114109",
+     "-13966994537306248200005",
+     "-5744459413061106644846"
+    ],
+    "nums": [
+     "1319604667459",
+     "65330706211242",
+     "89787142322118"
+    ],
+    "dens": [
+     "546221889429861",
+     "264037669934957",
+     "159470508383580"
+    ],
+    "ticks": [],
+    "meanTickWad": "-26657132537886513986320",
+    "answer": "69558999211660029",
+    "answerTickWad": "-26657132537886514096326"
+   },
+   {
+    "name": "seeded PumpSwap 11",
+    "origin": "solana",
+    "round": "1800000155",
+    "ref": "522111764630",
+    "marks": [
+     "-24851365357647314589462",
+     "-21521465632001534017989",
+     "-32625444813657792900138"
+    ],
+    "nums": [
+     "60378089182715",
+     "99415055977416",
+     "8545185026550"
+    ],
+    "dens": [
+     "724613612471656",
+     "855206135322957",
+     "223128833768941"
+    ],
+    "ticks": [],
+    "meanTickWad": "-26332758601102213835863",
+    "answer": "71852188682264214",
+    "answerTickWad": "-26332758601102213872531"
+   },
+   {
+    "name": "seeded PumpSwap 12",
+    "origin": "solana",
+    "round": "1800000160",
+    "ref": "251834008687",
+    "marks": [
+     "-16766722260398252300926",
+     "-17000222126961865306331",
+     "-18244894012924815284164"
+    ],
+    "nums": [
+     "43675976597839",
+     "71277487985043",
+     "80948453508395"
+    ],
+    "dens": [
+     "233547764331778",
+     "390144724317701",
+     "501804578760576"
+    ],
+    "ticks": [],
+    "meanTickWad": "-17337279466761644297140",
+    "answer": "176640044131022774",
+    "answerTickWad": "-17337279466761644317141"
+   },
+   {
+    "name": "seeded PumpSwap 13",
+    "origin": "solana",
+    "round": "1800000165",
+    "ref": "1048174177642",
+    "marks": [
+     "-20778514850295290177286",
+     "-21916369102311463215628",
+     "-25015565379616075478283"
+    ],
+    "nums": [
+     "26215053069637",
+     "56775867955332",
+     "27575551805126"
+    ],
+    "dens": [
+     "209365470979309",
+     "508079896200805",
+     "336420223757599"
+    ],
+    "ticks": [],
+    "meanTickWad": "-22570149777407609623732",
+    "answer": "104674249751141639",
+    "answerTickWad": "-22570149777407609710403"
+   },
+   {
+    "name": "seeded PumpSwap 14",
+    "origin": "solana",
+    "round": "1800000170",
+    "ref": "461657547498",
+    "marks": [
+     "-23561283309359087221602",
+     "-30921922074683133587994",
+     "-23641902360693417640502"
+    ],
+    "nums": [
+     "73355660276079",
+     "42647115291521",
+     "20932202138840"
+    ],
+    "dens": [
+     "773812968812905",
+     "939170691749470",
+     "222596514331346"
+    ],
+    "ticks": [],
+    "meanTickWad": "-26041702581578546150032",
+    "answer": "73974113960201742",
+    "answerTickWad": "-26041702581578546226703"
+   },
+   {
+    "name": "seeded PumpSwap 15",
+    "origin": "solana",
+    "round": "1800000175",
+    "ref": "539553091033",
+    "marks": [
+     "-17448909693197539016747",
+     "-38671572313444860306518",
+     "-39234898175760638370254"
+    ],
+    "nums": [
+     "68748326434287",
+     "8016384093938",
+     "19538108373886"
+    ],
+    "dens": [
+     "393568890646782",
+     "383159497663308",
+     "987978059190125"
+    ],
+    "ticks": [],
+    "meanTickWad": "-31785126727467679231173",
+    "answer": "41654171567262170",
+    "answerTickWad": "-31785126727467679291176"
+   },
+   {
+    "name": "seeded Pons 0",
+    "origin": "robinhood",
+    "round": "1800000400",
+    "ref": "182422944344",
+    "marks": [
+     "225299000000000000000000",
+     "195560000000000000000000",
+     "-7689000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "-225299",
+     "-195560",
+     "7689"
+    ],
+    "meanTickWad": "137723333333333333333333",
+    "answer": "957082393720696787795667",
+    "answerTickWad": "137723333333333333319999"
+   },
+   {
+    "name": "seeded Pons 1",
+    "origin": "robinhood",
+    "round": "1800000405",
+    "ref": "1054527391917",
+    "marks": [
+     "-35688000000000000000000",
+     "45179000000000000000000",
+     "-77452000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "35688",
+     "-45179",
+     "77452"
+    ],
+    "meanTickWad": "-22653666666666666666666",
+    "answer": "103803726732527765",
+    "answerTickWad": "-22653666666666666730003"
+   },
+   {
+    "name": "seeded Pons 2",
+    "origin": "robinhood",
+    "round": "1800000410",
+    "ref": "216418778228",
+    "marks": [
+     "41611000000000000000000",
+     "108117000000000000000000",
+     "46790000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "-41611",
+     "-108117",
+     "-46790"
+    ],
+    "meanTickWad": "65506000000000000000000",
+    "answer": "699434738105421377303",
+    "answerTickWad": "65505999999999999989999"
+   },
+   {
+    "name": "seeded Pons 3",
+    "origin": "robinhood",
+    "round": "1800000415",
+    "ref": "378613801865",
+    "marks": [
+     "48815000000000000000000",
+     "288019000000000000000000",
+     "275299000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "-48815",
+     "-288019",
+     "-275299"
+    ],
+    "meanTickWad": "204044333333333333333333",
+    "answer": "726256037737792989188647127",
+    "answerTickWad": "204044333333333333319999"
+   },
+   {
+    "name": "seeded Pons 4",
+    "origin": "robinhood",
+    "round": "1800000420",
+    "ref": "653866594726",
+    "marks": [
+     "-199798000000000000000000",
+     "113478000000000000000000",
+     "-10722000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "199798",
+     "-113478",
+     "10722"
+    ],
+    "meanTickWad": "-32347333333333333333333",
+    "answer": "39377070170947909",
+    "answerTickWad": "-32347333333333333400003"
+   },
+   {
+    "name": "seeded Pons 5",
+    "origin": "robinhood",
+    "round": "1800000425",
+    "ref": "277913349911",
+    "marks": [
+     "6746000000000000000000",
+     "94694000000000000000000",
+     "-185149000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "-6746",
+     "-94694",
+     "185149"
+    ],
+    "meanTickWad": "-27903000000000000000000",
+    "answer": "61411356951264093",
+    "answerTickWad": "-27903000000000000140006"
+   },
+   {
+    "name": "seeded Pons 6",
+    "origin": "robinhood",
+    "round": "1800000430",
+    "ref": "399658961925",
+    "marks": [
+     "63962000000000000000000",
+     "15906000000000000000000",
+     "167951000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "-63962",
+     "-15906",
+     "-167951"
+    ],
+    "meanTickWad": "82606333333333333333333",
+    "answer": "3866946007747985197463",
+    "answerTickWad": "82606333333333333329999"
+   },
+   {
+    "name": "seeded Pons 7",
+    "origin": "robinhood",
+    "round": "1800000435",
+    "ref": "695128030884",
+    "marks": [
+     "243625000000000000000000",
+     "-28934000000000000000000",
+     "214055000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "-243625",
+     "28934",
+     "-214055"
+    ],
+    "meanTickWad": "142915333333333333333333",
+    "answer": "1608509938373581100545080",
+    "answerTickWad": "142915333333333333319999"
+   },
+   {
+    "name": "seeded Pons 8",
+    "origin": "robinhood",
+    "round": "1800000440",
+    "ref": "401692376714",
+    "marks": [
+     "-10620000000000000000000",
+     "220706000000000000000000",
+     "-83690000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "10620",
+     "-220706",
+     "83690"
+    ],
+    "meanTickWad": "42132000000000000000000",
+    "answer": "67558193611850817351",
+    "answerTickWad": "42131999999999999989999"
+   },
+   {
+    "name": "seeded Pons 9",
+    "origin": "robinhood",
+    "round": "1800000445",
+    "ref": "556777091691",
+    "marks": [
+     "160431000000000000000000",
+     "-140854000000000000000000",
+     "260807000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "-160431",
+     "140854",
+     "-260807"
+    ],
+    "meanTickWad": "93461333333333333333333",
+    "answer": "11449096044853287730867",
+    "answerTickWad": "93461333333333333319999"
+   },
+   {
+    "name": "seeded Pons 10",
+    "origin": "robinhood",
+    "round": "1800000450",
+    "ref": "316819066013",
+    "marks": [
+     "-183851000000000000000000",
+     "-21828000000000000000000",
+     "258734000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "183851",
+     "21828",
+     "-258734"
+    ],
+    "meanTickWad": "17685000000000000000000",
+    "answer": "5861535388120636154",
+    "answerTickWad": "17685000000000000000000"
+   },
+   {
+    "name": "seeded Pons 11",
+    "origin": "robinhood",
+    "round": "1800000455",
+    "ref": "157720453055",
+    "marks": [
+     "-129265000000000000000000",
+     "105071000000000000000000",
+     "-73036000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "129265",
+     "-105071",
+     "73036"
+    ],
+    "meanTickWad": "-32410000000000000000000",
+    "answer": "39131091036199334",
+    "answerTickWad": "-32410000000000000130006"
+   },
+   {
+    "name": "seeded Pons 12",
+    "origin": "robinhood",
+    "round": "1800000460",
+    "ref": "131142068792",
+    "marks": [
+     "-65703000000000000000000",
+     "102036000000000000000000",
+     "-218811000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "65703",
+     "-102036",
+     "218811"
+    ],
+    "meanTickWad": "-60826000000000000000000",
+    "answer": "2282929276405319",
+    "answerTickWad": "-60826000000000002700134"
+   },
+   {
+    "name": "seeded Pons 13",
+    "origin": "robinhood",
+    "round": "1800000465",
+    "ref": "136729840206",
+    "marks": [
+     "-223269000000000000000000",
+     "204014000000000000000000",
+     "165125000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "223269",
+     "-204014",
+     "-165125"
+    ],
+    "meanTickWad": "48623333333333333333333",
+    "answer": "129294174790657616626",
+    "answerTickWad": "48623333333333333319999"
+   },
+   {
+    "name": "seeded Pons 14",
+    "origin": "robinhood",
+    "round": "1800000470",
+    "ref": "848365880964",
+    "marks": [
+     "-239782000000000000000000",
+     "-173685000000000000000000",
+     "205002000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "239782",
+     "173685",
+     "-205002"
+    ],
+    "meanTickWad": "-69488333333333333333333",
+    "answer": "960087708334117",
+    "answerTickWad": "-69488333333333337120189"
+   },
+   {
+    "name": "seeded Pons 15",
+    "origin": "robinhood",
+    "round": "1800000475",
+    "ref": "1011100482570",
+    "marks": [
+     "-112498000000000000000000",
+     "287786000000000000000000",
+     "49737000000000000000000"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [
+     "112498",
+     "-287786",
+     "-49737"
+    ],
+    "meanTickWad": "75008333333333333333333",
+    "answer": "1808871260352671414829",
+    "answerTickWad": "75008333333333333319999"
+   },
+   {
+    "name": "seeded ticks 0",
+    "origin": "solana",
+    "round": "1800000700",
+    "ref": "1002945637942",
+    "marks": [
+     "383174679410863022740095",
+     "-45449542917918642420680",
+     "-33179639854463258040586"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "101515165546160374092943",
+    "answer": "25616936983497565388087",
+    "answerTickWad": "101515165546160374080107"
+   },
+   {
+    "name": "seeded ticks 1",
+    "origin": "robinhood",
+    "round": "1800000705",
+    "ref": "403565835402",
+    "marks": [
+     "-201369335928748157667673",
+     "-178384127099909602346862",
+     "-354915124501019796148350"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-244889529176559185387628",
+    "answer": "23180063",
+    "answerTickWad": "-244889529261830815378745"
+   },
+   {
+    "name": "seeded ticks 2",
+    "origin": "solana",
+    "round": "1800000710",
+    "ref": "924490755660",
+    "marks": [
+     "-261680586553119409946877",
+     "-127299858624565477184187",
+     "-201756396719958866822294"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-196912280632547917984452",
+    "answer": "2809544215",
+    "answerTickWad": "-196912280635951295402693"
+   },
+   {
+    "name": "seeded ticks 3",
+    "origin": "robinhood",
+    "round": "1800000715",
+    "ref": "90255952004",
+    "marks": [
+     "-69133866058062646724852",
+     "131281990408561019325859",
+     "-382387399209082351769318"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-106746424952861326389437",
+    "answer": "23136275626527",
+    "answerTickWad": "-106746424952861341055169"
+   },
+   {
+    "name": "seeded ticks 4",
+    "origin": "solana",
+    "round": "1800000720",
+    "ref": "861441575436",
+    "marks": [
+     "-34686231909373682700156",
+     "125662900849722190638937",
+     "-370355681376487391406903"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-93126337478712961156040",
+    "answer": "90318508910325",
+    "answerTickWad": "-93126337478712973115107"
+   },
+   {
+    "name": "seeded ticks 5",
+    "origin": "robinhood",
+    "round": "1800000725",
+    "ref": "641873498273",
+    "marks": [
+     "-95955541194333949833105",
+     "331585890963732410035431",
+     "-374470498211178020108655"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-46280049480593186635443",
+    "answer": "9776501651842645",
+    "answerTickWad": "-46280049480593186806564"
+   },
+   {
+    "name": "seeded ticks 6",
+    "origin": "solana",
+    "round": "1800000730",
+    "ref": "394609809850",
+    "marks": [
+     "-104899905322855728950053",
+     "-336417892147581127115187",
+     "-319584868099687850738957"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-253634221856708235601399",
+    "answer": "9668440",
+    "answerTickWad": "-253634222297320704050448"
+   },
+   {
+    "name": "seeded ticks 7",
+    "origin": "robinhood",
+    "round": "1800000735",
+    "ref": "971423935278",
+    "marks": [
+     "13015926681376313930099",
+     "-241204599030897246919334",
+     "-251236774568359676882353"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-159808482305960203290529",
+    "answer": "114802882849",
+    "answerTickWad": "-159808482305972413586288"
+   },
+   {
+    "name": "seeded ticks 8",
+    "origin": "solana",
+    "round": "1800000740",
+    "ref": "230314765348",
+    "marks": [
+     "-286077657211338183332536",
+     "-217101643800505902801262",
+     "181994394594432117987325"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-107061635472470656048824",
+    "answer": "22418405222713",
+    "answerTickWad": "-107061635472470865382685"
+   },
+   {
+    "name": "seeded ticks 9",
+    "origin": "robinhood",
+    "round": "1800000745",
+    "ref": "236908130999",
+    "marks": [
+     "-371465924963090642560235",
+     "-254426756268337377826706",
+     "-339718884300846354841108"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-321870521844091458409349",
+    "answer": "10520",
+    "answerTickWad": "-321871074356907019423451"
+   },
+   {
+    "name": "seeded ticks 10",
+    "origin": "solana",
+    "round": "1800000750",
+    "ref": "455565953855",
+    "marks": [
+     "180813266599378993536187",
+     "-256844512313368495308024",
+     "-18958076429478845481938"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-31663107381156115751258",
+    "answer": "42165520860009770",
+    "answerTickWad": "-31663107381156115875809"
+   },
+   {
+    "name": "seeded ticks 11",
+    "origin": "robinhood",
+    "round": "1800000755",
+    "ref": "45854169691",
+    "marks": [
+     "-354865274757254559564236",
+     "316921426756192121613601",
+     "240731489509919863659360"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "67595880502952475236241",
+    "answer": "861995537230058167466",
+    "answerTickWad": "67595880502952475226980"
+   },
+   {
+    "name": "the lowest postable mean",
+    "origin": "solana",
+    "round": "1800000900",
+    "ref": "5",
+    "marks": [
+     "-414486039659396063865253",
+     "-414486039659396063865253",
+     "-414486039659396063865253"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "-414486039659396063865253",
+    "answer": "1",
+    "answerTickWad": "-414486039659396063865253"
+   },
+   {
+    "name": "the highest postable mean",
+    "origin": "robinhood",
+    "round": "1800000905",
+    "ref": "6",
+    "marks": [
+     "465854893764158898477481",
+     "465854893764158898477481",
+     "465854893764158898477481"
+    ],
+    "nums": [],
+    "dens": [],
+    "ticks": [],
+    "meanTickWad": "465854893764158898477481",
+    "answer": "170141183460469231619567779495388808728",
+    "answerTickWad": "465854893764158898457480"
+   }
+  ],
+  "bounds": [
+   {
+    "tickWad": "-887272000000000000000000",
+    "answer": "0",
+    "postable": false
+   },
+   {
+    "tickWad": "-414486039659396063865254",
+    "answer": "0",
+    "postable": false
+   },
+   {
+    "tickWad": "-414486039659396063865253",
+    "answer": "1",
+    "postable": true
+   },
+   {
+    "tickWad": "-414486039659396063865252",
+    "answer": "1",
+    "postable": true
+   },
+   {
+    "tickWad": "0",
+    "answer": "1000000000000000000",
+    "postable": true
+   },
+   {
+    "tickWad": "465854893764158898477480",
+    "answer": "170141183460469231619567779495388808728",
+    "postable": true
+   },
+   {
+    "tickWad": "465854893764158898477481",
+    "answer": "170141183460469231619567779495388808728",
+    "postable": true
+   },
+   {
+    "tickWad": "465854893764158898477482",
+    "answer": "170141183460469231789708962961691840176",
+    "postable": false
+   },
+   {
+    "tickWad": "887272000000000000000000",
+    "answer": "340256786836286856860557465888263687928205524152513079578",
+    "postable": false
+   }
+  ],
+  "refusals": [
+   {
+    "name": "a round off the grid",
+    "round": "1800000003",
+    "marks": [
+     {
+      "m": "1799999993",
+      "tickWad": "0"
+     },
+     {
+      "m": "1799999998",
+      "tickWad": "0"
+     },
+     {
+      "m": "1800000003",
+      "tickWad": "0"
+     }
+    ],
+    "why": "a pool round's time is a multiple of 5 s, not 1800000003"
+   },
+   {
+    "name": "two marks",
+    "round": "1800000000",
+    "marks": [
+     {
+      "m": "1799999995",
+      "tickWad": "0"
+     },
+     {
+      "m": "1800000000",
+      "tickWad": "0"
+     }
+    ],
+    "why": "a round at 1800000000 reads the marks 1799999990, 1799999995, 1800000000, not 1799999995, 1800000000"
+   },
+   {
+    "name": "the marks out of order",
+    "round": "1800000000",
+    "marks": [
+     {
+      "m": "1800000000",
+      "tickWad": "0"
+     },
+     {
+      "m": "1799999995",
+      "tickWad": "0"
+     },
+     {
+      "m": "1799999990",
+      "tickWad": "0"
+     }
+    ],
+    "why": "a round at 1800000000 reads the marks 1799999990, 1799999995, 1800000000, not 1800000000, 1799999995, 1799999990"
+   },
+   {
+    "name": "a mark off the grid",
+    "round": "1800000000",
+    "marks": [
+     {
+      "m": "1799999989",
+      "tickWad": "0"
+     },
+     {
+      "m": "1799999995",
+      "tickWad": "0"
+     },
+     {
+      "m": "1800000000",
+      "tickWad": "0"
+     }
+    ],
+    "why": "a round at 1800000000 reads the marks 1799999990, 1799999995, 1800000000, not 1799999989, 1799999995, 1800000000"
+   },
+   {
+    "name": "an unpriced mark",
+    "round": "1800000000",
+    "marks": [
+     {
+      "m": "1799999990",
+      "tickWad": "0"
+     },
+     {
+      "m": "1799999995",
+      "tickWad": null
+     },
+     {
+      "m": "1800000000",
+      "tickWad": "0"
+     }
+    ],
+    "why": "the mark at 1799999995 has no price"
+   },
+   {
+    "name": "a tick past the bound",
+    "round": "1800000000",
+    "marks": [
+     {
+      "m": "1799999990",
+      "tickWad": "0"
+     },
+     {
+      "m": "1799999995",
+      "tickWad": "887272000000000000000001"
+     },
+     {
+      "m": "1800000000",
+      "tickWad": "0"
+     }
+    ],
+    "why": "the mark at 1799999995 has a tick past the bound: 887272000000000000000001"
+   },
+   {
+    "name": "an answer of 0",
+    "round": "1800000000",
+    "marks": [
+     {
+      "m": "1799999990",
+      "tickWad": "-414486039659396063865254"
+     },
+     {
+      "m": "1799999995",
+      "tickWad": "-414486039659396063865254"
+     },
+     {
+      "m": "1800000000",
+      "tickWad": "-414486039659396063865254"
+     }
+    ],
+    "why": "answer 0 is not in (0, int128 max]"
+   },
+   {
+    "name": "an answer past int128",
+    "round": "1800000000",
+    "marks": [
+     {
+      "m": "1799999990",
+      "tickWad": "465854893764158898477482"
+     },
+     {
+      "m": "1799999995",
+      "tickWad": "465854893764158898477482"
+     },
+     {
+      "m": "1800000000",
+      "tickWad": "465854893764158898477482"
+     }
+    ],
+    "why": "answer 170141183460469231789708962961691840176 is not in (0, int128 max]"
+   }
+  ],
+  "maturity": [
+   {
+    "feedClass": 0,
+    "obs": "1796049875",
+    "lastObs": "1796049875",
+    "time": "1796049815"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049876",
+    "lastObs": "1796049875",
+    "time": "1796049816"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "time": "1796049820"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049889",
+    "lastObs": "1796049875",
+    "time": "1796049829"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049890",
+    "lastObs": "1796049875",
+    "time": "1796049830"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049891",
+    "lastObs": "1796049875",
+    "time": "1796049831"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049934",
+    "lastObs": "1796049875",
+    "time": "1796049874"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049935",
+    "lastObs": "1796049875",
+    "time": "1796049875"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049936",
+    "lastObs": "1796049875",
+    "time": "1796049876"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796053475",
+    "lastObs": "1796049875",
+    "time": "1796053415"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796132674",
+    "lastObs": "1796049875",
+    "time": "1796132614"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796132675",
+    "lastObs": "1796049875",
+    "time": "1796132615"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796132676",
+    "lastObs": "1796049875",
+    "time": "1796132616"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796136275",
+    "lastObs": "1796049875",
+    "time": "1796136215"
+   },
+   {
+    "feedClass": 0,
+    "obs": "0",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 0,
+    "obs": "14",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 0,
+    "obs": "15",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 0,
+    "obs": "16",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 0,
+    "obs": "59",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 0,
+    "obs": "60",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 0,
+    "obs": "61",
+    "lastObs": "0",
+    "time": "1"
+   },
+   {
+    "feedClass": 0,
+    "obs": "1796049874",
+    "lastObs": "1796049875",
+    "time": "1796049814"
+   },
+   {
+    "feedClass": 0,
+    "obs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "lastObs": "0",
+    "time": "115792089237316195423570985008687907853269984665640564039457584007913129639875"
+   },
+   {
+    "feedClass": 0,
+    "obs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "lastObs": "115792089237316195423570985008687907853269984665640564039457584007913129557134",
+    "time": "115792089237316195423570985008687907853269984665640564039457584007913129639875"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049875",
+    "lastObs": "1796049875",
+    "time": "1796049815"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049876",
+    "lastObs": "1796049875",
+    "time": "1796049816"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "time": "1796049820"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049889",
+    "lastObs": "1796049875",
+    "time": "1796049829"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049890",
+    "lastObs": "1796049875",
+    "time": "1796049830"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049891",
+    "lastObs": "1796049875",
+    "time": "1796049831"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049934",
+    "lastObs": "1796049875",
+    "time": "1796049874"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049935",
+    "lastObs": "1796049875",
+    "time": "1796049875"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049936",
+    "lastObs": "1796049875",
+    "time": "1796049876"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796053475",
+    "lastObs": "1796049875",
+    "time": "1796053415"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796132674",
+    "lastObs": "1796049875",
+    "time": "1796132614"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796132675",
+    "lastObs": "1796049875",
+    "time": "1796132615"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796132676",
+    "lastObs": "1796049875",
+    "time": "1796049815"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796136275",
+    "lastObs": "1796049875",
+    "time": "1796049815"
+   },
+   {
+    "feedClass": 1,
+    "obs": "0",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 1,
+    "obs": "14",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 1,
+    "obs": "15",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 1,
+    "obs": "16",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 1,
+    "obs": "59",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 1,
+    "obs": "60",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 1,
+    "obs": "61",
+    "lastObs": "0",
+    "time": "1"
+   },
+   {
+    "feedClass": 1,
+    "obs": "1796049874",
+    "lastObs": "1796049875",
+    "time": "1796049814"
+   },
+   {
+    "feedClass": 1,
+    "obs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 1,
+    "obs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "lastObs": "115792089237316195423570985008687907853269984665640564039457584007913129557134",
+    "time": "115792089237316195423570985008687907853269984665640564039457584007913129557074"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049875",
+    "lastObs": "1796049875",
+    "time": "1796049860"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049876",
+    "lastObs": "1796049875",
+    "time": "1796049861"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "time": "1796049865"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049889",
+    "lastObs": "1796049875",
+    "time": "1796049874"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049890",
+    "lastObs": "1796049875",
+    "time": "1796049875"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049891",
+    "lastObs": "1796049875",
+    "time": "1796049876"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049934",
+    "lastObs": "1796049875",
+    "time": "1796049919"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049935",
+    "lastObs": "1796049875",
+    "time": "1796049920"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049936",
+    "lastObs": "1796049875",
+    "time": "1796049921"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796053475",
+    "lastObs": "1796049875",
+    "time": "1796053460"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796132674",
+    "lastObs": "1796049875",
+    "time": "1796132659"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796132675",
+    "lastObs": "1796049875",
+    "time": "1796132660"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796132676",
+    "lastObs": "1796049875",
+    "time": "1796132661"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796136275",
+    "lastObs": "1796049875",
+    "time": "1796136260"
+   },
+   {
+    "feedClass": 2,
+    "obs": "0",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 2,
+    "obs": "14",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 2,
+    "obs": "15",
+    "lastObs": "0",
+    "time": "0"
+   },
+   {
+    "feedClass": 2,
+    "obs": "16",
+    "lastObs": "0",
+    "time": "1"
+   },
+   {
+    "feedClass": 2,
+    "obs": "59",
+    "lastObs": "0",
+    "time": "44"
+   },
+   {
+    "feedClass": 2,
+    "obs": "60",
+    "lastObs": "0",
+    "time": "45"
+   },
+   {
+    "feedClass": 2,
+    "obs": "61",
+    "lastObs": "0",
+    "time": "46"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1796049874",
+    "lastObs": "1796049875",
+    "time": "1796049859"
+   },
+   {
+    "feedClass": 2,
+    "obs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "lastObs": "0",
+    "time": "115792089237316195423570985008687907853269984665640564039457584007913129639920"
+   },
+   {
+    "feedClass": 2,
+    "obs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "lastObs": "115792089237316195423570985008687907853269984665640564039457584007913129557134",
+    "time": "115792089237316195423570985008687907853269984665640564039457584007913129639920"
+   },
+   {
+    "feedClass": 0,
+    "obs": "39105089189",
+    "lastObs": "39105020269",
+    "time": "39105089129"
+   },
+   {
+    "feedClass": 1,
+    "obs": "979400171653",
+    "lastObs": "979400126582",
+    "time": "979400171593"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1042419064082",
+    "lastObs": "1042418972574",
+    "time": "1042419064067"
+   },
+   {
+    "feedClass": 0,
+    "obs": "963043904408",
+    "lastObs": "963043820982",
+    "time": "963043904348"
+   },
+   {
+    "feedClass": 1,
+    "obs": "532337148698",
+    "lastObs": "532337128643",
+    "time": "532337148638"
+   },
+   {
+    "feedClass": 2,
+    "obs": "878961364681",
+    "lastObs": "878961345076",
+    "time": "878961364666"
+   },
+   {
+    "feedClass": 0,
+    "obs": "344639594892",
+    "lastObs": "344639512862",
+    "time": "344639594832"
+   },
+   {
+    "feedClass": 1,
+    "obs": "356855646769",
+    "lastObs": "356855589095",
+    "time": "356855646709"
+   },
+   {
+    "feedClass": 2,
+    "obs": "93224435560",
+    "lastObs": "93224338459",
+    "time": "93224435545"
+   },
+   {
+    "feedClass": 0,
+    "obs": "984852362461",
+    "lastObs": "984852358086",
+    "time": "984852362401"
+   },
+   {
+    "feedClass": 1,
+    "obs": "927096072516",
+    "lastObs": "927096027447",
+    "time": "927096072456"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1062654735770",
+    "lastObs": "1062654638053",
+    "time": "1062654735755"
+   },
+   {
+    "feedClass": 0,
+    "obs": "764148077378",
+    "lastObs": "764148053486",
+    "time": "764148077318"
+   },
+   {
+    "feedClass": 1,
+    "obs": "247717552003",
+    "lastObs": "247717501369",
+    "time": "247717551943"
+   },
+   {
+    "feedClass": 2,
+    "obs": "749145723015",
+    "lastObs": "749145722680",
+    "time": "749145723000"
+   },
+   {
+    "feedClass": 0,
+    "obs": "936509988211",
+    "lastObs": "936509888411",
+    "time": "936509988151"
+   },
+   {
+    "feedClass": 1,
+    "obs": "196143331717",
+    "lastObs": "196143274412",
+    "time": "196143331657"
+   },
+   {
+    "feedClass": 2,
+    "obs": "1069686976675",
+    "lastObs": "1069686960205",
+    "time": "1069686976660"
+   },
+   {
+    "feedClass": 0,
+    "obs": "151067974872",
+    "lastObs": "151067927696",
+    "time": "151067974812"
+   },
+   {
+    "feedClass": 1,
+    "obs": "938080681423",
+    "lastObs": "938080613715",
+    "time": "938080681363"
+   },
+   {
+    "feedClass": 2,
+    "obs": "143303104982",
+    "lastObs": "143303094807",
+    "time": "143303104967"
+   },
+   {
+    "feedClass": 0,
+    "obs": "402014710278",
+    "lastObs": "402014671080",
+    "time": "402014710218"
+   },
+   {
+    "feedClass": 1,
+    "obs": "28092747321",
+    "lastObs": "28092724220",
+    "time": "28092747261"
+   },
+   {
+    "feedClass": 2,
+    "obs": "914324469685",
+    "lastObs": "914324458954",
+    "time": "914324469670"
+   }
+  ],
+  "times": [
+   {
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "lastTime": "1796049860",
+    "flags": 0,
+    "time": "1796049865"
+   },
+   {
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "lastTime": "1796049860",
+    "flags": 1,
+    "time": "1796049865"
+   },
+   {
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "lastTime": "1796049860",
+    "flags": 2,
+    "time": "1796049865"
+   },
+   {
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "lastTime": "1796049860",
+    "flags": 3,
+    "time": "1796049865"
+   },
+   {
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "lastTime": "1796049860",
+    "flags": 129,
+    "time": "1796049865"
+   },
+   {
+    "obs": "1796049880",
+    "lastObs": "1796049875",
+    "lastTime": "1796049860",
+    "flags": 255,
+    "time": "1796049865"
+   },
+   {
+    "obs": "1796139875",
+    "lastObs": "1796049875",
+    "lastTime": "1796049860",
+    "flags": 1,
+    "time": "1796139860"
+   },
+   {
+    "obs": "16",
+    "lastObs": "0",
+    "lastTime": "0",
+    "flags": 0,
+    "time": "1"
+   },
+   {
+    "obs": "15",
+    "lastObs": "0",
+    "lastTime": "0",
+    "flags": 0,
+    "time": "0"
+   },
+   {
+    "obs": "14",
+    "lastObs": "0",
+    "lastTime": "0",
+    "flags": 1,
+    "time": "0"
+   },
+   {
+    "obs": "1800917838",
+    "lastObs": "1800917566",
+    "lastTime": "1800917539",
+    "flags": 191,
+    "time": "1800917823"
+   },
+   {
+    "obs": "1803746166",
+    "lastObs": "1803745648",
+    "lastTime": "1803745628",
+    "flags": 104,
+    "time": "1803746151"
+   },
+   {
+    "obs": "1808361081",
+    "lastObs": "1808360612",
+    "lastTime": "1808360592",
+    "flags": 103,
+    "time": "1808361066"
+   },
+   {
+    "obs": "1803899068",
+    "lastObs": "1803898678",
+    "lastTime": "1803898661",
+    "flags": 156,
+    "time": "1803899053"
+   },
+   {
+    "obs": "1811201328",
+    "lastObs": "1811200840",
+    "lastTime": "1811200807",
+    "flags": 163,
+    "time": "1811201313"
+   },
+   {
+    "obs": "1801109418",
+    "lastObs": "1801109134",
+    "lastTime": "1801109098",
+    "flags": 65,
+    "time": "1801109403"
+   },
+   {
+    "obs": "1803391440",
+    "lastObs": "1803391367",
+    "lastTime": "1803391330",
+    "flags": 133,
+    "time": "1803391425"
+   },
+   {
+    "obs": "1801065187",
+    "lastObs": "1801064687",
+    "lastTime": "1801064668",
+    "flags": 165,
+    "time": "1801065172"
+   },
+   {
+    "obs": "1814410585",
+    "lastObs": "1814410216",
+    "lastTime": "1814410177",
+    "flags": 78,
+    "time": "1814410570"
+   },
+   {
+    "obs": "1807476835",
+    "lastObs": "1807476552",
+    "lastTime": "1807476524",
+    "flags": 67,
+    "time": "1807476820"
+   }
+  ],
+  "tickets": [
+   {
+    "commit": "1800000100",
+    "round": "1800000120",
+    "marks": [
+     "1800000110",
+     "1800000115",
+     "1800000120"
+    ],
+    "time": "1800000105",
+    "before": "1800000100"
+   },
+   {
+    "commit": "1800000101",
+    "round": "1800000120",
+    "marks": [
+     "1800000110",
+     "1800000115",
+     "1800000120"
+    ],
+    "time": "1800000105",
+    "before": "1800000100"
+   },
+   {
+    "commit": "1800000102",
+    "round": "1800000120",
+    "marks": [
+     "1800000110",
+     "1800000115",
+     "1800000120"
+    ],
+    "time": "1800000105",
+    "before": "1800000100"
+   },
+   {
+    "commit": "1800000103",
+    "round": "1800000120",
+    "marks": [
+     "1800000110",
+     "1800000115",
+     "1800000120"
+    ],
+    "time": "1800000105",
+    "before": "1800000100"
+   },
+   {
+    "commit": "1800000104",
+    "round": "1800000120",
+    "marks": [
+     "1800000110",
+     "1800000115",
+     "1800000120"
+    ],
+    "time": "1800000105",
+    "before": "1800000100"
+   },
+   {
+    "commit": "1800000105",
+    "round": "1800000125",
+    "marks": [
+     "1800000115",
+     "1800000120",
+     "1800000125"
+    ],
+    "time": "1800000110",
+    "before": "1800000105"
+   },
+   {
+    "commit": "1800000106",
+    "round": "1800000125",
+    "marks": [
+     "1800000115",
+     "1800000120",
+     "1800000125"
+    ],
+    "time": "1800000110",
+    "before": "1800000105"
+   },
+   {
+    "commit": "1800000107",
+    "round": "1800000125",
+    "marks": [
+     "1800000115",
+     "1800000120",
+     "1800000125"
+    ],
+    "time": "1800000110",
+    "before": "1800000105"
+   },
+   {
+    "commit": "1800000108",
+    "round": "1800000125",
+    "marks": [
+     "1800000115",
+     "1800000120",
+     "1800000125"
+    ],
+    "time": "1800000110",
+    "before": "1800000105"
+   },
+   {
+    "commit": "1800000109",
+    "round": "1800000125",
+    "marks": [
+     "1800000115",
+     "1800000120",
+     "1800000125"
+    ],
+    "time": "1800000110",
+    "before": "1800000105"
+   },
+   {
+    "commit": "1800000299",
+    "round": "1800000315",
+    "marks": [
+     "1800000305",
+     "1800000310",
+     "1800000315"
+    ],
+    "time": "1800000300",
+    "before": "1800000295"
+   },
+   {
+    "commit": "1800000300",
+    "round": "1800000320",
+    "marks": [
+     "1800000310",
+     "1800000315",
+     "1800000320"
+    ],
+    "time": "1800000305",
+    "before": "1800000300"
+   },
+   {
+    "commit": "1800000304",
+    "round": "1800000320",
+    "marks": [
+     "1800000310",
+     "1800000315",
+     "1800000320"
+    ],
+    "time": "1800000305",
+    "before": "1800000300"
+   },
+   {
+    "commit": "1800003064",
+    "round": "1800003080",
+    "marks": [
+     "1800003070",
+     "1800003075",
+     "1800003080"
+    ],
+    "time": "1800003065",
+    "before": "1800003060"
+   },
+   {
+    "commit": "1800002454",
+    "round": "1800002470",
+    "marks": [
+     "1800002460",
+     "1800002465",
+     "1800002470"
+    ],
+    "time": "1800002455",
+    "before": "1800002450"
+   },
+   {
+    "commit": "1800004001",
+    "round": "1800004020",
+    "marks": [
+     "1800004010",
+     "1800004015",
+     "1800004020"
+    ],
+    "time": "1800004005",
+    "before": "1800004000"
+   },
+   {
+    "commit": "1800003285",
+    "round": "1800003305",
+    "marks": [
+     "1800003295",
+     "1800003300",
+     "1800003305"
+    ],
+    "time": "1800003290",
+    "before": "1800003285"
+   },
+   {
+    "commit": "1800003056",
+    "round": "1800003075",
+    "marks": [
+     "1800003065",
+     "1800003070",
+     "1800003075"
+    ],
+    "time": "1800003060",
+    "before": "1800003055"
+   },
+   {
+    "commit": "1800003134",
+    "round": "1800003150",
+    "marks": [
+     "1800003140",
+     "1800003145",
+     "1800003150"
+    ],
+    "time": "1800003135",
+    "before": "1800003130"
+   },
+   {
+    "commit": "1800004950",
+    "round": "1800004970",
+    "marks": [
+     "1800004960",
+     "1800004965",
+     "1800004970"
+    ],
+    "time": "1800004955",
+    "before": "1800004950"
+   },
+   {
+    "commit": "1800002980",
+    "round": "1800003000",
+    "marks": [
+     "1800002990",
+     "1800002995",
+     "1800003000"
+    ],
+    "time": "1800002985",
+    "before": "1800002980"
+   }
+  ]
+ }
+}

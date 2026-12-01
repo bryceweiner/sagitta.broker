@@ -1,0 +1,16 @@
+{
+  "name": "@sagitta/scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "fork": "bun fork.ts",
+    "record-proofs": "bun record-proofs.ts"
+  },
+  "dependencies": {
+    "@sagitta/config": "workspace:*",
+    "@sagitta/sdk": "workspace:*",
+    "viem": "2.57.7"
+  }
+}

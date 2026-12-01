@@ -1,0 +1,63 @@
+---
+// Replaces Starlight's SiteTitle with the brand masthead: the glyph beside the outlined wordmark
+// (docs/brand/README.md: below 96 px the mark gives way to the glyph), then a "docs" pill.
+import glyph from "../../../brand/glyph.svg?url";
+import wordmark from "../../../brand/wordmark.svg?url";
+
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title" aria-label="Sagitta docs, home">
+  <img class="glyph" src={glyph} alt="" width="32" height="32" />
+  <img class="wordmark" src={wordmark} alt="" width="176" height="17" />
+  <span class="name" aria-hidden="true">Sagitta</span>
+  <span class="label" aria-hidden="true">docs</span>
+</a>
+
+<style>
+  .site-title {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .glyph {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+  .wordmark {
+    width: 11rem;
+    height: auto;
+    flex: none;
+  }
+  .label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+  .name {
+    display: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+  }
+  /* Narrow screens can't fit the wordmark at its 160 px minimum, so the name is set as live text. */
+  @media (max-width: 24rem) {
+    .wordmark {
+      display: none;
+    }
+    .name {
+      display: inline;
+    }
+  }
+</style>

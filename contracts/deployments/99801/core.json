@@ -1,0 +1,226 @@
+{
+  "chainId": 99801,
+  "status": "deployed",
+  "startBlock": 32871108,
+  "launchTime": 1796020405,
+  "timelockDelay": 300,
+  "weth": "0xCD57F65c2B0e5881CFC2E609F7CD53b746E1F234",
+  "deployer": "0xE713c5109042bAdf0E0d483b91A3563A665cC8D3",
+  "safe": "0x1321ab29919433CaB73cbaA6Ec76cce90bfb01F2",
+  "guardian": "0xCfa93467c9B69052C49eBaEf1B23bc0CE026f5C5",
+  "bootstrapTx": "0x963890c9c9cd2e105eaa2c4c45088468e251ea7a97dbc58a91669b651dfd9059",
+  "bootstrapBlock": 32873481,
+  "timelock": "0x2c8e0b5725F21344a9270420419e787222003B3c",
+  "burnVault": "0xc585498178F6baAB637773e0f410F32fC45094aB",
+  "signerSet": "0x1FD3d160013B517293a80Fc0549145AFF9922129",
+  "registry": "0xA784A5a2edaE7234d4C6a1a7464b962B56Fd7cf7",
+  "marketImpl": "0xA3397da0f4235baf3f5540d3385fE883983B8542",
+  "marketFacets": [
+    "0x4206566Ba3541E266aE8AC475fc51E5aE1875648",
+    "0xD67E8651093cD7B514A99bC1aeAADcfe516A9d9f",
+    "0x1BfB866bc5FB7c157F2b737a5Dc6B9950993Dcc0",
+    "0xaF42bFEb891d3a218F38B20814536604670F7A37"
+  ],
+  "factory": "0xa1a32d09781dc369D6DEDe3F637610BA866425b3",
+  "sideImpl": "0x7826A3B2ea82e678bC9308831688B68D2401D3BF",
+  "hypeUsd": "0x1A6DFbE62817d9727f703c1c6e6a69c4dc3BAc92",
+  "governance": {
+    "safe": "0x1321ab29919433CaB73cbaA6Ec76cce90bfb01F2",
+    "guardian": "0xCfa93467c9B69052C49eBaEf1B23bc0CE026f5C5",
+    "sentinel": "0x864D06f12671D5D9952bA9Fb520AbCce295bbd4E",
+    "signers": [
+      "0x8E86385A8879f8a2ed445e7c54032a59eef5E607",
+      "0xF9fC3f4bA5bb6bd275C17722343Cf1546a4236B1"
+    ],
+    "threshold": 1
+  },
+  "burn": null,
+  "feeds": [
+    {
+      "symbol": "USDAI",
+      "source": "0x024d6afd380a24929d94ecd6b0ff4ac3d40454231fa6d69c1bcab3ad3d7d16d0",
+      "feed": "0x85B30C43faCc74635188A436c4daca5A9549797a",
+      "decimals": 8,
+      "description": "USDAI / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "SYRUPUSDCXR",
+      "source": "0xaf93b45ee60d0862ab40af90d52d5063c7af012df9abc5df79e9c2681993ff20",
+      "feed": "0x476206c375280B4eC221e690d3b7F61dED2d06cD",
+      "decimals": 6,
+      "description": "SYRUPUSDC-USDC Exchange Rate",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "BTC",
+      "source": "0xb1083d0945f010d5fa40922c7419f40c142aed5272420ebb4b8fd7f16712d48a",
+      "feed": "0xddF359c250054F94d778a02c176843378c3b6B70",
+      "decimals": 8,
+      "description": "BTC / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "EURC",
+      "source": "0x4e2cc32a8d65a8657901281642629dea3c08e003638cfdbeeaa1216461ffd520",
+      "feed": "0x91db9CCc941B60676fF52E8f9759BB9FCD1245d0",
+      "decimals": 8,
+      "description": "EURC / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "SOLVBTCXR",
+      "source": "0x129bce4282eb86917233ad13f1b4f4d70cd3bc82a645ca30560a9977b7b06637",
+      "feed": "0x45699F4CC61eDe1442c22F79F16B3978bDc51Ec0",
+      "decimals": 18,
+      "description": "SOLVBTC-BTC Exchange Rate",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "OUSD",
+      "source": "0x95b60f9226db8a425352f08e104b68cfe91b49e97f462a4a71875b9b8f05af3b",
+      "feed": "0x2316559Fd0e61A6177d9Da8732DCcd50c6AB6e51",
+      "decimals": 8,
+      "description": "OUSD / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "LBTCXR",
+      "source": "0xfeaec47ced1d30e1a6beda7d57dedf704db59632783f8b3ac75762e2272ee8b8",
+      "feed": "0x924b3d532598fB2f046596bC6357ecd4049188de",
+      "decimals": 8,
+      "description": "LBTC-BTC Exchange Rate",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "SOL",
+      "source": "0xa78c1ef2c117a64b9a32338b3cfa0764e847be2af896fc3f467ce3486bd72167",
+      "feed": "0x6EaEF54fe12F9ba3d7BD18D51cd418f20D12edea",
+      "decimals": 8,
+      "description": "SOL / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "REUSDXR",
+      "source": "0x72e5183f91d32d747e0aabf8ddc1390252391fb3cc95c79312c0f8402ec9919a",
+      "feed": "0x6f174e763A7E9dc18b4C172dc3c410051FF6401f",
+      "decimals": 18,
+      "description": "REUSD / USD Exchange Rate",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "SUSDAIXR",
+      "source": "0xba185121c9be9f07381162b05ffc134f09b8b984061d667c9c38ba43b9650c58",
+      "feed": "0x0D4e01816E1c933276caE501cA8c522b0ceaA694",
+      "decimals": 18,
+      "description": "SUSDAI / USDAI Exchange Rate",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "JLP",
+      "source": "0x94501c3f3c4570206813df238e640aba93877121f7698114ed25bb8f262761ef",
+      "feed": "0xC80eCB2D0F94ba1Aa13A0d7dD1E7D9E02179F82A",
+      "decimals": 8,
+      "description": "JLP / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "JUP",
+      "source": "0xf6685345efac8c5c25e514cc658683ce313f9f8d29425ddc4cb94ea11468344a",
+      "feed": "0x7b26bB0c4703ADf5A4A74320ade754455c2a3f36",
+      "decimals": 8,
+      "description": "JUP / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "WBTC",
+      "source": "0x5297552949a6a95248ad39ca5e84c182fc25ca3e7b1f48b43b5fca7f5b419d17",
+      "feed": "0xc7a6047f502f5cDA0078AB9BA3eb14A375E5250c",
+      "decimals": 8,
+      "description": "WBTC / USD",
+      "feedClass": "Crypto"
+    },
+    {
+      "symbol": "SPCX",
+      "source": "0x06809edcbf7425ab33585dc91cbeece17a16fe14b0aa3db5e2e1795421ef8580",
+      "feed": "0xA57eDB8bcc9166A67404b23f8Ab788B098697b53",
+      "decimals": 18,
+      "description": "SPCX / USD",
+      "feedClass": "Equity24x5"
+    },
+    {
+      "symbol": "SPY",
+      "source": "0x07e8dc2cde7b23a0d743f8f1276b657d8a9eea06950ba67a8d3033c53c4cde4f",
+      "feed": "0x3396B107137f45bE9dE03D5E6Ea4B81A2E3f467f",
+      "decimals": 18,
+      "description": "SPYx / USD",
+      "feedClass": "Equity24x5"
+    },
+    {
+      "symbol": "NVDA",
+      "source": "0x07e8a50e140fda5791f4566a957fd3ae3f873e6a3466ffc13d79119dfa9ab50a",
+      "feed": "0x2Bd05143588e75c6e10B574D5664E380214ad659",
+      "decimals": 18,
+      "description": "NVDAx / USD",
+      "feedClass": "Equity24x5"
+    },
+    {
+      "symbol": "TSLA",
+      "source": "0x07e83582411fea1482f0994b80aa512a97c94f25df283bec5a67a381fc862b4a",
+      "feed": "0x36B3638ba90842d47354407CCA1451125918E556",
+      "decimals": 18,
+      "description": "TSLAx / USD",
+      "feedClass": "Equity24x5"
+    },
+    {
+      "symbol": "TTWO",
+      "source": "0x06c7149308d72e4db1a0498dd9908283341965085f4ee9aafc46e56d2489418a",
+      "feed": "0x545BA717228671Eef442D767DdAfE72f34b6275D",
+      "decimals": 18,
+      "description": "TTWO / USD",
+      "feedClass": "Equity24x5"
+    }
+  ],
+  "sizes": {
+    "SagittaTimelock": {
+      "runtime": 7135,
+      "initcode": 8356
+    },
+    "BurnVault": {
+      "runtime": 8147,
+      "initcode": 8917
+    },
+    "Registry": {
+      "runtime": 19679,
+      "initcode": 20891
+    },
+    "Market": {
+      "runtime": 1686,
+      "initcode": 3252
+    },
+    "MarketFactory": {
+      "runtime": 13977,
+      "initcode": 18634
+    },
+    "MarketExec": {
+      "runtime": 22261,
+      "initcode": 23792
+    },
+    "MarketCommit": {
+      "runtime": 18491,
+      "initcode": 20071
+    },
+    "MarketSettle": {
+      "runtime": 22736,
+      "initcode": 24285
+    },
+    "MarketMisc": {
+      "runtime": 17884,
+      "initcode": 19422
+    },
+    "SignerSet": {
+      "runtime": 8683,
+      "initcode": 10094
+    }
+  }
+}

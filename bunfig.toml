@@ -1,0 +1,11 @@
+# Bun settings for the repository root.
+
+[install]
+# `bun add` writes exact versions. `bun run check:workspaces` fails on any range.
+exact = true
+
+[test]
+# `bun run test` runs each workspace's own `test` script. A bare `bun test` here would also find vendored
+# tests: Soldeer unpacks solady's js/solady.test.js into contracts/dependencies. No test of ours lives
+# under contracts/ (the TypeScript tests only read its vectors and fixtures).
+pathIgnorePatterns = ["contracts/**"]

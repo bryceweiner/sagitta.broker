@@ -1,0 +1,569 @@
+/*
+  Sagitta theme for Starlight, in the site's look (app/src/theme.css, direction C "Glass orbit", owner 2026-11-07).
+  Colours come from @sagitta/tokens (loaded before this file as CSS custom properties); this file sets the site's type
+  (Space Grotesk for words and headings, Space Mono for numbers), its frosted surfaces over lilac, copper and indigo
+  glows, rounded corners, hairlines and soft shadows, and maps Starlight's variables onto them. Dark only. Starlight's own
+  styles sit in cascade layers, so these unlayered rules win without !important.
+*/
+
+:root,
+:root[data-theme="light"],
+::backdrop {
+  --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --glass: rgba(27, 25, 69, 0.55);
+  --glass-strong: rgba(24, 22, 62, 0.92);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-line-strong: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  --soft: rgba(255, 255, 255, 0.05);
+  --soft-hover: rgba(255, 255, 255, 0.09);
+  --nav-on: rgba(183, 178, 255, 0.12);
+  --hair: rgba(183, 178, 255, 0.12);
+  --hair-bright: rgba(183, 178, 255, 0.24);
+  --r-card: 18px;
+  --r-ctl: 12px;
+  --r-small: 8px;
+  --copper-grad: linear-gradient(135deg, var(--color-accent-hi) 0%, var(--color-accent) 42%, var(--color-accent-shade) 100%);
+
+  /* Text tiers and grounds. Starlight's "white" is its brightest text, "black" its page ground. */
+  --sl-color-white: var(--color-text-primary);
+  --sl-color-gray-1: var(--color-text-primary);
+  --sl-color-gray-2: var(--color-text-mono);
+  --sl-color-gray-3: var(--color-text-secondary);
+  --sl-color-gray-4: var(--color-text-muted);
+  --sl-color-gray-5: var(--hair);
+  --sl-color-gray-6: var(--glass);
+  --sl-color-gray-7: var(--glass);
+  --sl-color-black: var(--color-base);
+
+  --sl-color-accent-low: color-mix(in oklab, var(--color-accent) 16%, transparent);
+  --sl-color-accent: var(--color-accent);
+  --sl-color-accent-high: var(--color-accent-hi);
+
+  --sl-color-text: var(--color-text-primary);
+  --sl-color-text-accent: var(--color-accent);
+  --sl-color-text-invert: var(--color-on-accent);
+  --sl-color-bg: transparent;
+  --sl-color-bg-nav: rgba(11, 10, 31, 0.62);
+  --sl-color-bg-sidebar: rgba(11, 10, 31, 0.55);
+  --sl-color-bg-inline-code: rgba(255, 255, 255, 0.06);
+  --sl-color-bg-accent: var(--color-accent);
+  --sl-color-hairline-light: var(--hair-bright);
+  --sl-color-hairline: var(--hair);
+  --sl-color-hairline-shade: var(--glass-line);
+  --sl-color-backdrop-overlay: color-mix(in oklab, var(--color-base) 70%, transparent);
+
+  /* Aside and badge hues. Green and red stay reserved for UP and DOWN, so tips are copper,
+     notes lavender, cautions amber-gold and dangers the DOWN red. */
+  --sl-color-blue-low: color-mix(in oklab, var(--color-accent-2) 12%, transparent);
+  --sl-color-blue: var(--color-accent-2);
+  --sl-color-blue-high: var(--color-accent-2);
+  --sl-color-purple-low: color-mix(in oklab, var(--color-accent-2) 12%, transparent);
+  --sl-color-purple: var(--color-accent-2);
+  --sl-color-purple-high: var(--color-accent-2);
+  --sl-color-green-low: color-mix(in oklab, var(--color-accent) 12%, transparent);
+  --sl-color-green: var(--color-accent);
+  --sl-color-green-high: var(--color-accent-hi);
+  --sl-color-orange-low: color-mix(in oklab, var(--color-warn) 10%, transparent);
+  --sl-color-orange: var(--color-warn);
+  --sl-color-orange-high: var(--color-warn);
+  --sl-color-red-low: color-mix(in oklab, var(--color-down) 10%, transparent);
+  --sl-color-red: var(--color-down);
+  --sl-color-red-high: var(--color-down);
+
+  --sl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sl-shadow-md: 0 10px 24px rgba(0, 0, 0, 0.3);
+  --sl-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  --sl-font: var(--font-body);
+  --sl-font-mono: var(--font-mono);
+  --sl-line-height: var(--leading-body);
+  --sl-content-width: 46rem;
+}
+
+/* ---------- ground ---------- */
+
+html {
+  background: var(--color-base);
+}
+
+body {
+  background: transparent;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* the glows the site floats on: lilac at the top left, copper at the right, indigo underneath */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(820px 820px at -8% -14%, rgba(183, 178, 255, 0.16), transparent 70%),
+    radial-gradient(760px 760px at 96% 14%, rgba(240, 145, 90, 0.12), transparent 70%),
+    radial-gradient(1000px 900px at 30% 112%, rgba(74, 67, 150, 0.38), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Numbers line up in columns wherever they are set in mono. */
+code,
+kbd,
+pre,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- frame ---------- */
+
+.page > .header {
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--glass-line);
+}
+
+.sidebar-pane {
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+@media (min-width: 50rem) {
+  .sidebar-pane {
+    border-inline-end: 1px solid var(--glass-line);
+  }
+}
+
+/* Sidebar groups carry small overlines. */
+.sidebar-content .top-level > li > details > summary .large {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.sidebar-content ul ul li {
+  border-inline-start: 1px solid var(--glass-line);
+}
+
+.sidebar-content a {
+  color: var(--color-text-mono);
+  border-radius: var(--r-small);
+}
+
+.sidebar-content a:hover,
+.sidebar-content a:focus {
+  color: var(--color-text-primary);
+  background: var(--soft);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  background: var(--nav-on);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* Table of contents: an overline heading and a copper marker for the current section. */
+#starlight__on-this-page,
+#starlight__on-this-page--mobile .toggle {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+starlight-toc a,
+mobile-starlight-toc a {
+  color: var(--color-text-secondary);
+}
+
+starlight-toc a[aria-current="true"],
+mobile-starlight-toc a[aria-current="true"] {
+  color: var(--color-accent);
+}
+
+mobile-starlight-toc nav {
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--glass-line);
+}
+
+/* The mobile menu button: a rounded tile, lilac while the menu is open. */
+.sl-menu-button {
+  background: var(--soft);
+  color: var(--color-text-primary);
+  border: 1px solid var(--glass-line-strong);
+  border-radius: var(--r-ctl);
+  box-shadow: none;
+}
+
+.sl-menu-button:has(~ :popover-open) {
+  background: var(--nav-on);
+  border-color: var(--hair-bright);
+  color: var(--color-text-primary);
+}
+
+/* The theme picker is gone (dark only), so its separator goes too. */
+.social-icons::after {
+  display: none;
+}
+
+/* Search opens from a rounded field. */
+site-search > button {
+  border: 1px solid var(--glass-line-strong);
+  border-radius: var(--r-ctl);
+  background: var(--soft);
+  color: var(--color-text-secondary);
+}
+
+site-search > button:hover {
+  border-color: var(--hair-bright);
+  color: var(--color-text-primary);
+}
+
+site-search dialog {
+  border-radius: 20px;
+  border: 1px solid var(--glass-line-strong);
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* ---------- type ---------- */
+
+h1,
+.sl-markdown-content h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--color-text-primary);
+}
+
+.sl-markdown-content h3,
+.sl-markdown-content h4,
+.sl-markdown-content h5,
+.sl-markdown-content h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.sl-markdown-content h3 {
+  font-size: var(--sl-text-xl);
+}
+
+.sl-markdown-content h4,
+.sl-markdown-content h5,
+.sl-markdown-content h6 {
+  font-size: var(--sl-text-lg);
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  color: var(--color-accent-hi);
+}
+
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+  color: var(--color-text-mono);
+  background: var(--sl-color-bg-inline-code);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+}
+
+.sl-markdown-content strong {
+  color: var(--color-text-primary);
+}
+
+/* Tables: a rounded frosted frame with quiet headers. Starlight makes a table a scrolling block; fit-content keeps the
+   frame hugging the cells instead of the full column. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: auto;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
+  padding-inline-start: 0.875rem;
+}
+
+.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+  padding-inline-end: 0.875rem;
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) th {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--glass-line);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) td,
+.sl-markdown-content table:not(:where(.not-content *)) th {
+  border-color: var(--glass-line);
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) tr:last-child td {
+  border-bottom: 0;
+}
+
+/* A formula set on its own line. */
+.sl-markdown-content .formula {
+  font-family: var(--font-mono);
+  font-size: var(--sl-text-lg);
+  text-align: center;
+  color: var(--color-accent-hi);
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* UP and DOWN words: colour on the word, always with the word itself (see Brand kit). */
+.side-up {
+  color: var(--color-up);
+  font-weight: 600;
+}
+
+.side-down {
+  color: var(--color-down);
+  font-weight: 600;
+}
+
+/* ---------- components ---------- */
+
+.starlight-aside {
+  border: 1px solid color-mix(in oklab, var(--sl-color-asides-border) 40%, transparent);
+  border-inline-start: 3px solid var(--sl-color-asides-border);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--sl-color-asides-text-accent) 8%, rgba(27, 25, 69, 0.55));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.starlight-aside__title {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.card,
+.sl-link-card,
+.pagination-links > a {
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition:
+    border-color var(--motion-button),
+    transform var(--motion-button);
+}
+
+.sl-link-card:hover,
+.pagination-links > a:hover {
+  border-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
+  transform: translateY(-1px);
+}
+
+.card .title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--sl-text-lg);
+}
+
+.card .icon {
+  color: var(--color-accent);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-small);
+  background: color-mix(in oklab, var(--color-accent) 14%, transparent);
+}
+
+.pagination-links > a {
+  color: var(--color-text-primary);
+}
+
+.pagination-links > a span {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+}
+
+.pagination-links .link-title {
+  font-family: var(--font-body);
+  font-size: var(--sl-text-base);
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-text-primary);
+}
+
+/* Buttons: rounded, in the body face; primary carries the logo's copper gradient. */
+.sl-link-button {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid var(--glass-line-strong);
+  border-radius: var(--r-ctl);
+  transition:
+    background var(--motion-button),
+    filter var(--motion-button);
+}
+
+.sl-link-button.primary {
+  background: var(--copper-grad);
+  border-color: transparent;
+  color: var(--color-on-accent);
+  box-shadow: 0 6px 20px rgba(240, 145, 90, 0.22);
+}
+
+.sl-link-button.primary:hover {
+  background: var(--copper-grad);
+  filter: brightness(1.07);
+}
+
+.sl-link-button.secondary {
+  background: var(--soft);
+  color: var(--color-text-primary);
+}
+
+.sl-link-button.secondary:hover {
+  background: var(--soft-hover);
+}
+
+.sl-link-button.minimal {
+  border-color: transparent;
+  color: var(--color-accent);
+}
+
+.sl-link-button.minimal:hover {
+  color: var(--color-accent-hi);
+}
+
+.sl-badge {
+  border-radius: 999px;
+  font-family: var(--font-body);
+}
+
+/* Brand kit figures: frosted tiles on the base indigo. */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 12px;
+  margin-block: 1.5rem;
+}
+
+.brand-grid figure,
+.brand-wide {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand-grid img,
+.brand-wide img {
+  max-width: 100%;
+  height: auto;
+}
+
+.brand-grid figcaption,
+.brand-wide figcaption {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+}
+
+/* The lockup has a 400 px minimum; on narrow screens its download link stands in for it. */
+@media (max-width: 30rem) {
+  .brand-wide {
+    display: none;
+  }
+}
+
+/* Splash hero: the house headline face at the hero size, over a soft copper glow. */
+.hero {
+  position: relative;
+  background-image: radial-gradient(circle at 82% 45%, rgba(240, 145, 90, 0.14), transparent 22rem);
+  background-repeat: no-repeat;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.hero .tagline {
+  color: var(--color-text-secondary);
+  font-size: var(--size-lede);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--color-surface);
+    --glass-strong: var(--color-elevated);
+  }
+}

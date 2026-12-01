@@ -1,0 +1,30 @@
+{
+  "name": "@sagitta/box",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "bun --smol src/main.ts",
+    "dev": "bun --watch src/main.ts",
+    "check-config": "bun src/cli.ts check-config",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test ./test",
+    "record-tokens": "bun scripts/record-tokens.ts",
+    "api-keys": "bun scripts/api-keys.ts"
+  },
+  "dependencies": {
+    "@sagitta/api-types": "workspace:*",
+    "@sagitta/config": "workspace:*",
+    "@sagitta/indexer": "workspace:*",
+    "@sagitta/og": "workspace:*",
+    "@sagitta/sdk": "workspace:*",
+    "viem": "2.57.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@sagitta/copy": "workspace:*"
+  }
+}

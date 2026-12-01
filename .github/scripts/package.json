@@ -1,0 +1,9 @@
+{
+  "name": "@sagitta/ci",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test"
+  }
+}

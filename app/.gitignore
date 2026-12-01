@@ -1,0 +1,8 @@
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
+# the CLIs, bundled from cli/ by `bun cli/build.ts` (part of build and build:staging)
+public/cli/*.mjs
+public/cli/SHA256SUMS

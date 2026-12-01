@@ -1,0 +1,165 @@
+---
+title: Relayed prices
+description: How every market on Elysium gets its prices, who signs each round, the rules a round must follow, and how anyone can check one.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { CHAINLINK_FEEDS } from "../../../lib/feeds";
+import { P } from "../../../lib/params";
+
+A **relayed price** is a price observed on Solana, signed by Sagitta's **price signers** and posted on Elysium as a
+round of a **relayed feed**. Elysium has no price oracle of its own, so every market reads one: a stock token market
+reads Jupiter's price for its token, and a Chainlink market reads copies of one of Chainlink's feeds on Solana. Rule
+zero forbids reading any price live (see [Oracles](/oracles/)).
+
+Every relayed round is public. [`GET /api/readings`](/api/#readings) lists each round posted to the feed a market
+reads, newest first, with its price exactly as signed, its observation time, its reference, its flags, the keys that
+signed it, the account that posted it and the transaction that did, so anyone can check a stock reading against
+Jupiter's price for its slot, and a copied round against Chainlink's round on Solana.
+
+## The relayed feed
+
+Each source has one relayed feed contract on Elysium: a stock token's mint, one of Chainlink's feed accounts on
+Solana, or a Pump.fun or Pons coin's pool, whose rounds are [pool readings](/oracles/pool-readings/) (and, for display
+only, HYPE's price in US dollars: see [below](#hype-in-us-dollars)). Every market on that source reads it the way a
+market reads a Chainlink feed, round by round, by each round's id. A round holds:
+
+| Field | What it is |
+| --- | --- |
+| Answer | The price, with the feed's decimals |
+| Observed at | When the price was observed: the time of the Solana slot it was reported for, or Chainlink's own observation time |
+| Posted at | When the round landed on Elysium |
+| Reference | The Jupiter slot of a stock reading, the Chainlink round id of a copied round, or the origin chain's slot or block of a pool reading's last mark |
+| Flags | Closure and step, set by the signers (below) |
+
+A feed has no admin and no upgrade path. The signer set deploys one for each source at an address fixed by the source,
+its decimals and its description, and anyone may ask it to; a feed prices markets only once the timelock lists it.
+
+## Who signs
+
+- **The signer list.** A round counts only if it carries signatures from keys on the signer list in Sagitta's signer
+  set, which holds up to {P.maxSigners} keys. Only the 72-hour timelock adds a signer or changes the threshold, and
+  the timelock is public on chain.
+- **How many sign.** Each round needs signatures from as many listed keys as the threshold says, now {P.threshold},
+  so one key's signature is enough for a round. The list holds {P.signerKeys} keys.
+- **Removal.** The guardian, a hardware key, and the sentinel, a key whose only powers are to remove a price signer and
+  pause new mints, can each remove a signer at once. Only the timelock adds one back.
+- **What a signature covers.** Each signed message names the chain, the relayed feed it is for and the account that
+  will post it, and the round itself: its answer, its observation time, its reference and its flags. A signature is
+  good for that feed, that chain and that poster only, and the feed checks the signatures in the same transaction as
+  the post.
+
+## The rules each feed enforces
+
+A feed takes a round only when every rule below holds, and refuses it otherwise:
+
+| Rule | A round |
+| --- | --- |
+| Signed | Carries at least the threshold's signatures, each by a different key on the signer list |
+| In order | Was observed after the feed's newest round |
+| Not early | Was observed no later than the moment it lands |
+| On time | Lands within {P.postWindow} of its observation |
+| A real price | Has a positive answer that fits the feed |
+
+- **Written once.** Each round gets the next id and is kept for good. Nothing can change or remove it, and every market
+  on the feed reads it by its id.
+- **In order.** A round observed before the feed's newest one is refused, so a market applies a feed's rounds in the
+  order their prices were observed.
+- **A minute old at most.** A round lands within {P.postWindow} of its observation, so every stored price was at
+  most a minute old when it landed.
+
+## Stock readings
+
+A stock reading is **Jupiter's price for the token at a stated slot**: the price per raw base unit
+(`usdPricePrescaled`), observed at the time of the Solana slot Jupiter reported it for. The answer is that price times
+10<sup>18</sup>, rounded down, with 18 decimals, and the reference is the slot. The signer samples Jupiter itself and
+keeps a record of Jupiter's answer with each reading it signs.
+
+A stock ticket fills at the first reading observed more than {P.feedLag} after its commit (see
+[first reading after a commit](/glossary/#first-reading)). Two flags travel with a stock reading, both signed:
+
+- **Closure.** The first reading after an Ondo token's closure of a day or more pays its move but fills no ticket (see
+  [Weekends and market hours](/markets/weekends/)).
+- **Step.** A reading across a corporate action that the price per base unit did not absorb: on it a move of
+  {P.stepTicks} ticks or more applies unpaid (see [Splits and dividends](/oracles/splits-and-dividends/)).
+
+## Copied Chainlink rounds
+
+Chainlink publishes {CHAINLINK_FEEDS.length} crypto push feeds on Solana, and each has a relayed feed of its own on Elysium. A
+copied round keeps Chainlink's answer, its decimals and the time Chainlink observed the price, and its reference is
+Chainlink's round id, so each copy names the round it copies. The signers never copy a round that repeats the last
+copy's answer. They flag a copy as a step when its move is its own: they saw every Chainlink round since the last copy,
+and none they left out moved the price. On a flagged copy a move of {P.stepTicks} ticks or more applies unpaid. See
+[Chainlink rounds](/oracles/chainlink-rounds/).
+
+## On demand
+
+Rounds are posted only when something needs them: the readings tickets wait on, a retiring market's freeze reading,
+and the first round a new listing starts from. There is no idle schedule. After a quiet stretch, the first round
+carries every move since the last one, in one step. The one feed with a schedule is HYPE's price in US dollars, which
+no market reads (below).
+
+There is no reading fee. A round's post is paid for from the executor bounties, like the execute that follows it (see
+[Keepers](/keepers/)).
+
+## Checks
+
+- **The watchdog.** Sagitta's watchdog takes up each round posted to a feed a market reads. It compares a stock
+  reading with the record of Jupiter's answer kept when the reading was signed or, failing that, with its own sample
+  of Jupiter at the same slot, and checks the reading's flags against the rules for its token. It compares a copied
+  round with the Chainlink round on Solana its reference names. It works out a pool reading's three marks again from
+  the origin chain's history (see [Pool readings](/oracles/pool-readings/#checks)). A round posted by any account other
+  than Sagitta's own posters counts as a mismatch, whatever its value.
+- **What it can't check.** A round the watchdog has nothing to compare with, or can't read, goes to Sagitta's
+  operators, who check it by hand.
+- **The brake.** On any mismatch the sentinel removes the keys that signed the round and pauses new mints on every
+  market. Redemptions, executions and claims keep working, and only the timelock adds a signer back or lifts the
+  pause.
+- **The clocks.** A round's time is a Solana time (a Robinhood Chain time for a Pons coin's pool reading), and the post
+  window holds it to Elysium's own clock. The signer refuses to sign while Solana's newest block, Elysium's newest block
+  and its own clock disagree by more than {P.clockGate}, and a Pons round while Robinhood Chain's newest block,
+  Elysium's and its own clock do.
+- **Your own check.** Every round's answer, observation time, reference, flags and poster are on chain, and
+  `GET /api/readings` lists each with the keys that signed it.
+
+## HYPE in US dollars
+
+The site shows dollar figures beside HYPE amounts, and those come from one more relayed feed: **HYPE / USD**. It is a
+display price only. The Registry doesn't list it, no market reads it, and nothing it says moves HYPE between pots.
+
+- **The feed.** The same relayed feed contract as every market's, deployed by the signer set, with {P.hypeUsdDecimals}
+  decimals, taking rounds under the same rules: signed by enough listed keys, observed after its newest round and
+  landing within {P.postWindow} of its observation.
+- **The source.** Hyperliquid's free public API: the signer asks it for HYPE's mid price, and the round's answer is
+  that mid with {P.hypeUsdDecimals} decimals, rounded down. The round's observation time is when the signer asked, and
+  its reference is the same moment in milliseconds. It carries no flags. The signer refuses to sign while CoinGecko's
+  free price for HYPE, when CoinGecko answers, differs from the mid by more than {P.hypeUsdCrossCheck}.
+- **When a round posts.** On a schedule, unlike the markets' feeds: once the mid has moved {P.hypeUsdDeviation} from
+  the last posted price, or {P.hypeUsdHeartbeat} after the last round's observation, whichever comes first.
+- **The watchdog.** A posted round must lie within the high and low, widened by {P.hypeUsdCandleSlack}, of a
+  Hyperliquid one-minute candle its mid can come from: one that overlaps the span from {P.clockGate} before its
+  observation time to {P.hypeUsdWindowAfter} after it. The signer keeps no mid whose answer took longer than
+  {P.hypeUsdFetchMax}, and its clock may differ from the chains' by up to {P.clockGate}, so the mid comes from inside
+  that span; across a minute's end two candles overlap it, and the round may lie in either. A round outside all of
+  them is checked once more {P.hypeUsdRecheck} later, and if it still doesn't fit, the sentinel acts as on any mismatch:
+  it removes the keys that signed it and pauses new mints on every market.
+- **Where it shows.** `GET /api/price` reads the feed's newest round and answers HYPE's price in US dollars, or no
+  price once that round is more than {P.hypeUsdStale} old; the site, the share cards and the CLIs take their dollar
+  figures from it. Its rounds are on chain like any feed's, but `GET /api/readings` lists a market's rounds, and no
+  market reads this feed.
+
+## When rounds stop
+
+If no round comes, tickets wait. If a market's oldest waiting ticket still has no reading {P.maxWait} after its
+commit, the market freezes and every holder redeems at the frozen price (see
+[Refunds](/trading/refunds/#when-a-market-freezes)); a retired market's freeze reading gets the same {P.maxWait} from
+the retirement. Removing every signer works the same way: no new round can post, so each market freezes once its
+oldest waiting ticket, or its retirement, has waited {P.maxWait} with no reading. A market with nothing waiting when
+signing stops holds still, and freezes {P.maxWait} after the first commit made during the silence.
+
+<Aside type="note" title="What a signer decides, and what it can't do">
+  The price a signer signs decides each reading's move, and so how HYPE moves between the pots. A signer can't take
+  HYPE out of a market, change a ticket or rewrite a stored round. A feed takes only rounds that follow the rules
+  above, each once and in order, and a ticket fills only at the first reading observed more than {P.feedLag} after its
+  commit, or {P.poolLag} on a memecoin's pool feed.
+</Aside>

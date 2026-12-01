@@ -1,0 +1,97 @@
+{
+  "about": "Side-token CREATE2 vectors: real deploys in forge 1.5.1 of LibClone.cloneDeterministic(impl, \"\", salt) (Solady 0.1.26), as contracts' SideTokenClones deploys side tokens. Each deploy also asserted the canonical 45-byte EIP-1167 runtime. Generated 2026-11-04 and cross-checked with viem 2.57.7 getContractAddress. Addresses are EIP-55 checksummed.",
+  "vectors": [
+    {
+      "deployer": "0x5a9177A0FAc70000000000000000000000000001",
+      "implementation": "0x5A9177A0000000000000000000000000000051DE",
+      "salt": "0x00000000000000000000000000000000000000000123456789abcdef01234567",
+      "init_code_hash": "0x3c9b67d93a8838ea6e7de51a4b10560353a0e707fa48470b57cedd9370bf5cde",
+      "address": "0x174275A6ABFF663CD3F20eFFCd5624C9da585107"
+    },
+    {
+      "deployer": "0x5a9177A0FAc70000000000000000000000000001",
+      "implementation": "0x5A9177A0000000000000000000000000000051DE",
+      "salt": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff",
+      "init_code_hash": "0x3c9b67d93a8838ea6e7de51a4b10560353a0e707fa48470b57cedd9370bf5cde",
+      "address": "0xfba2783dd869ECCa050bE7c85a36fFffaACf3dDf"
+    },
+    {
+      "deployer": "0x5a9177A0FAc70000000000000000000000000001",
+      "implementation": "0x1111111111111111111111111111111111111111",
+      "salt": "0x00000000000000000000000000000000000000000123456789abcdef01234567",
+      "init_code_hash": "0x315a15e6dda2b82d24cf80a0b2b345e6488475aae981d51b9dbbfe317ccac97c",
+      "address": "0xD3133910aea2fd323D4d1EA22aE3760cC3Da0a4A"
+    },
+    {
+      "deployer": "0x5a9177A0FAc70000000000000000000000000001",
+      "implementation": "0x1111111111111111111111111111111111111111",
+      "salt": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff",
+      "init_code_hash": "0x315a15e6dda2b82d24cf80a0b2b345e6488475aae981d51b9dbbfe317ccac97c",
+      "address": "0x49f3C2671cAF103E19DfA369e01B2a936E6E633C"
+    },
+    {
+      "deployer": "0x5a9177A0FAc70000000000000000000000000001",
+      "implementation": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+      "salt": "0x00000000000000000000000000000000000000000123456789abcdef01234567",
+      "init_code_hash": "0xb544850b06b7e5f947183c982af8c199b794e1cd4113637e3bb3fb447182b73c",
+      "address": "0xa4CB446e0d292dA9eb8c1640476ECD2Bb6482DA5"
+    },
+    {
+      "deployer": "0x5a9177A0FAc70000000000000000000000000001",
+      "implementation": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+      "salt": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff",
+      "init_code_hash": "0xb544850b06b7e5f947183c982af8c199b794e1cd4113637e3bb3fb447182b73c",
+      "address": "0x00C7d9240a5900c257D06Cfdc9c8Fd7f074eCCd7"
+    },
+    {
+      "deployer": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "implementation": "0x5A9177A0000000000000000000000000000051DE",
+      "salt": "0x00000000000000000000000000000000000000000123456789abcdef01234567",
+      "init_code_hash": "0x3c9b67d93a8838ea6e7de51a4b10560353a0e707fa48470b57cedd9370bf5cde",
+      "address": "0x0c50CBC56Ae484f33a935Bf86B62b2E25d354cA3"
+    },
+    {
+      "deployer": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "implementation": "0x5A9177A0000000000000000000000000000051DE",
+      "salt": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff",
+      "init_code_hash": "0x3c9b67d93a8838ea6e7de51a4b10560353a0e707fa48470b57cedd9370bf5cde",
+      "address": "0x4F0E3d33CCcBe7f0bb360390760329156681DD0a"
+    },
+    {
+      "deployer": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "implementation": "0x1111111111111111111111111111111111111111",
+      "salt": "0x00000000000000000000000000000000000000000123456789abcdef01234567",
+      "init_code_hash": "0x315a15e6dda2b82d24cf80a0b2b345e6488475aae981d51b9dbbfe317ccac97c",
+      "address": "0x0B2b6B6FF0725f53cBEadA2Ae5688a60d7F3cd0f"
+    },
+    {
+      "deployer": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "implementation": "0x1111111111111111111111111111111111111111",
+      "salt": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff",
+      "init_code_hash": "0x315a15e6dda2b82d24cf80a0b2b345e6488475aae981d51b9dbbfe317ccac97c",
+      "address": "0xD418f36824BC0765da4863dd9ad1856E4f524418"
+    },
+    {
+      "deployer": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "implementation": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+      "salt": "0x00000000000000000000000000000000000000000123456789abcdef01234567",
+      "init_code_hash": "0xb544850b06b7e5f947183c982af8c199b794e1cd4113637e3bb3fb447182b73c",
+      "address": "0xdf17fadFF0EF627B9C10CC4138Ec353808675021"
+    },
+    {
+      "deployer": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "implementation": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+      "salt": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff",
+      "init_code_hash": "0xb544850b06b7e5f947183c982af8c199b794e1cd4113637e3bb3fb447182b73c",
+      "address": "0x3125294fE0a48679Eb2E2a7f0b834E9A10c2A80b"
+    },
+    {
+      "deployer": "0x000000000000000000000000000000000000FaC7",
+      "implementation": "0x00000000000000000000000000000000000051DE",
+      "salt": "0x00000000000000000000000000000000000000003f9fe623ddef35e1cf09aba4",
+      "init_code_hash": "0x0f68f117e4ff0b56e0953bc44c2f34e31d2592f61642fa52575e97c011c2c713",
+      "address": "0x5a9177a0392e6d82512cE5F76a87FD755a5552d3",
+      "source": "contracts/test/unit/SideToken.t.sol VECTOR_*: a listing through SideTokenClones"
+    }
+  ]
+}

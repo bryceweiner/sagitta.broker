@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // A Bun service, not a platform-free package: Bun and Node built-ins are fine here.
+    "lib": ["ESNext"],
+    "types": ["bun"]
+  },
+  "include": ["src", "test", "scripts"]
+}

@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // A service, not a platform-free package: it runs on Bun (bun:sqlite, fetch, timers).
+    "types": ["bun"]
+  },
+  "include": ["src", "test", "scripts"]
+}

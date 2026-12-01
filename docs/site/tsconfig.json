@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // The site builds and its scripts and tests run under Bun; Astro's own types come in through
+    // .astro/types.d.ts, which `astro sync` writes (the typecheck script runs it first).
+    "types": ["bun"]
+  },
+  // Wildcards skip dot-directories, so src/pages/.well-known is listed on its own.
+  "include": [".astro/types.d.ts", "astro.config.ts", "src/**/*.ts", "src/pages/.well-known/*.ts", "scripts/**/*.ts"],
+  "exclude": ["dist", "dist-staging"]
+}

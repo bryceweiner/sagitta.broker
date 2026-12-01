@@ -1,0 +1,82 @@
+# /etc/systemd/system/sagitta-ely-staging-keeper.service: Sagitta on Elysium's staging keeper box (`infra/box/deploy.sh
+# ely-staging-keeper`): the same process as sagitta-ely-keeper.service on Elysium's testnet (chain 99801), so staging runs
+# on both boxes as mainnet does and its two-box checks can run (docs/runbooks/testnet-staging.md): the primary keeper
+# (BOX_ROLE=keeper, KEEPER_ROLE=primary), the relay's posts, the watchdog and the staging sentinel, beside staging's
+# primary signer (sagitta-ely-signer-staging.service on this box); the API box's staging (sagitta-ely-box-staging) is
+# then its standby. No API, no indexer, no tunnel: /health on loopback only (port 8796). Its own environment, code, keys
+# and data:
+# - /etc/sagitta-ely-staging-keeper/box.env (`infra/box/deploy.sh env ely-staging-keeper`): BOX_NETWORK=testnet;
+#   deploy.sh refuses to switch to a release whose check-config does not report chain 99801;
+# - /etc/sagitta-ely-staging-keeper/keeper.env and sentinel.key (made on the box at the first deploy, root 0600, never
+#   printed): the staging keeper's key and the staging sentinel's;
+# - its own system user, sagitta-ely-staging-keeper, which no other process shares: mainnet's keeper and sentinel keys
+#   are never in reach of staging's process, nor these of mainnet's.
+# Stop and disable it when a staging soak ends.
+
+[Unit]
+Description=Sagitta on Elysium staging keeper box (testnet): keeper, relay, watchdog
+Documentation=file:///opt/sagitta-ely-staging-keeper/current/services/box/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=sagitta-ely-staging-keeper
+Group=sagitta-ely-staging-keeper
+# staging's primary signer's socket (/run/sagitta-ely-signer-staging/signer.sock, 0660 in a 0750 directory of this group)
+SupplementaryGroups=sagitta-ely-signer-staging
+EnvironmentFile=/etc/sagitta-ely-staging-keeper/box.env
+# KEEPER_PRIVATE_KEY only; root 0600 like the file above, and never on the Mac
+EnvironmentFile=/etc/sagitta-ely-staging-keeper/keeper.env
+# The staging keeper box's role (always the primary). `deploy.sh env ely-staging-keeper` writes the same values into
+# box.env, which would win over these (systemd lets an EnvironmentFile override Environment=), so the two never disagree
+Environment=BOX_ROLE=keeper
+Environment=KEEPER_ROLE=primary
+Environment=BOX_TRUST_CLOUDFLARE=0
+Environment=BOX_PORT=8796
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+# The staging sentinel's hot key (staging's SignerSet's sentinel: remove a price signer and pause mints, nothing else),
+# one secp256k1 key as hex: systemd hands the service a private copy ($CREDENTIALS_DIRECTORY/sentinel.key) that only it
+# can read (services/box/src/main.ts), so the watchdog's fires send on staging as on mainnet
+LoadCredential=sentinel.key:/etc/sagitta-ely-staging-keeper/sentinel.key
+WorkingDirectory=/opt/sagitta-ely-staging-keeper/current/services/box
+ExecStart=/usr/local/bin/bun --smol src/main.ts
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+StateDirectory=sagitta-ely-staging-keeper
+StateDirectoryMode=0750
+UMask=0077
+
+# smaller than mainnet's keeper: it shares the keeper box with it during a soak
+MemoryHigh=300M
+MemoryMax=400M
+LimitNOFILE=65536
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+{
+  "name": "@sagitta/api-types",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./openapi": "./src/openapi.ts",
+    "./openapi.json": "./openapi.json"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.dev.json",
+    "test": "bun test",
+    "openapi": "bun scripts/write-openapi.ts"
+  },
+  "dependencies": {
+    "@sagitta/config": "workspace:*",
+    "@sagitta/tokens": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@sagitta/sdk": "workspace:*",
+    "ajv": "8.20.0",
+    "openapi-types": "12.1.3"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Tests and the snapshot script run under Bun.
+    "types": ["bun"]
+  },
+  "include": ["src", "scripts"]
+}

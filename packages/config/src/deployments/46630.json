@@ -1,0 +1,30 @@
+{
+  "chainId": 46630,
+  "status": "deployed",
+  "deployer": "0xE713c5109042bAdf0E0d483b91A3563A665cC8D3",
+  "weth": "0x7943e237c7F95DA44E0301572D358911207852Fa",
+  "core": {"timelock": "0x89d940b1119f1d8e0fed4da1E1eC2E0e7e56E999", "burnVault": "0xA30b1C7b42FaAa3189E8F3a3dF9C2843306bC5aA", "registry": "0x2743D593Aff80ca303455576eA1787Cc07A3e810", "marketImpl": "0x4bE8B48bAF855443c81BA0E409B42B8E8072e1F2", "factory": "0xbB32EC6e454aC85d7c3EC6Aa6c39625EC1334fdA", "sideImpl": "0x8c69DAca99824Cff0866D4Cf760Fe9642254e70b"},
+  "governance": {"safe": "0x483cd98bDc27e5c33c263e3e6f424A8E5294d319", "guardian": "0xCfa93467c9B69052C49eBaEf1B23bc0CE026f5C5", "timelockDelay": 300},
+  "v4": {"stateRoots": "0x9A35DEaa1f3054e574757AEd7aE99e302D936CFA", "oracleImpl": "0xD52dFc48e7A1C534981146e299d134679a033c7C", "factory": "0x1f5EEb8455bb73A8C6849a460a6a5515F835e268", "sideImpl": "0xA8b26f83d55abBF21513177Daf4560c1cAE26b58", "poolManager": "0x8366a39CC670B4001A1121B8F6A443A643e40951", "proofFee": "160000000000000"},
+  "v4Coins": [
+    {"symbol": "TSTV", "name": "Test Coin V", "address": "0x761c495A98b420FfC847e9F20C4968279D898603", "poolId": "0xbbfd3182d02889e907eee0fc7fb41b6574c7a418ef262dc35d4a72d30f2ca2ca", "oracle": "0x1b0a2561c92CF7b2b57Eaf911dE40FA3b158f2CB", "fee": 10000, "tickSpacing": 200, "poolTool": "0x63e0f77eF53F6DffD18EcC1ecB410A468B956e24"}
+  ],
+  "uniswapV3": {"factory": "0x29bFeBeFA2b6e2c34766f727390DeC3D05Edc016", "nonfungiblePositionManager": "0xEb044ba97c9C744d25Dea8386296734DFd5FD220", "swapRouter02": "0xa7576bA1eC1bDb0d4F26B0e5D6964CC61E6A5480", "quoterV2": "0x4e2D855777018FFFbb5D6401Ff960e40D66a39c9", "positionDescriptor": "0xaFB152429ECc8335Abb61e3CBDDf55B9E380B97d", "nftDescriptor": "0xC7393869a01d5f252002Cb7f4f95713706b744a7", "poolInitCodeHash": "0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54"},
+  "feedOwner": "0xE713c5109042bAdf0E0d483b91A3563A665cC8D3",
+  "requesterGate": "0xbAace513fb20528251EEF4c1CBe830964df991F6",
+  "coins": [
+    {"symbol": "TSTA", "name": "Test Coin A", "address": "0x2Dd5336Eb35E81BC410da11F4d113c9Ae31a92f0", "pool": "0x29Be315771aFEDBF9CC3d06aAee1bf4855a3080e", "fee": 10000, "designated": true},
+    {"symbol": "TSTB", "name": "Test Coin B", "address": "0xC9e0b0e8E8166EEd8b0bE81C0026590c8d6c8a4B", "pool": "0x135479cB66ef42f64f48dB1cb71A56AE29fff3Bc", "fee": 10000, "designated": true},
+    {"symbol": "TSTC", "name": "Test Coin C", "address": "0x34bD9140939D515F83b44e98de504eD476cAbeE6", "pool": "0x75CEe9443Bdabf7Ae18437Ddf9D383e560EBd647", "fee": 3000, "designated": false}
+  ],
+  "feeds": [
+    {"symbol": "ETH", "description": "ETH / USD", "feedId": "0x534147495454412e464545442ab83ceb76c8286d84d8c497f6e7fa33cc0d0805", "proxy": "0x2ab83ceb76C8286D84D8c497F6e7Fa33cC0d0805", "aggregator": "0xCc46D1E8748CcE2881F4Dc512B5eBEEDc80edCDE", "decimals": 8, "feedClass": "Crypto", "source": "0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9"},
+    {"symbol": "BTC", "description": "BTC / USD", "feedId": "0x534147495454412e4645454464d2f238acdf4d0eae0eb34689cc35ed9523b3e9", "proxy": "0x64d2f238AcDf4d0eaE0Eb34689Cc35ed9523b3E9", "aggregator": "0xF7BC410661966F4EB49658324e31cd8a4ca16ce3", "decimals": 8, "feedClass": "Crypto", "source": "0xa2c5184bF03d373Dc9dE4876eb4Bce595B460251"},
+    {"symbol": "NVDA", "description": "RHNVDA / USD", "feedId": "0x534147495454412e464545441c99d9db5bc494dcfea6ab6de2604d31cea5c746", "proxy": "0x1C99D9db5Bc494dcfea6Ab6dE2604D31cEa5c746", "aggregator": "0x04896a99b1f245e6BbA9B40623DB473842D0cfFA", "decimals": 8, "feedClass": "Equity24x5", "source": "0x379EC4f7C378F34a1B47E4F3cbeBCbAC3E8E9F15"},
+    {"symbol": "WSTETHXR", "description": "WSTETH / STETH Exchange Rate", "feedId": "0x534147495454412e46454544ec4de741a719b5c80970e73d9a5eb180e41fa535", "proxy": "0xeC4dE741a719b5c80970E73d9a5EB180e41Fa535", "aggregator": "0xE069C23f9b3559e1A6EAd69314c627C8d9301bC6", "decimals": 18, "feedClass": "Crypto", "source": "0x8E3Eb706B170c8FD1DdcD402932D952887736f9A"}
+  ],
+  "stocks": {"factory": "0xdeE01785fD3AcaB340F4b569F5Bb711C0EB5B547", "tokens": [
+    {"symbol": "TSKA", "address": "0x3c1Fa6ac1A60e28D2A3B0707e318d05166983993", "uid": "0xc02f4916ca7655a1f6bc7a7b385534ae2d481ecc27cf95bf424707e2bf84c716", "blocked": true},
+    {"symbol": "TSKB", "address": "0xEb8cc4419e7fE63dF2E957bE912D25A9e50fE813", "uid": "0x235adedfb8db6c1e330aa815a1284cd10012b2bb4d3eade823df1cfed986032c", "blocked": false}
+  ]}
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@sagitta/backtest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "pull": "bun src/pull.ts",
+    "replay": "bun src/replay.ts",
+    "push": "bun src/push.ts",
+    "report": "bun src/report.ts"
+  },
+  "dependencies": {
+    "@sagitta/config": "workspace:*",
+    "@sagitta/sdk": "workspace:*",
+    "viem": "2.57.7"
+  }
+}
